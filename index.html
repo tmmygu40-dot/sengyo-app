@@ -11,18 +11,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f2f7f9; --surface:#ffffff; --surface2:#e8f1f4;
-    --ink:#0d2b3a; --ink2:#3d5a68; --line:#cfdee4;
-    --sea:#0b6b8a; --sea-deep:#084a63; --accent:#e4572e; --accent-ink:#ffffff;
-    --gold:#c98a12; --ok:#177245;
+    --bg:#f3f9fc; --surface:#ffffff; --surface2:#eaf4f8;
+    --ink:#14313f; --ink2:#4d6d7d; --line:#d3e6ee;
+    --sea:#0e7fb8; --sea-deep:#0e7fb8; --sea-sky:#38a8d8; --accent:#e4572e; --accent-ink:#ffffff;
+    --gold:#d99a16; --sun:#e4572e; --ok:#177245;
     --radius:18px;
     --bottom-padding:0px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0a1a22; --surface:#102a36; --surface2:#16333f;
-      --ink:#eef7fa; --ink2:#a9c3cd; --line:#274b5a;
-      --sea:#2d9dbd; --sea-deep:#123c4e; --accent:#f06a3d; --gold:#e0aa3e; --ok:#3cb371;
+      --bg:#0f222d; --surface:#173644; --surface2:#1e4356;
+      --ink:#eef7fa; --ink2:#b3cdd8; --line:#2f5a6e;
+      --sea:#4db8e0; --sea-deep:#166a94; --sea-sky:#4db8e0; --accent:#f06a3d; --gold:#e0aa3e; --ok:#3cb371;
     }
   }
   *{box-sizing:border-box}
@@ -78,7 +78,8 @@
   /* ---------- Hero ---------- */
   .hero{position:relative; color:#fff}
   .hero img{width:100%; height:min(52vw,380px); object-fit:cover}
-  .hero .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(4,32,44,.18) 30%, rgba(4,32,44,.82) 100%)}
+  .hero .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(56,168,216,.05) 25%, rgba(8,90,130,.62) 100%)}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:7px; background:linear-gradient(90deg, var(--sun) 0 28%, #f2b705 28% 52%, var(--sea-sky) 52% 78%, #ffffff 78% 100%)}
   .hero .hero-in{position:absolute; left:0; right:0; bottom:0; padding:20px 0 22px}
   .hero .tag{display:inline-block; background:var(--accent); color:#fff; font-weight:700; font-size:15px; padding:5px 14px; border-radius:999px; margin-bottom:10px}
   .hero h1{margin:0; font-size:clamp(30px,7vw,46px); font-weight:900; line-height:1.25; letter-spacing:.01em}
@@ -86,15 +87,18 @@
 
   /* ---------- Sections ---------- */
   section{padding:30px 0 6px}
-  h2{font-size:26px; font-weight:900; margin:0 0 6px; line-height:1.35}
+  h2{font-size:26px; font-weight:900; margin:0 0 6px; line-height:1.35; padding-bottom:8px; border-bottom:3px solid #cdeaf6; position:relative}
+  h2::after{content:""; position:absolute; left:0; bottom:-3px; width:56px; height:3px; background:var(--sun); border-radius:99px}
   .lead{color:var(--ink2); margin:0 0 18px; font-size:17px}
   .note-small{font-size:14px; color:var(--ink2)}
 
   /* ---------- Course card ---------- */
   .course{
-    background:var(--sea-deep); color:#fff; border-radius:var(--radius);
+    background:linear-gradient(155deg, #1290cc 0%, #2aa9de 58%, #57bfe8 100%); color:#fff; border-radius:var(--radius);
     padding:24px 22px; position:relative; overflow:hidden;
+    box-shadow:0 8px 24px rgba(14,127,184,.22);
   }
+  .course::before{content:""; position:absolute; top:0; left:0; right:0; height:7px; background:linear-gradient(90deg, var(--sun) 0 28%, #f2b705 28% 52%, #ffffff 52% 78%, var(--sun) 78% 100%)}
   .course .course-name{font-size:17px; font-weight:700; opacity:.85; margin:0}
   .course .price{display:flex; align-items:baseline; gap:10px; margin:4px 0 2px}
   .course .price .num{font-size:58px; font-weight:900; line-height:1}
