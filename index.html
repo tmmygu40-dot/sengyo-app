@@ -26,16 +26,19 @@
     }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; overflow-x:clip}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
     font-size:18px; line-height:1.65;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:clip; max-width:100%;
   }
   img{display:block; max-width:100%}
   button{font-family:inherit; cursor:pointer}
-  .wrap{max-width:860px; margin:0 auto; padding:0 16px}
+  input,select,textarea,button{max-width:100%; min-width:0}
+  h1,h2,h3,p,b,span,a,label{overflow-wrap:break-word; word-break:normal}
+  .wrap{max-width:860px; margin:0 auto; padding:0 16px; min-width:0}
 
   /* ---------- Section order: お楽しみセットが主役、単品は控えめに下へ ---------- */
   main.wrap{display:flex; flex-direction:column}
@@ -60,8 +63,9 @@
     background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(8px);
   }
   .view-switch button{
-    flex:1; min-height:60px; border-radius:14px; border:2px solid var(--sea);
+    flex:1 1 0; min-width:0; min-height:60px; border-radius:14px; border:2px solid var(--sea);
     background:var(--surface); color:var(--sea); font-size:19px; font-weight:900; padding:8px 6px;
+    overflow-wrap:break-word; line-height:1.35;
   }
   .view-switch button[aria-pressed="true"]{background:var(--sea); color:#fff}
   .view-switch button small{display:block; font-size:13px; font-weight:700; opacity:.85; margin-top:2px}
@@ -113,8 +117,8 @@
   .hero p{margin:8px 0 0; font-size:clamp(16px,4vw,20px); font-weight:500; opacity:.96}
 
   /* ---------- Sections ---------- */
-  section{padding:30px 0 6px}
-  h2{font-size:26px; font-weight:900; margin:0 0 6px; line-height:1.35; padding-bottom:8px; border-bottom:3px solid #cdeaf6; position:relative}
+  section{padding:30px 0 6px; min-width:0}
+  h2{font-size:26px; font-weight:900; margin:0 0 6px; line-height:1.35; padding-bottom:8px; border-bottom:3px solid #cdeaf6; position:relative; overflow-wrap:break-word}
   h2::after{content:""; position:absolute; left:0; bottom:-3px; width:56px; height:3px; background:var(--sun); border-radius:99px}
   .lead{color:var(--ink2); margin:0 0 18px; font-size:17px}
   .note-small{font-size:14px; color:var(--ink2)}
@@ -127,9 +131,9 @@
   }
   .course::before{content:""; position:absolute; top:0; left:0; right:0; height:7px; background:linear-gradient(90deg, var(--sun) 0 28%, #f2b705 28% 52%, #ffffff 52% 78%, var(--sun) 78% 100%)}
   .course .course-name{font-size:17px; font-weight:700; opacity:.85; margin:0}
-  .course .price{display:flex; align-items:baseline; gap:10px; margin:4px 0 2px}
+  .course .price{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin:4px 0 2px; min-width:0}
   .course .price .num{font-size:58px; font-weight:900; line-height:1}
-  .course .price .per{font-size:18px; font-weight:700; opacity:.9}
+  .course .price .per{font-size:18px; font-weight:700; opacity:.9; overflow-wrap:break-word}
   .course ul{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px}
   .course li{display:flex; gap:10px; align-items:flex-start; font-size:17px; font-weight:500}
   .course li svg{flex:0 0 auto; margin-top:5px}
@@ -169,17 +173,18 @@
     border-radius:var(--radius); overflow:hidden; align-items:stretch;
   }
   .fish img{width:128px; min-height:100%; object-fit:cover; flex:0 0 auto}
-  .fish .fish-in{padding:12px 14px 12px 0; flex:1}
-  .fish h3{margin:0; font-size:20px; font-weight:900}
-  .fish .en{font-size:13px; color:var(--ink2); font-weight:500}
-  .fish p{margin:4px 0 0; font-size:15.5px; color:var(--ink2); line-height:1.55}
+  .fish .fish-in{padding:12px 14px 12px 0; flex:1 1 auto; min-width:0}
+  .fish h3{margin:0; font-size:20px; font-weight:900; overflow-wrap:anywhere}
+  .fish .en{font-size:13px; color:var(--ink2); font-weight:500; overflow-wrap:anywhere}
+  .fish p{margin:4px 0 0; font-size:15.5px; color:var(--ink2); line-height:1.55; overflow-wrap:break-word}
   .fish .amt{display:inline-block; margin-top:6px; font-weight:900; color:var(--sea); font-size:16px}
   @media (max-width:520px){ .fish img{width:108px} }
 
   .set-total{
     margin-top:14px; background:var(--surface2); border-radius:14px; padding:14px 16px;
-    display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:18px;
+    display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:space-between; align-items:center; font-weight:900; font-size:18px;
   }
+  .set-total span{min-width:0; overflow-wrap:break-word}
   .set-total .yen{color:var(--sea); font-size:22px}
 
   /* ---------- Steps ---------- */
@@ -196,19 +201,21 @@
   /* ---------- Catalog ---------- */
   .catalog{display:grid; grid-template-columns:1fr 1fr; gap:14px}
   @media (max-width:520px){ .catalog{grid-template-columns:1fr 1fr} }
-  .cat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .cat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; min-width:0}
   .cat img{width:100%; height:130px; object-fit:cover}
-  .cat .cat-in{padding:10px 14px 14px}
-  .cat h3{margin:0; font-size:18px; font-weight:900}
-  .cat p{margin:2px 0 0; font-size:14.5px; color:var(--ink2)}
+  .cat .cat-in{padding:10px 14px 14px; min-width:0}
+  .cat h3{margin:0; font-size:18px; font-weight:900; overflow-wrap:anywhere}
+  .cat p{margin:2px 0 0; font-size:14.5px; color:var(--ink2); overflow-wrap:break-word}
+  .cat .addon-amt{overflow-wrap:break-word}
   .badge{display:inline-block; font-size:13px; font-weight:900; padding:3px 10px; border-radius:999px; margin-top:8px}
   .badge.in{background:#e3f4ea; color:var(--ok)}
   .badge.next{background:var(--surface2); color:var(--ink2)}
   @media (prefers-color-scheme: dark){ .badge.in{background:#14382a} }
 
   /* ---------- Order form ---------- */
-  .order-box{background:var(--surface); border:2px solid var(--sea); border-radius:var(--radius); padding:22px 20px}
-  .qty-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px}
+  .order-box{background:var(--surface); border:2px solid var(--sea); border-radius:var(--radius); padding:22px 20px; min-width:0; overflow:hidden}
+  @media (max-width:520px){ .order-box{padding:18px 14px} }
+  .qty-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px}
   .qty-row .lbl{font-weight:900; font-size:19px}
   .qty{display:flex; align-items:center; gap:6px}
   .qty button{
@@ -216,11 +223,12 @@
     background:var(--surface); color:var(--sea); font-size:28px; font-weight:900; line-height:1;
   }
   .qty .n{font-size:26px; font-weight:900; min-width:64px; text-align:center}
-  .total-line{display:flex; justify-content:space-between; align-items:baseline; border-top:1px dashed var(--line); padding-top:12px; margin-top:10px}
+  .total-line{display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; align-items:baseline; border-top:1px dashed var(--line); padding-top:12px; margin-top:10px}
+  .total-line .t, .total-line .v{min-width:0; overflow-wrap:break-word}
   .total-line .t{font-weight:700; color:var(--ink2)}
   .total-line .v{font-size:34px; font-weight:900; color:var(--sea)}
-  label.f{display:block; margin-top:18px; font-weight:900; font-size:17px}
-  label.f span{font-weight:500; color:var(--ink2); font-size:14px}
+  label.f{display:block; margin-top:18px; font-weight:900; font-size:17px; overflow-wrap:break-word; line-height:1.5}
+  label.f span{font-weight:500; color:var(--ink2); font-size:14px; overflow-wrap:break-word}
   input[type="text"], input[type="tel"], textarea{
     width:100%; margin-top:6px; padding:14px; font-size:18px; font-family:inherit;
     border:1.5px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink);
@@ -258,25 +266,29 @@
   .ship-example{margin-top:14px}
 
   /* ---------- Masa composer ---------- */
-  .composer{background:var(--surface); border:2px solid var(--gold); border-radius:var(--radius); padding:22px 20px}
+  .composer{background:var(--surface); border:2px solid var(--gold); border-radius:var(--radius); padding:22px 20px; min-width:0; overflow:hidden}
+  @media (max-width:520px){ .composer{padding:16px 12px} }
+  .composer *{min-width:0}
+  .composer input[type="text"], .composer textarea{width:100%}
   .composer .role-tag{display:inline-block; background:var(--gold); color:#231a00; font-weight:900; font-size:14px; padding:4px 12px; border-radius:999px; margin-bottom:12px}
-  .pick-list{display:grid; gap:12px; margin-top:6px}
+  .pick-list{display:grid; gap:12px; margin-top:6px; min-width:0}
   .pick{
-    display:flex; gap:12px; align-items:center; background:var(--bg);
-    border:1.5px solid var(--line); border-radius:14px; padding:10px 12px;
+    display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; background:var(--bg);
+    border:1.5px solid var(--line); border-radius:14px; padding:10px 12px; min-width:0;
   }
   .pick.off{opacity:.55}
   .pick img{width:64px; height:64px; object-fit:cover; border-radius:10px; flex:0 0 auto}
-  .pick .pick-in{flex:1; min-width:0}
-  .pick .pick-in b{font-size:18px; font-weight:900; display:block}
+  .pick .pick-in{flex:1 1 180px; min-width:0}
+  .pick .pick-in b{font-size:18px; font-weight:900; display:block; overflow-wrap:anywhere}
   .pick .pick-in input{
-    width:110px; margin-top:4px; padding:8px 10px; font-size:16px; font-family:inherit;
+    width:100%; max-width:100%; margin-top:4px; padding:8px 10px; font-size:16px; font-family:inherit;
     border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:44px;
   }
-  .pick .pick-in span{font-size:14px; color:var(--ink2); margin-left:6px}
+  .pick .pick-in span{font-size:14px; color:var(--ink2); margin-left:6px; overflow-wrap:break-word}
   .toggle-btn{
-    flex:0 0 auto; min-width:96px; min-height:56px; border-radius:12px; border:2px solid var(--sea);
-    background:var(--surface); color:var(--sea); font-size:17px; font-weight:900; padding:0 10px;
+    flex:0 1 auto; min-width:0; min-height:56px; border-radius:12px; border:2px solid var(--sea);
+    background:var(--surface); color:var(--sea); font-size:17px; font-weight:900; padding:8px 10px;
+    overflow-wrap:break-word;
   }
   .toggle-btn[aria-pressed="true"]{background:var(--sea); color:#fff}
   .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
@@ -339,23 +351,32 @@
   .deliver-line b{color:var(--sea)}
 
   /* ---------- Free product registration ---------- */
+  /* スマホでは横に並べず、写真→名前→写真選択→量→説明→外すボタンの順に縦に積む。
+     横並びのままだと入力欄が細くなり、魚の名前や説明が途中で切れてしまうため。 */
   .reg{
-    display:flex; gap:12px; align-items:flex-start; background:var(--bg);
-    border:1.5px solid var(--line); border-radius:14px; padding:10px 12px;
+    display:flex; flex-direction:column; gap:10px; align-items:stretch; background:var(--bg);
+    border:1.5px solid var(--line); border-radius:14px; padding:12px; min-width:0; overflow:hidden;
   }
-  .reg img{width:64px; height:64px; object-fit:cover; border-radius:10px; flex:0 0 auto; margin-top:2px}
-  .reg-in{flex:1; min-width:0; display:grid; gap:6px}
+  .reg img{width:72px; height:72px; object-fit:cover; border-radius:10px; flex:0 0 auto}
+  .reg-in{flex:1 1 auto; width:100%; min-width:0; display:grid; gap:8px}
   .reg-in input, .reg-in select{
-    width:100%; padding:9px 10px; font-size:16px; font-family:inherit;
-    border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:44px;
+    width:100%; max-width:100%; padding:11px 12px; font-size:17px; font-family:inherit;
+    border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:48px;
+    white-space:normal; text-overflow:clip; overflow:visible;
   }
-  .reg-in .reg-name{font-weight:900}
-  .reg-row2{display:flex; gap:6px}
-  .reg-row2 select{flex:1.2; min-width:0}
-  .reg-row2 .reg-amt{flex:1; min-width:0}
+  .reg-in select{white-space:normal; word-break:break-word}
+  .reg-in .reg-name{font-weight:900; font-size:18px}
+  .reg-in .reg-desc{overflow-wrap:break-word}
+  .reg-row2{display:flex; flex-direction:column; gap:8px; min-width:0}
+  .reg-row2 select, .reg-row2 .reg-amt{flex:none; width:100%; min-width:0}
   .reg-remove{
-    flex:0 0 auto; min-height:48px; padding:0 12px; border-radius:10px;
-    border:2px solid #c22f1d; background:var(--surface); color:#c22f1d; font-size:15px; font-weight:900;
+    align-self:flex-end; min-width:104px; min-height:48px; padding:8px 16px; border-radius:10px;
+    border:2px solid #c22f1d; background:var(--surface); color:#c22f1d; font-size:16px; font-weight:900;
+  }
+  @media (min-width:641px){
+    .reg{flex-direction:row; flex-wrap:wrap; align-items:flex-start}
+    .reg-in{flex:1 1 320px}
+    .reg-remove{align-self:flex-start}
   }
   .add-btn{
     width:100%; margin-top:10px; min-height:54px; border-radius:12px;
@@ -458,13 +479,28 @@
   .pick-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
   @media (min-width:640px){ .pick-grid{grid-template-columns:1fr 1fr 1fr} }
   .pick-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; min-width:0;
   }
   .pick-card .pick-photo{position:relative}
   .pick-card .pick-photo img{width:100%; height:132px; object-fit:cover}
-  .pick-card figcaption{padding:9px 12px 11px}
-  .pick-card .pick-code{display:block; font-size:13px; font-weight:700; color:var(--ink2)}
-  .pick-card .pick-name{display:block; font-size:16.5px; font-weight:900; line-height:1.45; margin-top:2px}
+  .pick-card figcaption{padding:9px 12px 11px; min-width:0}
+  .pick-card .pick-code{display:block; font-size:13px; font-weight:700; color:var(--ink2); overflow-wrap:anywhere}
+  .pick-card .pick-name{display:block; font-size:16.5px; font-weight:900; line-height:1.45; margin-top:2px; overflow-wrap:break-word}
+
+  /* ---------- Narrow-phone safety: nothing clipped sideways ---------- */
+  .msg,.msg .bubble,.word-box,.promise-note,.honest-note,.strength,.kind,.veggie{min-width:0}
+  .msg .bubble p,.word-box p,.strength p,.kind p{overflow-wrap:break-word}
+  .done pre,.announce-out pre{overflow-wrap:break-word; word-break:break-word; max-width:100%}
+  .sticky a{flex-wrap:wrap; text-align:center; line-height:1.35; padding:10px 12px}
+  @media (max-width:420px){
+    .fish{flex-direction:column}
+    .fish img{width:100%; height:168px; min-height:0}
+    .fish .fish-in{padding:12px 14px 14px}
+    .catalog{grid-template-columns:1fr}
+    .cat img{height:150px}
+    .pick-grid{grid-template-columns:1fr 1fr}
+    .qty{flex-wrap:wrap; justify-content:flex-end}
+  }
 </style>
 </head>
 <body data-view="customer">
