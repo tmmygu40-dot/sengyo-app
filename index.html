@@ -64,6 +64,15 @@
     background:var(--surface); color:var(--sea); font-size:19px; font-weight:900; padding:8px 6px;
   }
   .view-switch button[aria-pressed="true"]{background:var(--sea); color:#fff}
+  .view-switch button small{display:block; font-size:13px; font-weight:700; opacity:.85; margin-top:2px}
+  .role-note{
+    max-width:860px; margin:0 auto; padding:10px 16px 0;
+  }
+  .role-note p{
+    margin:0; background:var(--surface2); border-radius:12px; padding:10px 14px;
+    font-size:15.5px; font-weight:500;
+  }
+  .role-note b{color:var(--sea)}
   body[data-view="customer"] .only-masa{display:none !important}
   body[data-view="masa"] .only-customer{display:none !important}
   body[data-view="masa"] #composer{order:2}
@@ -453,11 +462,6 @@
   }
   .pick-card .pick-photo{position:relative}
   .pick-card .pick-photo img{width:100%; height:132px; object-fit:cover}
-  .pick-no{
-    position:absolute; top:8px; left:8px; background:var(--accent); color:#fff;
-    font-size:22px; font-weight:900; line-height:1; padding:8px 12px; border-radius:10px;
-    box-shadow:0 2px 8px rgba(0,0,0,.28); letter-spacing:.02em;
-  }
   .pick-card figcaption{padding:9px 12px 11px}
   .pick-card .pick-code{display:block; font-size:13px; font-weight:700; color:var(--ink2)}
   .pick-card .pick-name{display:block; font-size:16.5px; font-weight:900; line-height:1.45; margin-top:2px}
@@ -467,9 +471,11 @@
 
 <!-- ===== View switch ===== -->
 <div class="view-switch" role="group" aria-label="見る画面の切り替え">
-  <button type="button" id="view-customer" aria-pressed="true">お客さんの画面</button>
-  <button type="button" id="view-masa" aria-pressed="false">まささんの画面</button>
+  <button type="button" id="view-customer" aria-pressed="true">お客さんの画面<small>見て・注文する画面</small></button>
+  <button type="button" id="view-masa" aria-pressed="false">まささんの画面<small>管理画面</small></button>
 </div>
+<div class="role-note only-customer"><p><b>お客さんの画面：</b>「今月はこれです」を見て、<b>注文する／今月は見送る</b>を決める画面です。イカ・イカ墨などの<b>単品注文（10kg単位）</b>も、ここからそのまま注文できます。</p></div>
+<div class="role-note only-masa"><p><b>まささんの画面（管理画面）：</b>お知らせを作る、獲れた魚や単品を写真付きで登録する、発送済みにする、写真えらびをする画面です。お客さんには見えません。</p></div>
 
 <!-- ===== Hero ===== -->
 <header class="hero">
@@ -810,8 +816,8 @@
   <!-- ===== Photo picker ===== -->
   <section id="photo-pick" class="only-masa">
     <h2>写真えらび</h2>
-    <p class="lead">集めた写真の全部です。<b>魚50枚・野菜30枚・追加7枚、ぜんぶで87枚</b>あります。気に入った写真は、<b>大きな番号</b>で教えてください。例：「魚の12番と、野菜の5番」</p>
-    <p class="promise-note"><b>まささんへ：</b>写真はあとから差し替えできます。まずは番号で選んでください。名前は Facebook の投稿文から付けました。名前が分からなかった写真は、番号だけになっています。</p>
+    <p class="lead">集めた写真の全部です。<b>魚50枚・野菜30枚・追加7枚、ぜんぶで87枚</b>あります。気に入った写真は、<b>写真の下の番号</b>で教えてください。例：「魚の12番と、野菜の5番」</p>
+    <p class="promise-note"><b>まささんへ：</b>写真はあとから差し替えできます。まずは番号で選んでください。名前は Facebook の投稿文から付けました。投稿文で分からなかった写真は、パックのラベルや見た目から名前を付けています。</p>
     <div class="pick-tabs" role="group" aria-label="写真の種類の切り替え">
       <button type="button" data-pick-filter="all" aria-pressed="true">全部（87枚）</button>
       <button type="button" data-pick-filter="sakana" aria-pressed="false">魚（50枚）</button>
@@ -835,7 +841,7 @@
     <p class="lead">メインは上の「お楽しみセット」ですが、イカやイカ墨など決まったものを多めに欲しい時は、単品でも注文できます。単品はセットへの少量の追加ではなく、<b>10kg単位の別注文</b>です。注文を受けてから獲るので、<b>お届けまで少し時間がかかります</b>。ホテルや日本食レストランの方もどうぞ。</p>
     <p class="promise-note"><b>単品の値段の目安：</b>1kg ＝ <b>12ドル</b>。現地レート（1ドル ＝ 5,500チャット）で計算すると <b>1kg ＝ 66,000チャット</b>。10kgだと <b>120ドル（約660,000チャット）</b> が目安です。</p>
     <div class="catalog" id="addon-grid"></div>
-    <p class="note-small" style="margin-top:10px">※ 単品だけの注文もできます。その場合は、下の注文画面でセット数を「× 0」にしてください。</p>
+    <p class="note-small" style="margin-top:10px">※ 欲しい品の「単品で注文する」を押して量を入れると、下の注文画面にそのまま反映されます。単品だけの注文もできます。その場合は、下の注文画面でセット数を「× 0」にしてください。</p>
   </section>
 
   <!-- ===== Order ===== -->
@@ -1400,8 +1406,8 @@
     "今日の鮮魚","今日の鮮魚","今日の鮮魚","本日の鮮魚","今日の鮮魚",
     "マグロ柵・切り落とし","今日の鮮魚","今日の鮮魚","今日の鮮魚","今日の鮮魚",
     "生き〆イカ","今日の鮮魚","今日の鮮魚","今日の鮮魚","今日の鮮魚",
-    "今日の鮮魚","今日の鮮魚","今日の鮮魚","","","",
-    "","","",""
+    "今日の鮮魚","今日の鮮魚","今日の鮮魚","カニ","カツオ（真空パック）","イカ",
+    "マグロ","サワラの味噌漬け","カツオ","スズキ・太刀魚"
   ];
   var PICK_YASAI = [
     "大根・人参・里芋","ミツバ・京茄子・パパイヤ","ミツバ・ネギ・アスパラ","日本きゅうり","ごぼう・山山葵・胡瓜",
@@ -1438,10 +1444,9 @@
         card.className = 'pick-card ph';
         card.style.margin = '0';
         card.innerHTML =
-          '<div class="pick-photo"><img src="assets/' + code + '.jpg" alt="' + esc(g.prefix + num + '番' + (name ? ' ' + name : '') + 'の写真') + '" loading="eager" decoding="async" />' +
-          '<span class="pick-no">' + num + '</span></div>' +
+          '<div class="pick-photo"><img src="assets/' + code + '.jpg" alt="' + esc(g.prefix + num + '番' + (name ? ' ' + name : '') + 'の写真') + '" loading="eager" decoding="async" /></div>' +
           '<figcaption><span class="pick-code">' + g.prefix + ' ' + num + '番（' + code + '）</span>' +
-          '<span class="pick-name">' + esc(name || '名前なし（番号で選んでください）') + '</span></figcaption>';
+          '<span class="pick-name">' + esc(name || '鮮魚（番号で選んでください）') + '</span></figcaption>';
         grid.appendChild(card);
       });
       pickGroupsEl.appendChild(grid);
