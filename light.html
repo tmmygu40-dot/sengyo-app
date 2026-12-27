@@ -30,7 +30,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
-    font-size:20px; line-height:1.75;
+    font-size:17px; line-height:1.6;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
     overflow-x:clip; max-width:100%;
   }
@@ -73,7 +73,7 @@
   body[data-view="customer"][data-cpage="2"] #to-page2,
   body[data-view="customer"][data-cpage="2"] #strengths{display:none !important}
   body[data-view="customer"][data-cpage="2"] .sticky{display:none !important}
-  .cpage-nav{display:flex; gap:10px; padding:18px 0 0}
+  .cpage-nav{display:flex; gap:8px; padding:12px 0 0}
   .cpage-nav button{
     flex:1 1 0; min-width:0; min-height:60px; border-radius:14px; border:2px solid var(--sea);
     background:var(--surface); color:var(--sea); font-size:18px; font-weight:900; padding:8px 6px; line-height:1.35;
@@ -84,7 +84,7 @@
     background:var(--surface); border:3px solid var(--sea); border-top:10px solid var(--gold); border-radius:var(--radius); padding:20px;
   }
   .to-page2-box h3{margin:0 0 6px; font-size:22px; font-weight:900}
-  .to-page2-box p{margin:0; color:var(--ink2); font-size:17.5px}
+  .to-page2-box p{margin:0; color:var(--ink2); font-size:15px}
   .to-page2-btn{
     width:100%; margin-top:16px; min-height:64px; border:none; border-radius:16px;
     background:var(--sea); color:#fff; font-size:20px; font-weight:900;
@@ -142,27 +142,27 @@
   }
   .kind-imgs{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--surface2)}
   .kind-imgs.one{grid-template-columns:1fr}
-  .kind-imgs figure.ph img{height:140px}
-  .kind-imgs.one figure.ph img{height:180px}
+  .kind-imgs figure.ph img{height:110px}
+  .kind-imgs.one figure.ph img{height:140px}
   .veg-gallery{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px}
   @media (max-width:520px){ .veg-gallery{grid-template-columns:1fr 1fr} }
   .veg-gallery figure.ph{
     background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden;
   }
-  .veg-gallery figure.ph img{height:130px}
+  .veg-gallery figure.ph img{height:100px}
   .veg-gallery figure.ph figcaption{font-size:15.5px}
 
   /* ---------- Hero（大漁旗ミックスデザイン画像＋太い黒文字） ---------- */
   .hero{position:relative; overflow:hidden; background:#ffc800; border-bottom:6px solid #0b2e59; text-align:center}
-  .hero-img{display:block; width:100%; aspect-ratio:16/9; max-height:420px; object-fit:cover; object-position:center}
-  .hero .hero-in{position:relative; z-index:2; padding:26px 0 28px}
+  .hero-img{display:block; width:100%; aspect-ratio:16/9; max-height:300px; object-fit:cover; object-position:center}
+  .hero .hero-in{position:relative; z-index:2; padding:18px 0 20px}
   .hero .tag{
     display:inline-block; background:#0b2e59; color:#fff; font-weight:900; font-size:17px;
     padding:6px 18px; border-radius:999px; border:3px solid #fff;
     box-shadow:0 3px 0 rgba(11,46,89,.45); margin-bottom:14px; letter-spacing:.06em;
   }
   .hero h1{
-    margin:0; font-size:clamp(44px,12vw,80px); font-weight:900; line-height:1.18; letter-spacing:.03em;
+    margin:0; font-size:clamp(38px,10.5vw,68px); font-weight:900; line-height:1.18; letter-spacing:.03em;
     color:#111111;
     text-shadow:
       3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff,
@@ -176,25 +176,25 @@
     border:4px solid #0b2e59; border-radius:14px; padding:12px 18px;
   }
   /* ---------- Sections ---------- */
-  section{padding:30px 0 6px; min-width:0}
-  h2{font-size:26px; font-weight:900; margin:0 0 6px; line-height:1.35; padding-bottom:8px; border-bottom:4px solid var(--sea); position:relative; overflow-wrap:break-word}
+  section{padding:20px 0 4px; min-width:0}
+  h2{font-size:22px; font-weight:900; margin:0 0 6px; line-height:1.35; padding-bottom:8px; border-bottom:4px solid var(--sea); position:relative; overflow-wrap:break-word}
   h2::after{content:""; position:absolute; left:0; bottom:-4px; width:88px; height:4px; background:var(--sun); border-radius:99px; box-shadow:92px 0 0 var(--gold)}
-  .lead{color:var(--ink2); margin:0 0 18px; font-size:18px}
-  .note-small{font-size:15.5px; color:var(--ink2)}
+  .lead{color:var(--ink2); margin:0 0 12px; font-size:15.5px}
+  .note-small{font-size:13.5px; color:var(--ink2)}
 
   /* ---------- Course card ---------- */
   .course{
     background:linear-gradient(155deg, #0b2e59 0%, #123f7b 58%, #1450a0 100%); color:#fff; border-radius:var(--radius);
-    padding:24px 22px; position:relative; overflow:hidden;
+    padding:18px 16px; position:relative; overflow:hidden;
     box-shadow:0 8px 24px rgba(11,46,89,.3);
   }
   .course::before{content:""; position:absolute; top:0; left:0; right:0; height:8px; background:linear-gradient(90deg, var(--sun) 0 28%, #ffc800 28% 52%, #ffffff 52% 78%, var(--sun) 78% 100%)}
-  .course .course-name{font-size:18px; font-weight:700; opacity:.85; margin:0}
+  .course .course-name{font-size:15.5px; font-weight:700; opacity:.85; margin:0}
   .course .price{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin:4px 0 2px; min-width:0}
-  .course .price .num{font-size:58px; font-weight:900; line-height:1}
+  .course .price .num{font-size:48px; font-weight:900; line-height:1}
   .course .price .per{font-size:18px; font-weight:700; opacity:.9; overflow-wrap:break-word}
   .course ul{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px}
-  .course li{display:flex; gap:10px; align-items:flex-start; font-size:18px; font-weight:500}
+  .course li{display:flex; gap:8px; align-items:flex-start; font-size:15.5px; font-weight:500}
   .course li svg{flex:0 0 auto; margin-top:5px}
   .course .ribbon{
     position:absolute; top:16px; right:-42px; transform:rotate(38deg);
@@ -212,7 +212,7 @@
   /* ---------- Message mock ---------- */
   .msg{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px; margin-bottom:20px;
+    padding:13px; margin-bottom:14px;
   }
   .msg .msg-head{display:flex; align-items:center; gap:12px; margin-bottom:10px}
   .msg .avatar{
@@ -221,21 +221,21 @@
   }
   .msg .msg-head b{font-size:17px}
   .msg .msg-head span{display:block; font-size:15px; color:var(--ink2)}
-  .msg .bubble{background:var(--surface2); border-radius:14px; padding:14px 16px; font-size:18px}
+  .msg .bubble{background:var(--surface2); border-radius:12px; padding:10px 12px; font-size:15.5px}
   .msg .bubble p{margin:0 0 8px}
   .msg .bubble p:last-child{margin-bottom:0}
 
   /* ---------- Fish rows ---------- */
-  .fish-list{display:grid; gap:14px}
+  .fish-list{display:grid; gap:10px}
   .fish{
     display:flex; gap:14px; background:var(--surface); border:1px solid var(--line);
     border-radius:var(--radius); overflow:hidden; align-items:stretch;
   }
   .fish img{width:168px; min-height:100%; object-fit:contain; background:var(--surface2); flex:0 0 auto}
   .fish .fish-in{padding:12px 14px 12px 0; flex:1 1 auto; min-width:0}
-  .fish h3{margin:0; font-size:20px; font-weight:900; overflow-wrap:anywhere}
+  .fish h3{margin:0; font-size:17px; font-weight:900; overflow-wrap:anywhere}
   .fish .en{font-size:14px; color:var(--ink2); font-weight:500; overflow-wrap:anywhere}
-  .fish p{margin:4px 0 0; font-size:16.5px; color:var(--ink2); line-height:1.6; overflow-wrap:break-word}
+  .fish p{margin:3px 0 0; font-size:14px; color:var(--ink2); line-height:1.5; overflow-wrap:break-word}
   .fish .amt{display:inline-block; margin-top:6px; font-weight:900; color:var(--sea); font-size:17px}
   @media (max-width:520px){ .fish img{width:150px} }
 
@@ -248,24 +248,24 @@
 
   /* ---------- Steps ---------- */
   .steps{display:grid; gap:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
-  .step{display:flex; gap:14px; padding:16px 18px; border-bottom:1px solid var(--line)}
+  .step{display:flex; gap:10px; padding:11px 14px; border-bottom:1px solid var(--line)}
   .step:last-child{border-bottom:none}
   .step .no{
     width:40px; height:40px; border-radius:50%; background:#0b2e59; color:#fff;
     font-weight:900; display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:19px;
     border:3px solid var(--gold);
   }
-  .step b{font-size:18px}
-  .step p{margin:2px 0 0; color:var(--ink2); font-size:16.5px}
+  .step b{font-size:15.5px}
+  .step p{margin:2px 0 0; color:var(--ink2); font-size:14px}
 
   /* ---------- Catalog ---------- */
-  .catalog{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .catalog{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   @media (max-width:520px){ .catalog{grid-template-columns:1fr 1fr} }
   .cat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; min-width:0}
-  .cat img{width:100%; height:160px; object-fit:contain; background:var(--surface2)}
-  .cat .cat-in{padding:10px 14px 14px; min-width:0}
-  .cat h3{margin:0; font-size:18px; font-weight:900; overflow-wrap:anywhere}
-  .cat p{margin:2px 0 0; font-size:15.5px; color:var(--ink2); overflow-wrap:break-word}
+  .cat img{width:100%; height:120px; object-fit:contain; background:var(--surface2)}
+  .cat .cat-in{padding:8px 10px 10px; min-width:0}
+  .cat h3{margin:0; font-size:15.5px; font-weight:900; overflow-wrap:anywhere}
+  .cat p{margin:2px 0 0; font-size:13.5px; color:var(--ink2); overflow-wrap:break-word}
   .cat .addon-amt{overflow-wrap:break-word}
   .badge{display:inline-block; font-size:14px; font-weight:900; padding:3px 10px; border-radius:999px; margin-top:8px}
   .badge.in{background:#e3f4ea; color:var(--ok)}
@@ -273,7 +273,7 @@
   @media (prefers-color-scheme: dark){ .badge.in{background:#14382a} }
 
   /* ---------- Order form ---------- */
-  .order-box{background:var(--surface); border:3px solid var(--sea); border-top:10px solid #d92323; border-radius:var(--radius); padding:22px 20px; min-width:0; overflow:hidden}
+  .order-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid #d92323; border-radius:var(--radius); padding:16px 14px; min-width:0; overflow:hidden}
   @media (max-width:520px){ .order-box{padding:18px 14px} }
   .qty-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px}
   .qty-row .lbl{font-weight:900; font-size:19px}
@@ -286,16 +286,16 @@
   .total-line{display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; align-items:baseline; border-top:1px dashed var(--line); padding-top:12px; margin-top:10px}
   .total-line .t, .total-line .v{min-width:0; overflow-wrap:break-word}
   .total-line .t{font-weight:700; color:var(--ink2)}
-  .total-line .v{font-size:34px; font-weight:900; color:var(--sea)}
+  .total-line .v{font-size:29px; font-weight:900; color:var(--sea)}
   .grand{
     margin-top:14px; background:var(--surface2); border-radius:14px; padding:16px 14px; text-align:center;
   }
   .grand .g-label{font-weight:900; font-size:17px; color:var(--ink2)}
-  .grand .g-num{font-size:48px; font-weight:900; color:var(--accent); line-height:1.15}
+  .grand .g-num{font-size:40px; font-weight:900; color:var(--accent); line-height:1.15}
   .grand .g-msg{font-weight:900; font-size:19px; margin-top:2px}
   .grand .g-msg.ok{color:var(--ok)}
   .grand .g-msg.short{color:var(--accent)}
-  label.f{display:block; margin-top:18px; font-weight:900; font-size:17px; overflow-wrap:break-word; line-height:1.5}
+  label.f{display:block; margin-top:13px; font-weight:900; font-size:15px; overflow-wrap:break-word; line-height:1.5}
   label.f span{font-weight:500; color:var(--ink2); font-size:15px; overflow-wrap:break-word}
   input[type="text"], input[type="tel"], textarea{
     width:100%; margin-top:6px; padding:14px; font-size:18px; font-family:inherit;
@@ -344,7 +344,7 @@
   .ship-example{margin-top:14px}
 
   /* ---------- Masa composer ---------- */
-  .composer{background:var(--surface); border:3px solid var(--gold); border-top:10px solid #d92323; border-radius:var(--radius); padding:22px 20px; min-width:0; overflow:hidden}
+  .composer{background:var(--surface); border:3px solid var(--gold); border-top:8px solid #d92323; border-radius:var(--radius); padding:16px 14px; min-width:0; overflow:hidden}
   @media (max-width:520px){ .composer{padding:16px 12px} }
   .composer *{min-width:0}
   .composer input[type="text"], .composer textarea{width:100%}
@@ -399,7 +399,7 @@
     display:inline-block; background:var(--gold); color:#231a00; font-weight:900;
     font-size:14px; padding:3px 10px; border-radius:999px; margin-bottom:6px;
   }
-  .word-box p{margin:0; font-size:18px; font-weight:700}
+  .word-box p{margin:0; font-size:15.5px; font-weight:700}
   .bonus-line{
     margin:12px 0 0; background:#e3f4ea; color:var(--ok); border-radius:12px;
     padding:10px 14px; font-size:17px; font-weight:700;
@@ -421,7 +421,7 @@
   /* 今月の内容：品種ごとに1段ずつ、小さい写真つきで並べる */
   #cv-list{gap:10px}
   #cv-list .fish{align-items:center}
-  #cv-list .fish img{width:104px; height:104px; min-height:0; flex:0 0 auto}
+  #cv-list .fish img{width:84px; height:84px; min-height:0; flex:0 0 auto}
   #cv-list .fish .fish-in{padding:10px 12px 10px 0}
   @media (max-width:420px){
     #cv-list .fish{flex-direction:row}
@@ -634,7 +634,7 @@
   }
 
   /* ---------- Customer management （お客さんの管理） ---------- */
-  .cust-box{background:var(--surface); border:3px solid var(--sea); border-top:10px solid #d92323; border-radius:var(--radius); padding:20px; min-width:0; overflow:hidden}
+  .cust-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid #d92323; border-radius:var(--radius); padding:14px; min-width:0; overflow:hidden}
   @media (max-width:520px){ .cust-box{padding:16px 12px} }
   .cust-add{display:grid; gap:10px; background:var(--surface2); border-radius:14px; padding:16px}
   .cust-add label{font-weight:900; font-size:16px}
@@ -750,11 +750,11 @@
   }
 
   /* ---------- Strengths ---------- */
-  .strengths{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .strengths{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   @media (max-width:520px){ .strengths{grid-template-columns:1fr} }
   .strength{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px; display:flex; gap:14px; align-items:flex-start;
+    padding:13px; display:flex; gap:10px; align-items:flex-start;
   }
   .strength .s-ic{
     width:52px; height:52px; border-radius:14px; background:#ffe9a8;
@@ -762,17 +762,17 @@
     display:flex; align-items:center; justify-content:center; flex:0 0 auto;
   }
   @media (prefers-color-scheme: dark){ .strength .s-ic{background:#2a2110} }
-  .strength h3{margin:0; font-size:19px; font-weight:900; line-height:1.4}
-  .strength p{margin:4px 0 0; font-size:16.5px; color:var(--ink2); line-height:1.65}
+  .strength h3{margin:0; font-size:16px; font-weight:900; line-height:1.4}
+  .strength p{margin:3px 0 0; font-size:14px; color:var(--ink2); line-height:1.55}
 
   /* ---------- Fish kinds ---------- */
-  .kinds{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .kinds{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   @media (max-width:520px){ .kinds{grid-template-columns:1fr} }
   .kind{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
-  .kind img{width:100%; height:160px; object-fit:contain; background:var(--surface2)}
-  .kind .kind-in{padding:12px 16px 16px}
-  .kind h3{margin:0; font-size:20px; font-weight:900}
-  .kind p{margin:4px 0 0; font-size:16.5px; color:var(--ink2); line-height:1.65}
+  .kind img{width:100%; height:120px; object-fit:contain; background:var(--surface2)}
+  .kind .kind-in{padding:9px 12px 12px}
+  .kind h3{margin:0; font-size:17px; font-weight:900}
+  .kind p{margin:3px 0 0; font-size:14px; color:var(--ink2); line-height:1.55}
   .honest-note{
     margin-top:14px; background:var(--surface2); border-radius:14px;
     padding:14px 16px; font-size:17px; font-weight:500;
@@ -781,9 +781,9 @@
 
   /* ---------- Veggie bonus ---------- */
   .veggie{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
-  .veggie img{width:100%; height:min(56vw,300px); object-fit:contain; background:var(--surface2)}
-  .veggie .veggie-in{padding:18px 20px 20px}
-  .veggie h3{margin:0; font-size:21px; font-weight:900}
+  .veggie img{width:100%; height:min(42vw,220px); object-fit:contain; background:var(--surface2)}
+  .veggie .veggie-in{padding:13px 14px 14px}
+  .veggie h3{margin:0; font-size:18px; font-weight:900}
   .veggie p{margin:6px 0 0; font-size:17.5px; color:var(--ink2)}
   .veggie p b{color:var(--ink)}
 
@@ -816,7 +816,7 @@
     font-size:21px; font-weight:900; text-decoration:none;
     box-shadow:0 6px 18px rgba(217,35,35,.35);
   }
-  footer{padding:28px 0 20px; color:var(--ink2); font-size:15px}
+  footer{padding:20px 0 14px; color:var(--ink2); font-size:13px}
 
   /* ---------- Photo picker (写真えらび) ---------- */
   .pick-tabs{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 16px}
@@ -898,6 +898,55 @@
     .pick-grid{grid-template-columns:1fr 1fr}
     .qty{flex-wrap:wrap; justify-content:flex-end}
   }
+
+  /* ---------- Buttons: compact — about 60% of the original height + text, colors unchanged, min height 36px ---------- */
+  .cpage-nav button{min-height:38px; font-size:13px; padding:4px 5px; border-radius:11px}
+  .cpage-nav button small{font-size:10px; margin-top:0}
+  .to-page2-btn{min-height:40px; font-size:14px; border-radius:12px; margin-top:10px}
+  .back-btn{min-height:38px; font-size:13px; padding:6px 10px; border-radius:11px}
+  .page2-jumps a{min-height:38px; font-size:13px; padding:5px 8px}
+  .view-switch{padding:6px 16px; gap:8px}
+  .view-switch button{min-height:38px; font-size:13px; padding:4px 5px; border-radius:11px}
+  .view-switch button small{font-size:10px; margin-top:0}
+  .month-tabs button{min-height:38px; font-size:13px; border-radius:11px}
+  .qty button{width:36px; height:36px; min-height:36px; font-size:20px; border-radius:10px}
+  .order-btn{min-height:40px; font-size:15px; border-radius:12px; padding:6px 10px}
+  .copy-btn{min-height:38px; font-size:13px; padding:0 14px; border-radius:10px}
+  .send-btn{min-height:40px; font-size:14px; padding:6px 10px; border-radius:12px}
+  .toggle-btn{min-height:36px; font-size:12px; padding:5px 8px; border-radius:10px}
+  .chips button{min-height:38px; font-size:12px; padding:5px 12px}
+  .make-btn{min-height:40px; font-size:14px; border-radius:12px}
+  .choose-btn{min-height:40px; font-size:14px; border-radius:12px}
+  .skip-btn{min-height:40px; font-size:15px; padding:6px 10px; border-radius:12px}
+  .order-actions{gap:8px; margin-top:14px}
+  .reg-remove{min-height:36px; font-size:12px; padding:5px 12px}
+  .pick-toggle{min-height:38px; font-size:12px; padding:5px 10px; border-radius:10px}
+  .del-btn{min-height:38px; font-size:12px; padding:5px 12px; border-radius:10px}
+  .row-foot .pp-btn{min-height:38px; padding:4px 10px}
+  .row-foot .pp-label{font-size:13px}
+  .add-btn{min-height:38px; font-size:13px; border-radius:10px}
+  .pp-btn{min-height:48px; padding:6px 10px}
+  .pp-opt{min-height:60px; padding:6px 12px}
+  .pp-camera-btn,.pp-file-btn{min-height:38px; font-size:13px; padding:6px 10px; border-radius:10px}
+  .pp-add-confirm{min-height:38px; font-size:13px; padding:6px; border-radius:10px}
+  .pp-add-cancel{min-height:36px; font-size:12px; border-radius:10px}
+  .pick-del{min-height:36px; font-size:11px; margin-top:6px}
+  .confirm-cancel{min-height:40px; font-size:13px; margin-top:12px; border-radius:11px}
+  .confirm-ok{min-height:40px; font-size:13px; margin-top:8px; border-radius:11px}
+  .photo-viewer .pv-close{min-height:40px; font-size:14px; padding:6px 18px; border-radius:11px}
+  .cust-add-btn{min-height:38px; font-size:13px; border-radius:11px}
+  .cust-send-btns button{min-height:38px; font-size:13px; padding:5px 12px; border-radius:10px}
+  .cust-del{min-height:36px; font-size:12px; padding:5px 12px}
+  .cat .addon-btn{min-height:36px; font-size:11px; margin-top:6px; border-radius:10px}
+  .addon-btn{min-height:38px; font-size:12px; margin-top:8px; border-radius:10px}
+  .addon-qty{min-height:38px; font-size:13px; padding:6px 10px}
+  .ship-btn{min-height:38px; font-size:13px; border-radius:11px; padding:6px 10px}
+  .sticky{padding:8px 16px calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .sticky a{min-height:40px; height:40px; font-size:15px; border-radius:11px; flex-wrap:nowrap; white-space:nowrap; gap:6px; padding:4px 10px; line-height:1.2}
+  .sticky a svg{width:18px; height:18px; flex:0 0 auto}
+  .pick-tabs button{min-height:38px; font-size:13px; padding:5px 8px; border-radius:11px}
+  .cust-mini-btn{min-height:36px; font-size:12px}
+  #member-edit-btn{min-height:36px !important; font-size:12px; padding:4px 12px !important}
 </style>
 </head>
 <body data-view="customer" data-cpage="1">
