@@ -941,6 +941,7 @@
 
   /* ---------- 管理者ログイン・お客さんへ送る窓 ---------- */
   body[data-view="masa"] #admin-login{order:0}
+  body[data-view="masa"] #customer-preview{order:0}
   body[data-view="masa"] #send-window{order:2}
   body[data-view="masa"] #orderers{order:3}
   body[data-view="masa"] #records{order:4}
@@ -959,6 +960,13 @@
   .admin-sub-btn{flex:1 1 160px; border:2px solid var(--sea); background:var(--surface); color:var(--sea)}
   .admin-btns button:disabled{opacity:.5; cursor:not-allowed}
   .admin-status{margin:12px 0 0; font-size:16.5px; font-weight:700; line-height:1.55}
+  /* ---------- お客さんの画面を確認（管理画面の上部） ---------- */
+  .preview-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid var(--gold); border-radius:var(--radius); padding:16px 14px; min-width:0; overflow:hidden}
+  .preview-box p{margin:0; color:var(--ink2); font-size:15.5px; line-height:1.6}
+  .preview-btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .preview-btns button{flex:1 1 160px; min-height:47px; font-size:18px; font-weight:900; border-radius:12px; padding:8px 18px; line-height:1.35}
+  .preview-ja-btn{border:none; background:var(--sea); color:#fff}
+  .preview-en-btn{border:2px solid var(--sea); background:var(--surface); color:var(--sea)}
   .sw-resume{display:none; background:#fff1e6; border:1.5px solid var(--accent); border-radius:12px; padding:12px 14px; font-size:17.5px; font-weight:900; margin:0 0 14px}
   .sw-member-list{display:grid; gap:8px; margin-top:10px}
   .sw-member-row{display:flex; align-items:center; gap:12px; background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer}
@@ -1112,6 +1120,18 @@
       <p class="admin-status" id="admin-status" role="status"></p>
     </div>
     <p class="note-small" id="admin-note" style="margin-top:8px">ログインするとサーバーの全員分が見られます</p>
+  </section>
+
+  <!-- ===== お客さんの画面を確認（管理画面から言語を選んで切り替え） ===== -->
+  <section id="customer-preview" class="only-masa">
+    <h2>お客さんの画面を確認</h2>
+    <div class="preview-box">
+      <p>お客さんに見えている画面を、そのまま確認できます。戻る時は、上の「まささんの画面」を押してください。</p>
+      <div class="preview-btns" role="group" aria-label="お客さんの画面を確認">
+        <button type="button" class="preview-ja-btn" id="preview-ja-btn">日本語で見る</button>
+        <button type="button" class="preview-en-btn" id="preview-en-btn">英語で見る</button>
+      </div>
+    </div>
   </section>
 
   <!-- ===== Masa composer ===== -->
@@ -4244,6 +4264,14 @@
   var langEnBtn = document.getElementById('lang-en');
   if(langJaBtn) langJaBtn.addEventListener('click', function(){ setLang('ja'); });
   if(langEnBtn) langEnBtn.addEventListener('click', function(){ setLang('en'); });
+
+  /* ---- 管理画面からお客さんの画面を確認：言語を選んでお客さん画面へ切り替える ----
+     setLang で言語と保存（sengyo_lang_v1）を更新し、setView でお客さん画面へ。
+     setView 内でも refreshLangUI が呼ばれるため、切り替え後の画面で選んだ言語が出る */
+  var previewJaBtn = document.getElementById('preview-ja-btn');
+  var previewEnBtn = document.getElementById('preview-en-btn');
+  if(previewJaBtn) previewJaBtn.addEventListener('click', function(){ setLang('ja'); setView('customer'); });
+  if(previewEnBtn) previewEnBtn.addEventListener('click', function(){ setLang('en'); setView('customer'); });
 
   document.getElementById('copy-btn').addEventListener('click', function(){
     openMessengerSend(lastOrderText, document.getElementById('copy-done'));
