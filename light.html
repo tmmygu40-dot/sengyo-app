@@ -584,6 +584,38 @@
   .confirm-box p{margin:0; font-size:16.5px; line-height:1.6; color:var(--ink2); overflow-wrap:break-word}
   .confirm-cancel{width:100%; margin-top:18px; min-height:62px; border-radius:14px; border:2px solid var(--sea); background:var(--surface); color:var(--sea); font-size:18px; font-weight:900}
   .confirm-ok{width:100%; margin-top:10px; min-height:62px; border-radius:14px; border:none; background:#c22f1d; color:#fff; font-size:18px; font-weight:900}
+  .confirm-ok-ship{background:var(--ok) !important}
+
+  /* ---------- 注文確認の中身（セット数・単品の内訳・合計を大きく出す） ---------- */
+  .confirm-detail{margin-top:16px; background:var(--surface2); border-radius:14px; padding:16px}
+  .confirm-detail[hidden]{display:none !important}
+  .confirm-detail ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .confirm-detail li{display:flex; flex-wrap:wrap; gap:2px 12px; justify-content:space-between; align-items:baseline; font-size:18px; font-weight:700; line-height:1.45}
+  .confirm-detail li .cd-name{min-width:0; overflow-wrap:break-word}
+  .confirm-detail li .cd-amt{font-weight:900; font-size:20px; color:var(--sea); white-space:nowrap}
+  .confirm-total{display:flex; flex-wrap:wrap; gap:2px 12px; justify-content:space-between; align-items:baseline; border-top:2px dashed var(--line); margin-top:14px; padding-top:12px}
+  .confirm-total .ct-label{font-weight:900; font-size:19px}
+  .confirm-total .ct-num{font-size:46px; font-weight:900; color:var(--sea); line-height:1.1}
+  .confirm-total-sub{margin:6px 0 0 !important; font-size:15px !important; text-align:right}
+
+  /* ---------- 発送のお知らせ：送る前の文面プレビュー ---------- */
+  .confirm-box pre{
+    white-space:pre-wrap; font-family:inherit; font-size:16.5px; line-height:1.6; text-align:left;
+    background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0 0;
+    overflow-wrap:break-word; word-break:break-word; max-width:100%;
+  }
+  .confirm-box .ship-to{font-weight:900; color:var(--ink); font-size:17px}
+
+  /* ---------- 写真の拡大表示（タップで大きく） ---------- */
+  .zoomable{cursor:zoom-in}
+  .photo-viewer{position:fixed; inset:0; z-index:90; background:rgba(6,22,30,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px}
+  .photo-viewer[hidden]{display:none !important}
+  .photo-viewer img{max-width:100%; max-height:calc(100dvh - 170px); object-fit:contain; border-radius:12px; background:var(--surface2)}
+  .photo-viewer .pv-cap{color:#fff; font-size:18px; font-weight:900; margin-top:14px; text-align:center; line-height:1.45; overflow-wrap:break-word; max-width:640px}
+  .photo-viewer .pv-close{
+    margin-top:16px; min-width:min(320px,80vw); min-height:62px; border:none; border-radius:14px;
+    background:var(--accent); color:#fff; font-size:20px; font-weight:900; padding:10px 24px;
+  }
 
   /* ---------- Customer management （お客さんの管理） ---------- */
   .cust-box{background:var(--surface); border:2px solid var(--sea); border-radius:var(--radius); padding:20px; min-width:0; overflow:hidden}
@@ -982,7 +1014,7 @@
   <!-- ===== Ship notice (simple, masa only) ===== -->
   <section id="ship-simple" class="only-masa">
     <h2>発送・お届けのお知らせ（今回注文した人だけ）</h2>
-    <p class="lead">発送したら、ここに<b>お届け予定日</b>を入れてボタンを押すだけです。送るのは<b>今回注文した人だけ</b>で、会員全員ではありません。</p>
+    <p class="lead">発送したら、ここに<b>お届け予定日</b>を入れてボタンを押してください。<b>送る前に、文面の確認が出ます。</b>送るのは<b>今回注文した人だけ</b>で、会員全員ではありません。</p>
     <div class="cust-box">
       <div class="ship-box" id="ship-box" style="margin-top:0; border-top:none; padding-top:0">
         <label class="f" style="margin-top:0" for="c-deliver">お届け予定日 <span>（ここに入れてください。入れた日が、そのままお客さんの画面と発送の文面に出ます）</span></label>
@@ -1212,9 +1244,33 @@
   <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="order-confirm-title" aria-describedby="order-confirm-msg">
     <h3 id="order-confirm-title">注文の確認</h3>
     <p id="order-confirm-msg">ご注文内容を確認してください。よろしければ『注文する』を押してください。</p>
+    <div class="confirm-detail" id="order-confirm-detail" hidden>
+      <ul id="order-confirm-items"></ul>
+      <div class="confirm-total"><span class="ct-label">合計</span><span class="ct-num" id="order-confirm-total"></span></div>
+      <p class="confirm-total-sub" id="order-confirm-total-sub"></p>
+    </div>
     <button type="button" class="confirm-cancel" id="order-confirm-cancel">やめる</button>
     <button type="button" class="confirm-ok confirm-ok-order" id="order-confirm-ok">注文する</button>
   </div>
+</div>
+
+<!-- 発送のお知らせの二重確認：文面のプレビューを見せて、もう一度「本当に送る」を押した時だけ送る -->
+<div class="confirm-overlay" id="ship-confirm" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="ship-confirm-title" aria-describedby="ship-confirm-names">
+    <h3 id="ship-confirm-title">この文面で送りますか？</h3>
+    <p class="ship-to" id="ship-confirm-names">送る相手：今回注文した人だけ</p>
+    <p style="margin-top:6px">送る文面はこれです。間違いがないか見てください。</p>
+    <pre id="ship-confirm-text"></pre>
+    <button type="button" class="confirm-cancel" id="ship-confirm-cancel">やめる（送らない）</button>
+    <button type="button" class="confirm-ok confirm-ok-ship" id="ship-confirm-ok">本当に送る</button>
+  </div>
+</div>
+
+<!-- 写真の拡大表示：魚・単品・野菜の写真をタップすると大きく出る -->
+<div class="photo-viewer" id="photo-viewer" hidden>
+  <img id="photo-viewer-img" alt="" />
+  <p class="pv-cap" id="photo-viewer-cap"></p>
+  <button type="button" class="pv-close" id="photo-viewer-close">閉じる ✕</button>
 </div>
 
 <!-- 削除の確認：うっかり押してもすぐには消えない -->
@@ -2026,12 +2082,36 @@
   var orderConfirmMsg = document.getElementById('order-confirm-msg');
   var orderConfirmOk = document.getElementById('order-confirm-ok');
   var orderConfirmCancel = document.getElementById('order-confirm-cancel');
+  var orderConfirmDetail = document.getElementById('order-confirm-detail');
+  var orderConfirmItems = document.getElementById('order-confirm-items');
+  var orderConfirmTotal = document.getElementById('order-confirm-total');
+  var orderConfirmTotalSub = document.getElementById('order-confirm-total-sub');
   var pendingOrderAction = null;
   var lastFocusBeforeOrderConfirm = null;
-  function askOrderConfirm(kind, message, okText, onOk){
+  function askOrderConfirm(kind, message, okText, onOk, detail){
     pendingOrderAction = onOk;
     if(orderConfirmTitle) orderConfirmTitle.textContent = kind === 'skip' ? '見送りの確認' : '注文の確認';
     if(orderConfirmMsg) orderConfirmMsg.textContent = message;
+    /* 注文の時は、セット数・単品の内訳と合計金額を大きく出す（見送りの時は出さない） */
+    if(orderConfirmDetail){
+      if(detail && detail.items && detail.items.length){
+        if(orderConfirmItems){
+          orderConfirmItems.innerHTML = '';
+          detail.items.forEach(function(it){
+            var li = document.createElement('li');
+            var nm = document.createElement('span'); nm.className = 'cd-name'; nm.textContent = it.name;
+            var am = document.createElement('span'); am.className = 'cd-amt'; am.textContent = it.amt;
+            li.appendChild(nm); li.appendChild(am);
+            orderConfirmItems.appendChild(li);
+          });
+        }
+        if(orderConfirmTotal) orderConfirmTotal.textContent = detail.total || '';
+        if(orderConfirmTotalSub) orderConfirmTotalSub.textContent = detail.sub || '';
+        orderConfirmDetail.hidden = false;
+      } else {
+        orderConfirmDetail.hidden = true;
+      }
+    }
     if(orderConfirmOk){
       orderConfirmOk.textContent = okText;
       orderConfirmOk.className = 'confirm-ok ' + (kind === 'skip' ? 'confirm-ok-skip' : 'confirm-ok-order');
@@ -2535,7 +2615,17 @@
       return;
     }
     errEl.style.display = 'none';
-    askOrderConfirm('order', 'ご注文内容を確認してください。今月分（合計 $' + grandTotal() + '）を、' + me.name + 'さんの会員登録の内容で注文します。よろしければ『注文する』を押してください。', '注文する', function(){ doOrder(); });
+    /* 確認では、セット数・単品の内訳と合計金額を大きく出す */
+    var confirmItems = [];
+    if(qty > 0) confirmItems.push({ name:'150ドルセット × ' + qty + 'セット', amt:'$' + (PRICE * qty) });
+    addonsPre.forEach(function(it){
+      confirmItems.push({ name:it.name + '　' + (it.addAmt || it.amt) + '（' + priceLabel(it) + '）', amt:'$' + fmtNum(addonEstUSD(it)) });
+    });
+    askOrderConfirm('order', 'ご注文内容を確認してください。' + me.name + 'さんの会員登録の内容で注文します。よろしければ『注文する』を押してください。', '注文する', function(){ doOrder(); }, {
+      items: confirmItems,
+      total: '$' + grandTotal(),
+      sub: '約' + fmtMMK(grandTotal()) + 'チャット（注文した日のレートで計算）／150ドル以上は送料無料'
+    });
   });
   function doOrder(){
     var me = (typeof myMember === 'function') ? myMember() : null;
@@ -2632,7 +2722,7 @@
     shipBtn.textContent = shipped ? '送信済みです（押すと取り消し）' : '今回注文した人だけに、発送・お届けのお知らせを送る';
     shipNote.textContent = shipped
       ? '送信しました。「お客さんに届く画面」に「送りました」と「お届け予定日」が出ています。もう一度押すと取り消せます。'
-      : 'まだ送っていません。押すと、今回注文した人だけへお知らせを送り（会員全員には送りません）、「お客さんに届く画面」にも「送りました」と「お届け予定日」が出ます。';
+      : 'まだ送っていません。押すと、送る文面の確認が出ます。「本当に送る」を押した時だけ、今回注文した人だけへ送ります（会員全員には送りません）。';
     var ssr = document.getElementById('ship-send-result');
     if(ssr && !shipped) ssr.style.display = 'none';
     if(shipped){
@@ -2655,43 +2745,76 @@
     renderDeliver();
   }
   var lastShipSendText = '';
+  /* 発送のお知らせは二重確認：ボタンを押してもすぐには送らず、
+     先に文面のプレビューを見せて、もう一度「本当に送る」を押した時だけ送る */
+  var shipConfirmOverlay = document.getElementById('ship-confirm');
+  var shipConfirmNames = document.getElementById('ship-confirm-names');
+  var shipConfirmText = document.getElementById('ship-confirm-text');
+  var shipConfirmOk = document.getElementById('ship-confirm-ok');
+  var shipConfirmCancel = document.getElementById('ship-confirm-cancel');
+  var lastFocusBeforeShipConfirm = null;
+  function buildShipSendText(){
+    var d = currentDeliver();
+    return '【お楽しみ鮮魚便】発送・お届けのお知らせ\n\n' +
+      '鮮魚便を発送しました。\n' +
+      'お届け予定日：' + (d || '発送の時に決まります') + '\n' +
+      '真空パック・冷凍で送りました。到着まで冷凍のままお待ちください。';
+  }
+  function shipTargetsText(verb){
+    return verb + '相手：今回注文した人だけ ' + currentOrderers.length + '人（' +
+      currentOrderers.map(function(c){ return c.name || '名前なし'; }).join('・') + '）。会員全員には送りません。';
+  }
+  function closeShipConfirm(){
+    if(shipConfirmOverlay) shipConfirmOverlay.hidden = true;
+    if(lastFocusBeforeShipConfirm && lastFocusBeforeShipConfirm.focus) lastFocusBeforeShipConfirm.focus();
+  }
+  function doShipSend(){
+    /* 今回の注文者全員への送信（試作品では画面上の表示で再現） */
+    shipped = true;
+    document.getElementById('ship-send-names').textContent = shipTargetsText('送った');
+    document.getElementById('ship-send-text').textContent = lastShipSendText;
+    document.getElementById('ship-send-copy-done').textContent = '';
+    var ssr2 = document.getElementById('ship-send-result');
+    ssr2.style.display = 'block';
+    ssr2.classList.remove('pop-in'); void ssr2.offsetWidth; ssr2.classList.add('pop-in');
+    renderShip();
+    var ssr3 = document.getElementById('ship-send-result');
+    if(ssr3) ssr3.scrollIntoView({ behavior:'smooth', block:'center' });
+    /* ここでも自動では開かない。パネル内の「送る」ボタンの直接タップでのみ開く */
+  }
+  if(shipConfirmOk) shipConfirmOk.addEventListener('click', function(){
+    if(shipConfirmOverlay) shipConfirmOverlay.hidden = true;
+    doShipSend();
+  });
+  if(shipConfirmCancel) shipConfirmCancel.addEventListener('click', closeShipConfirm);
+  if(shipConfirmOverlay) shipConfirmOverlay.addEventListener('click', function(e){ if(e.target === shipConfirmOverlay) closeShipConfirm(); });
   shipBtn.addEventListener('click', function(){
     var err = document.getElementById('ship-err');
-    if(!shipped && currentOrderers.length === 0){
+    if(shipped){
+      /* 送信済みの取り消しは、今まで通りそのまま取り消す */
+      if(err) err.style.display = 'none';
+      shipped = false;
+      renderShip();
+      return;
+    }
+    if(currentOrderers.length === 0){
       if(err){ err.textContent = '今回の注文者がまだいません。注文が入ってから送ってください。'; err.style.display = 'block'; }
       return;
     }
-    if(!shipped && !currentDeliver()){
+    if(!currentDeliver()){
       if(err){ err.textContent = '先に、上の欄にお届け予定日を入れてください。'; err.style.display = 'block'; }
       var deliverIn = document.getElementById('c-deliver');
       if(deliverIn) deliverIn.focus();
       return;
     }
     if(err) err.style.display = 'none';
-    shipped = !shipped;
-    if(shipped){
-      /* 今回の注文者全員への送信（試作品では画面上の表示で再現） */
-      var d = currentDeliver();
-      lastShipSendText =
-        '【お楽しみ鮮魚便】発送・お届けのお知らせ\n\n' +
-        '鮮魚便を発送しました。\n' +
-        'お届け予定日：' + (d || '発送の時に決まります') + '\n' +
-        '真空パック・冷凍で送りました。到着まで冷凍のままお待ちください。';
-      document.getElementById('ship-send-names').textContent =
-        '送った相手：今回注文した人だけ ' + currentOrderers.length + '人（' +
-        currentOrderers.map(function(c){ return c.name || '名前なし'; }).join('・') + '）。会員全員には送っていません。';
-      document.getElementById('ship-send-text').textContent = lastShipSendText;
-      document.getElementById('ship-send-copy-done').textContent = '';
-      var ssr2 = document.getElementById('ship-send-result');
-      ssr2.style.display = 'block';
-      ssr2.classList.remove('pop-in'); void ssr2.offsetWidth; ssr2.classList.add('pop-in');
-    }
-    renderShip();
-    if(shipped){
-      var ssr3 = document.getElementById('ship-send-result');
-      if(ssr3) ssr3.scrollIntoView({ behavior:'smooth', block:'center' });
-    }
-    /* ここでも自動では開かない。パネル内の「送る」ボタンの直接タップでのみ開く */
+    /* 文面を作って、プレビュー＋再確認を出す。ここではまだ送らない */
+    lastShipSendText = buildShipSendText();
+    if(shipConfirmNames) shipConfirmNames.textContent = shipTargetsText('送る');
+    if(shipConfirmText) shipConfirmText.textContent = lastShipSendText;
+    lastFocusBeforeShipConfirm = document.activeElement;
+    if(shipConfirmOverlay) shipConfirmOverlay.hidden = false;
+    if(shipConfirmCancel) shipConfirmCancel.focus();
   });
   var shipSendMessenger = document.getElementById('ship-send-messenger');
   if(shipSendMessenger) shipSendMessenger.addEventListener('click', function(){
@@ -2921,6 +3044,87 @@
   window.addEventListener('load', queueFit);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
   fitLists();
+
+  /* ---- 写真の拡大表示：お客さん画面・管理画面の魚・単品・野菜の写真をタップすると大きく出る ----
+     対象は、今月の内容・単品カード・野菜ギャラリー・野菜の大きな写真（お客さん画面）と、
+     いつもの魚たち・保管庫・お知らせ作りの魚／単品リストの写真（管理画面）。
+     ボタンやリンクの中の写真（写真を選ぶリストの小さい写真など）は対象にしない */
+  var pvOverlay = document.getElementById('photo-viewer');
+  var pvImg = document.getElementById('photo-viewer-img');
+  var pvCap = document.getElementById('photo-viewer-cap');
+  var pvClose = document.getElementById('photo-viewer-close');
+  var pvLastFocus = null;
+  var PV_SCOPES = ['#cv-list', '#addon-grid', '#catalog-grid', '#pick-groups', '#pick-list', '#extra-list', '.veg-gallery', '.veggie', '.ship-example'];
+  var PV_SCOPE = PV_SCOPES.join(', ');
+  var PV_IMG_SELECTOR = PV_SCOPES.map(function(s){ return s + ' img'; }).join(', ');
+  function pvCaptionFor(img){
+    var fig = img.closest ? img.closest('figure') : null;
+    if(fig){
+      var cap = fig.querySelector('figcaption');
+      if(cap && cap.textContent.trim()) return cap.textContent.trim();
+    }
+    if(img.getAttribute('alt')) return img.getAttribute('alt');
+    /* 管理画面のリストの写真は alt が無いので、その行の名前欄から名前を取る */
+    var reg = img.closest ? img.closest('.reg') : null;
+    if(reg){
+      var nm = reg.querySelector('.reg-name');
+      if(nm && nm.value && nm.value.trim()) return nm.value.trim() + 'の写真';
+    }
+    return '';
+  }
+  function openPhotoViewer(img){
+    if(!pvOverlay || !pvImg) return;
+    pvImg.src = img.currentSrc || img.src;
+    var cap = pvCaptionFor(img);
+    pvImg.alt = cap;
+    if(pvCap) pvCap.textContent = cap;
+    pvLastFocus = document.activeElement;
+    pvOverlay.hidden = false;
+    if(pvClose) pvClose.focus();
+  }
+  function closePhotoViewer(){
+    if(pvOverlay) pvOverlay.hidden = true;
+    if(pvImg) pvImg.removeAttribute('src');
+    if(pvLastFocus && pvLastFocus.focus) pvLastFocus.focus();
+  }
+  function markZoomable(){
+    document.querySelectorAll(PV_IMG_SELECTOR).forEach(function(img){
+      if(img.closest('button, a, .pp-panel')) return;
+      img.classList.add('zoomable');
+      if(!img.getAttribute('title')) img.setAttribute('title', 'タップで大きく表示');
+      /* キーボードでも開けるよう、ボタンとして扱う */
+      if(!img.hasAttribute('tabindex')){
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        var cap = pvCaptionFor(img);
+        img.setAttribute('aria-label', (cap ? cap + 'を' : '写真を') + '大きく表示');
+      }
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if(!t || t.tagName !== 'IMG' || !t.classList || !t.classList.contains('zoomable')) return;
+    e.preventDefault();
+    openPhotoViewer(t);
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || t.tagName !== 'IMG') return;
+    if(t.closest('button, a, .pp-panel, .hero')) return;
+    if(!t.closest(PV_SCOPE)) return;
+    openPhotoViewer(t);
+  });
+  if(pvClose) pvClose.addEventListener('click', closePhotoViewer);
+  if(pvOverlay) pvOverlay.addEventListener('click', function(e){ if(e.target === pvOverlay) closePhotoViewer(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && pvOverlay && !pvOverlay.hidden) closePhotoViewer();
+  });
+  if(window.MutationObserver){
+    var pvObs = new MutationObserver(function(){ markZoomable(); });
+    pvObs.observe(document.body, { childList:true, subtree:true });
+  }
+  markZoomable();
 })();
 </script>
 </body>
