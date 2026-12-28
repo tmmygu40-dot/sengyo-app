@@ -1331,14 +1331,14 @@
   <!-- ===== 「海の声」公式動画（au公式YouTube。タップした時だけプレーヤーを読み込む） ===== -->
   <section id="uminokoe" class="only-customer">
     <h2 data-i18n="umi-h2">♪ 海の声</h2>
-    <p class="lead" data-i18n="umi-lead">海の歌をどうぞ。タップすると流れます。</p>
+    <p class="lead" data-i18n="umi-lead">海の歌をどうぞ。タップすると動画が出ます。</p>
     <div class="yt-box" id="yt-box">
       <button type="button" class="yt-facade" id="yt-facade" data-i18n-aria="umi-aria" aria-label="「海の声」の動画を再生する">
         <img src="https://i.ytimg.com/vi/-zQWavER7to/hqdefault.jpg" alt="「海の声」フルver. / 浦島太郎（桐谷健太）【公式】" loading="lazy" />
         <span class="yt-play" aria-hidden="true">▶</span>
       </button>
     </div>
-    <p class="note-small" style="text-align:center; margin-top:8px" data-i18n="umi-note">au公式の動画です。タップするとYouTubeで再生されます。</p>
+    <p class="note-small" style="text-align:center; margin-top:8px" data-i18n="umi-note">au公式の動画です。動画の中の再生ボタンを押すと、音が出ます。</p>
   </section>
 
   <!-- ===== How it works ===== -->
@@ -1756,8 +1756,8 @@
   /* HTMLに書かれた固定文面の英語辞書（日本語は原文を捕まえて使う） */
   var EN_STATIC = {
     'umi-h2': '♪ Umi no Koe (Song of the Sea)',
-    'umi-lead': 'A song of the sea for you. Tap to play.',
-    'umi-note': 'Official au video. Tap to play on YouTube.',
+    'umi-lead': 'A song of the sea for you. Tap to show the video.',
+    'umi-note': 'Official au video. Press the play button in the video to hear the sound.',
     'umi-aria': 'Play the "Umi no Koe" video',
     'hero-tag': 'Delivered once a month',
     'hero-h1-1': 'Fresh Fish',
@@ -4562,7 +4562,7 @@
       if(!box) return;
       var ifr = document.createElement('iframe');
       ifr.className = 'yt-iframe';
-      ifr.src = 'https://www.youtube-nocookie.com/embed/-zQWavER7to?autoplay=1&rel=0&playsinline=1';
+      ifr.src = 'https://www.youtube.com/embed/-zQWavER7to?rel=0&playsinline=1';
       ifr.title = '「海の声」 フルver. / 浦島太郎（桐谷健太） 【公式】';
       ifr.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture; web-share');
       ifr.setAttribute('allowfullscreen', '');
