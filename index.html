@@ -277,6 +277,10 @@
     background:var(--surface); color:var(--sea); font-size:28px; font-weight:900; line-height:1;
   }
   .qty .n{font-size:26px; font-weight:900; min-width:64px; text-align:center}
+  .tako-box{display:flex; gap:12px; align-items:center; background:var(--surface2); border-radius:14px; padding:10px 12px; margin:12px 0 4px}
+  .tako-box img{width:84px; height:84px; object-fit:cover; border-radius:10px; flex:0 0 auto}
+  .tako-box .tako-name{margin:0; font-weight:900; font-size:19px}
+  .tako-box .tako-price{color:var(--accent); font-weight:900}
   .total-line{display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; align-items:baseline; border-top:1px dashed var(--line); padding-top:12px; margin-top:10px}
   .total-line .t, .total-line .v{min-width:0; overflow-wrap:break-word}
   .total-line .t{font-weight:700; color:var(--ink2)}
@@ -509,6 +513,7 @@
   .reg-price-row{display:flex; align-items:center; gap:8px; font-weight:900; font-size:16px; min-width:0}
   .reg-price-row .reg-price{flex:1 1 auto; min-width:0; text-align:center; font-weight:900; font-size:19px}
   .reg-price-row .reg-unit-kg, .reg-price-row .reg-unit-price{flex:1 1 0; min-width:0; text-align:center; font-weight:900; font-size:20px; padding:11px 8px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:52px; font-family:inherit}
+  .reg-price-row .reg-unit-sel{flex:1 1 auto; min-width:0; font-weight:900; font-size:18px; padding:11px 8px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:52px; font-family:inherit}
   .reg-price-note{font-size:14.5px; color:var(--ink2); font-weight:500; line-height:1.5}
   .reg.off-month{opacity:.6}
   /* 単品の行も魚と同じシンプルな縦並びにする：
@@ -1045,7 +1050,7 @@
   <section id="to-page2" class="only-customer">
     <div class="to-page2-box">
       <h3 data-i18n="to-page2-h3">単品注文は、2ページ目にあります</h3>
-      <p data-i18n-html="to-page2-p">イカ・イカ墨・海老などの<b>単品注文（kg単位）</b>は、<b>加工品</b>（味噌漬け・西京漬け・味醂干し・アジの開き）も含めて、2ページ目にまとめました。<b>野菜のおまけ</b>と<b>注文からお届けまで</b>も、2ページ目で見られます。</p>
+      <p data-i18n-html="to-page2-p">イカ・タコ・海老などの<b>単品注文</b>は、<b>加工品</b>（味噌漬け・西京漬け・味醂干し・アジの開き）も含めて、2ページ目にまとめました。<b>野菜のおまけ</b>と<b>注文からお届けまで</b>も、2ページ目で見られます。</p>
       <button type="button" class="to-page2-btn" id="to-page2-btn" data-i18n="to-page2-btn">単品注文のページを開く →</button>
     </div>
   </section>
@@ -1157,7 +1162,7 @@
       <label class="f" for="c-rate">今日のレート <span>（1ドル＝何チャットか）</span></label>
       <input type="text" inputmode="numeric" id="c-rate" value="5500" />
 
-      <label class="f">単品注文の商品リスト <span>（値段は、商品の行で「何kg ＝ 何ドル」を1つずつ入れられます。例：2kg ＝ 20ドル）</span></label>
+      <label class="f">単品注文の商品リスト <span>（値段は、商品の行で単位と「量 ＝ 金額」を1つずつ入れられます。例：2kg ＝ 20ドル、1パック ＝ 3ドル）</span></label>
       <div class="pick-list" id="extra-list"></div>
       <button type="button" class="add-btn" id="add-extra-btn">＋ 商品を追加する</button>
 
@@ -1384,17 +1389,17 @@
     <div class="catalog" id="catalog-grid"></div>
   </section>
 
-  <!-- ===== Single items (1kg units, total $150+) ===== -->
+  <!-- ===== Single items (per-unit prices, total $150+) ===== -->
   <section id="addons" class="only-customer">
     <div class="h2-row">
-      <h2 data-i18n="addons-h2">単品注文（kg単位）</h2>
+      <h2 data-i18n="addons-h2">単品注文</h2>
       <img src="assets/inline-a56f11742f.jpg" alt="" aria-hidden="true" />
     </div>
-    <p class="lead" data-i18n-html="addons-lead">メインは1ページ目の「今月の150ドルセット」ですが、イカやイカ墨など決まったものが欲しい時は、単品でも注文できます。<b>加工品</b>（味噌漬け・西京漬け・味醂干し・アジの開き）もあります。単品は<b>kg単位</b>（商品ごとに決まった重さ）で、品を組み合わせて<b>合計150ドル以上</b>になると注文できます。<b>お届けまでにお時間をいただく場合があります</b>。ホテルや日本食レストランの方もどうぞ。</p>
-    <p class="promise-note" data-i18n-html="addons-price-note"><b>単品の値段：</b>商品ごとに<b>「何kg ＝ 何ドル」</b>で決まっています（例：1kg ＝ 15ドル、2kg ＝ 20ドルなど、商品によって違います）。各商品のカードに書いてある値段が、そのまま計算のもとになります。<b>金額はドルで計算し、チャットの金額は、注文した日のレートで計算します</b>（今は1ドル＝<span id="rate-now">5,500</span>チャットで計算）。</p>
-    <p class="note-small" id="addon-unit-note" style="margin:0 0 12px" data-i18n="addons-unit-note">単品は、表示の重さ（○kg）の単位で増えます。量を増やす時は、その重さずつ増えていきます。</p>
+    <p class="lead" data-i18n-html="addons-lead">メインは1ページ目の「今月の150ドルセット」ですが、イカや海老など決まったものが欲しい時は、単品でも注文できます。<b>加工品</b>（味噌漬け・西京漬け・味醂干し・アジの開き）もあります。単品は<b>商品ごとの単位</b>（kg・パック・本など）で、品を組み合わせて<b>合計150ドル以上</b>になると注文できます。<b>お届けまでにお時間をいただく場合があります</b>。ホテルや日本食レストランの方もどうぞ。</p>
+    <p class="promise-note" data-i18n-html="addons-price-note"><b>単品の値段：</b>商品ごとに<b>「1kg ＝ 何ドル」「1パック ＝ 何ドル」</b>のように決まっています（例：1kg ＝ 15ドル、1パック ＝ 3ドルなど、商品によって違います）。各商品のカードに書いてある値段が、そのまま計算のもとになります。<b>金額はドルで計算し、チャットの金額は、注文した日のレートで計算します</b>（今は1ドル＝<span id="rate-now">5,500</span>チャットで計算）。</p>
+    <p class="note-small" id="addon-unit-note" style="margin:0 0 12px" data-i18n="addons-unit-note">単品は、表示の単位（kg・パック・本など）で増えます。量を増やす時は、その単位ずつ増えていきます。</p>
     <div class="catalog" id="addon-grid"></div>
-    <p class="note-small" style="margin-top:10px" data-i18n="addons-foot-note">※ 欲しい品の「単品で注文する」を押して、kgで量を入れると、1ページ目の注文欄にそのまま反映されます。注文欄に合計金額が大きく出て、「あと○ドルで150ドルです」と分かります。単品だけの注文もできます。その場合は、1ページ目の注文欄でセット数を「× 0」にしてください。</p>
+    <p class="note-small" style="margin-top:10px" data-i18n="addons-foot-note">※ 欲しい品の「単品で注文する」を押して、量を選ぶと、1ページ目の注文欄にそのまま反映されます。注文欄に合計金額が大きく出て、「あと○ドルで150ドルです」と分かります。単品だけの注文もできます。その場合は、1ページ目の注文欄でセット数を「× 0」にしてください。</p>
     <button type="button" class="back-btn back-to-page1" style="margin-top:14px" data-i18n="addons-back">← 1ページ目の注文欄へ戻る</button>
   </section>
 
@@ -1433,7 +1438,7 @@
   <section id="order" class="only-customer">
     <p class="promise-note" id="deadline-line" style="display:none">今月分の注文は <b id="deadline-text"></b> まで</p>
     <div class="order-box">
-      <div class="chosen-box" id="addon-box"><span data-i18n="addon-box-prefix">単品注文（kg単位）：</span><b id="addon-list"></b><br /><span class="note-small" id="addon-est"></span></div>
+      <div class="chosen-box" id="addon-box"><span data-i18n="addon-box-prefix">単品注文：</span><b id="addon-list"></b><br /><span class="note-small" id="addon-est"></span></div>
       <div class="qty-row">
         <span class="lbl" data-i18n="qty-label">セット数</span>
         <div class="qty">
@@ -1443,6 +1448,21 @@
         </div>
       </div>
       <p class="note-small" id="qty-note" style="display:none" data-i18n="qty-note">セット数 0 ＝ 今月はセットなしで、単品だけの注文になります（単品の合計が150ドル以上で注文できます）。</p>
+      <div class="tako-box">
+        <img src="assets/sakana-26.jpg" alt="" aria-hidden="true" />
+        <div>
+          <p class="tako-name"><span data-i18n="tako-name">たこ焼きセット</span>　<span class="tako-price">$100</span></p>
+          <p class="note-small" style="margin:0" data-i18n="tako-desc">たこ焼き器・タコ・青のり・特製ソースが入ったセットです</p>
+        </div>
+      </div>
+      <div class="qty-row">
+        <span class="lbl" data-i18n="tako-qty-label">たこ焼きセット数</span>
+        <div class="qty">
+          <button type="button" id="tqty-minus" aria-label="たこ焼きセット数を減らす" data-i18n-aria="tako-minus-aria">−</button>
+          <span class="n" id="tqty-num">× 0</span>
+          <button type="button" id="tqty-plus" aria-label="たこ焼きセット数を増やす" data-i18n-aria="tako-plus-aria">＋</button>
+        </div>
+      </div>
       <div class="grand" id="grand-box">
         <div class="g-label" data-i18n="grand-label">合計金額（セット分＋単品分）</div>
         <div class="g-num" id="grand-total">$150</div>
@@ -1659,7 +1679,7 @@
     'cancel-note-normal': { ja:'注文の取り消し・変更は、発送前ならMessengerでまささんへ連絡すれば大丈夫です。（キャンセルも同じです）', en:'To change or cancel your order, just contact Masa-san on Messenger before shipping. (Cancellations are the same.)' },
     'err-ordered': { ja:'今月分は注文済みです。変更・取り消しはMessengerで連絡してください。', en:'You have already ordered this month. For changes or cancellation, please contact us on Messenger.' },
     'err-need-member': { ja:'先に会員登録をしてください（1回だけです）。登録すると、お名前・連絡先の入力は要りません。', en:'Please sign up first (just once). After signing up, you won\u2019t need to enter your name or contact details.' },
-    'err-need-items': { ja:'セット数を選ぶか、2ページ目の「単品注文（kg単位）」で品を「単品で注文する」にしてください。', en:'Please choose the number of sets, or select items under \u201CSingle Items (by kg)\u201D on Page 2.' },
+    'err-need-items': { ja:'セット数を選ぶか、2ページ目の「単品注文」で品を「単品で注文する」にしてください。', en:'Please choose the number of sets, or select items under \u201CSingle Items\u201D on Page 2.' },
     'err-short': { ja:'合計が150ドルに届いていません。あと ${x} 分、単品を足すかセットを増やしてください。', en:'Your total is under $150. Please add ${x} more of single items, or add another set.' },
     'confirm-order-title': { ja:'注文の確認', en:'Check your order' },
     'confirm-skip-title': { ja:'見送りの確認', en:'Skip this month?' },
@@ -1670,12 +1690,15 @@
     'confirm-set-item': { ja:'150ドルセット × {qty}セット', en:'$150 set \u00D7 {qty}' },
     'confirm-total-sub': { ja:'約{mmk}チャット（注文した日のレートで計算）／150ドル以上は送料無料', en:'About {mmk} kyat (calculated at the rate on the day you order) / Free shipping on orders of $150 or more' },
     'member-err-name': { ja:'お名前を入れてください', en:'Please enter your name' },
-    'addon-badge': { ja:'{kg}kg単位で注文できます（チャットは注文した日のレートで計算）', en:'Order in {kg} kg units (kyat is calculated at the rate on the day you order)' },
+    'addon-badge': { ja:'{label}単位で注文できます（チャットは注文した日のレートで計算）', en:'Order in units of {label} (kyat is calculated at the rate on the day you order)' },
     'addon-price-line': { ja:'{price} ＝ 約{mmk}チャット', en:'{price} = about {mmk} kyat' },
     'addon-btn-on': { ja:'注文ずみ（外す）', en:'Added (tap to remove)' },
     'addon-btn-off': { ja:'単品で注文する', en:'Order this item' },
     'addon-group-kakou': { ja:'加工品', en:'Processed items' },
-    'addon-est': { ja:'単品分の合計：${est}（約{mmk}チャット）　※値段は商品ごとに「何kg ＝ 何ドル」で計算しています。チャットの金額は、注文した日のレートで計算します。お届けまでにお時間をいただく場合があります。', en:'Single items total: ${est} (about {mmk} kyat). * Prices are calculated per item as \u201CX kg = $Y\u201D. The kyat amount is calculated at the rate on the day you order. Delivery may take some time.' },
+    'addon-group-drink': { ja:'日本の飲み物', en:'Japanese drinks' },
+    'addon-drink-soon': { ja:'準備中です。もう少しお待ちください。', en:'Coming soon.' },
+    'tako-confirm-item': { ja:'たこ焼きセット × {qty}セット', en:'Takoyaki set \u00D7 {qty}' },
+    'addon-est': { ja:'単品分の合計：${est}（約{mmk}チャット）　※値段は商品ごとに「1kg ＝ 何ドル」「1パック ＝ 何ドル」のように決まっています。チャットの金額は、注文した日のレートで計算します。お届けまでにお時間をいただく場合があります。', en:'Single items total: ${est} (about {mmk} kyat). * Each item is priced per unit, like \u201C1 kg = $Y\u201D or \u201C1 pack = $Y\u201D. The kyat amount is calculated at the rate on the day you order. Delivery may take some time.' },
     'ship-status-date': { ja:'お届け予定は {d} です。', en:' Delivery is expected on {d}.' },
     'tl-ship-on': { ja:'発送しました（真空パック・冷凍）', en:'Shipped (vacuum-packed & frozen)' },
     'tl-ship-future': { ja:'真空パック・冷凍で発送 → 「発送しました」の連絡が届きます', en:'Ships vacuum-packed & frozen \u2192 you\u2019ll get a \u201CShipped\u201D message' },
@@ -1714,7 +1737,7 @@
     'cpage2-main': 'Single Items',
     'cpage2-sub': 'Veggie bonus & how delivery works',
     'to-page2-h3': 'Single-item orders are on Page 2',
-    'to-page2-p': 'Single items (by kg) \u2014 squid, squid ink, shrimp and more \u2014 plus <b>processed items</b> (miso-marinated, saikyo-marinated, mirin-dried, opened aji) are all on Page 2. The <b>veggie bonus</b> and <b>how ordering and delivery work</b> are also on Page 2.',
+    'to-page2-p': 'Single items \u2014 squid, octopus, shrimp and more \u2014 plus <b>processed items</b> (miso-marinated, saikyo-marinated, mirin-dried, opened aji) are all on Page 2. The <b>veggie bonus</b> and <b>how ordering and delivery work</b> are also on Page 2.',
     'to-page2-btn': 'Open the single-item page \u2192',
     'page2-h2': 'Single Items, Veggie Bonus & Delivery',
     'page2-lead': 'Choose what you want to see. When you\u2019re ready to order, go back to the order form at the top of Page 1.',
@@ -1772,11 +1795,11 @@
     'cap-sakuranbo': 'Cherries',
     'cap-asadori': 'Fresh-picked vegetables (pesticide-free)',
     'cap-raspberry': 'Raspberries',
-    'addons-h2': 'Single Items (by kg)',
-    'addons-lead': 'The main offer is the \u201C$150 set of the month\u201D on Page 1, but if you want specific things like squid or squid ink, you can also order single items. There are also <b>processed items</b> (miso-marinated, saikyo-marinated, mirin-dried, opened aji). Single items are sold <b>by kg</b> (in the weight units set for each item), and you can order when the items combined total <b>$150 or more</b>. <b>Delivery may take some time.</b> Hotels and Japanese restaurants are welcome too.',
-    'addons-price-note': '<b>Single item prices:</b> Each item is priced as <b>\u201CX kg = $Y\u201D</b> (e.g. 1 kg = $15, 2 kg = $20 \u2014 it differs by item). The price shown on each card is what we use to calculate. <b>Amounts are calculated in dollars, and the kyat amount is calculated at the rate on the day you order</b> (currently calculated at 1 dollar = <span id="rate-now">5,500</span> kyat).',
-    'addons-unit-note': 'Single items increase in the weight units shown (e.g. 1 kg at a time). When you increase the amount, it goes up by that weight each time.',
-    'addons-foot-note': '* Tap \u201COrder this item\u201D on the items you want and enter the amount in kg \u2014 they will appear in the order form on Page 1. The total is shown in large numbers, and you can see \u201CYou need $X more to reach $150\u201D. You can order single items only. In that case, set the number of sets to \u201C\u00D7 0\u201D in the order form on Page 1.',
+    'addons-h2': 'Single Items',
+    'addons-lead': 'The main offer is the \u201C$150 set of the month\u201D on Page 1, but if you want specific things like squid or shrimp, you can also order single items. There are also <b>processed items</b> (miso-marinated, saikyo-marinated, mirin-dried, opened aji). Each item is sold in its own unit (kg, pack, piece, and so on), and you can order when the items combined total <b>$150 or more</b>. <b>Delivery may take some time.</b> Hotels and Japanese restaurants are welcome too.',
+    'addons-price-note': '<b>Single item prices:</b> Each item is priced per unit, like <b>\u201C1 kg = $Y\u201D</b> or <b>\u201C1 pack = $Y\u201D</b> (e.g. 1 kg = $15, 1 pack = $3 \u2014 it differs by item). The price shown on each card is what we use to calculate. <b>Amounts are calculated in dollars, and the kyat amount is calculated at the rate on the day you order</b> (currently calculated at 1 dollar = <span id="rate-now">5,500</span> kyat).',
+    'addons-unit-note': 'Single items increase in the units shown (kg, pack, piece, and so on). When you increase the amount, it goes up by that unit each time.',
+    'addons-foot-note': '* Tap \u201COrder this item\u201D on the items you want and choose the amount \u2014 they will appear in the order form on Page 1. The total is shown in large numbers, and you can see \u201CYou need $X more to reach $150\u201D. You can order single items only. In that case, set the number of sets to \u201C\u00D7 0\u201D in the order form on Page 1.',
     'addons-back': '\u2190 Back to the order form on Page 1',
     'member-h3': 'Sign Up (first time only)',
     'member-note': 'When you sign up, you\u2019ll be registered as a member and receive the monthly announcement. Your order history is saved here too. Signing up is free.',
@@ -1797,7 +1820,12 @@
     'member-done-h3': 'You\u2019re signed up!',
     'member-done-note': 'That\u2019s all \u2014 you\u2019re signed up. This form won\u2019t appear next time. In the order form below, you don\u2019t need to enter your name or contact details. You can order right away.',
     'member-edit-btn': 'Edit my details',
-    'addon-box-prefix': 'Single items (by kg): ',
+    'addon-box-prefix': 'Single items: ',
+    'tako-name': 'Takoyaki Set',
+    'tako-desc': 'A set with a takoyaki maker, octopus, aonori seaweed and special sauce.',
+    'tako-qty-label': 'Takoyaki sets',
+    'tako-minus-aria': 'Decrease number of takoyaki sets',
+    'tako-plus-aria': 'Increase number of takoyaki sets',
     'qty-label': 'Number of sets',
     'qty-minus-aria': 'Decrease number of sets',
     'qty-plus-aria': 'Increase number of sets',
@@ -1935,6 +1963,12 @@
     { src:"assets/sakana-15.jpg", label:"お刺身にした鮮魚", cat:"tanpin" },
     { src:"assets/sakana-48.jpg", label:"味噌漬け", cat:"tanpin" },
     { src:"assets/inline-8cd1909c9a.jpg", label:"アジの開き（赤アジの干物）", cat:"tanpin" },
+    { src:"assets/masa-sazae.jpg", label:"サザエ", cat:"tanpin" },
+    { src:"assets/masa-shitabi.jpg", label:"舌平目", cat:"tanpin" },
+    { src:"assets/masa-ika.jpg", label:"イカ（動画から切り抜き）", cat:"tanpin" },
+    { src:"assets/masa-tachiuo.jpg", label:"太刀魚（干物）", cat:"tanpin" },
+    { src:"assets/masa-nori.jpg", label:"海苔", cat:"tanpin" },
+    { src:"assets/masa-asari.jpg", label:"あさりの佃煮", cat:"tanpin" },
     /* 野菜（おまけ用。選ぶリストには出さない。保管庫には残してある） */
     { src:"assets/yasai-16.jpg", label:"大根", cat:"yasai" },
     { src:"assets/yasai-12.jpg", label:"ミツバ", cat:"yasai" },
@@ -2037,20 +2071,31 @@
     { img:"assets/sakana-20.jpg", name:"サワラ", note:"1尾・西京漬けや塩焼きで", inMonth:true },
     { img:"assets/sakana-21.jpg", name:"キス", note:"5尾・天ぷらで美味しい", inMonth:true }
   ];
-  /* 単品注文のカタログ（kg単位。魚に限らず登録できる）
-     値段は商品ごとに「unitKg kg ＝ unitPrice ドル」で持つ。魚か魚以外かを選ぶ欄は置かない。
-     重さも金額も、管理画面の商品の行のマスで両方自由に変えられる（例：2kg＝20ドル）。
-     初期値：イカ・イカ墨・海老は1kg＝15ドル、太刀魚と加工品は1kg＝12ドル（今までの値段のまま） */
+  /* 単品注文のカタログ（魚に限らず登録できる）
+     値段は商品ごとに「unitKg（1回分の量） × unit（単位） ＝ unitPrice ドル」で持つ。
+     単位は商品ごとに選べる（kg／パック／本／パック（50枚入り）など）。
+     魚か魚以外かを選ぶ欄は置かない。
+     量も金額も単位も、管理画面の商品の行で自由に変えられる（例：2kg＝20ドル、1パック＝3ドル）。
+     2026-12-27のまささんとの通話の決定で単位制に変更：
+       タコ 1本＝12ドル／タチウオ（干物）1パック＝12ドル／海苔 1パック（50枚入り）＝12ドル／
+       あさりの佃煮 1パック＝5ドル／加工品4品 1パック＝3ドル／サザエ 1kg＝12ドル／舌平目 1kg＝12ドル。
+       イカ墨は単位だけパックに変更し、値段は未定のため今の15ドルのまま（仮置き）。
+       イカの単価も未定のため今の1kg＝15ドルのまま（仮置き）。写真は動画から切り抜いた新しいものに差し替え */
   /* リストに並んでいるものがそのまま単品注文に出る。出す／出さないのボタンは置かない */
   var EXTRA = [
-    { img:"assets/sakana-19.jpg", name:"イカ", unitKg:1, unitPrice:15, amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
-    { img:"assets/sakana-19.jpg", name:"イカ墨", unitKg:1, unitPrice:15, amt:"1kg単位", desc:"レストラン向け。イカ墨だけの注文です。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
-    { img:"assets/sakana-39.jpg", name:"海老", unitKg:1, unitPrice:15, amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
-    { img:"assets/sakana-17.jpg", name:"太刀魚", unitKg:1, unitPrice:12, amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
-    { img:"assets/sakana-48.jpg", name:"味噌漬け", unitKg:1, unitPrice:12, amt:"1kg単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", group:"kakou", listed:true },
-    { img:"", name:"西京漬け", unitKg:1, unitPrice:12, amt:"1kg単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", group:"kakou", listed:true },
-    { img:"", name:"味醂干し", unitKg:1, unitPrice:12, amt:"1kg単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", group:"kakou", listed:true },
-    { img:"assets/inline-8cd1909c9a.jpg", name:"アジの開き", unitKg:1, unitPrice:12, amt:"1kg単位", desc:"加工品（赤アジの干物）。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", group:"kakou", listed:true }
+    { img:"assets/masa-ika.jpg", name:"イカ", unitKg:1, unitPrice:15, unit:"kg", amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
+    { img:"assets/sakana-19.jpg", name:"イカ墨", unitKg:1, unitPrice:15, unit:"パック", amt:"1パック単位", desc:"レストラン向け。イカ墨だけの注文です。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", listed:true },
+    { img:"assets/sakana-39.jpg", name:"海老", unitKg:1, unitPrice:15, unit:"kg", amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
+    { img:"assets/sakana-26.jpg", name:"タコ", unitKg:1, unitPrice:12, unit:"本", amt:"1本単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1本", listed:true },
+    { img:"assets/masa-sazae.jpg", name:"サザエ", unitKg:1, unitPrice:12, unit:"kg", amt:"1kg単位", desc:"貝付きです。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
+    { img:"assets/masa-shitabi.jpg", name:"舌平目", unitKg:1, unitPrice:12, unit:"kg", amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
+    { img:"assets/masa-tachiuo.jpg", name:"太刀魚", unitKg:1, unitPrice:12, unit:"パック", amt:"1パック単位", desc:"干物です。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", listed:true },
+    { img:"assets/masa-nori.jpg", name:"海苔", unitKg:1, unitPrice:12, unit:"パック（50枚入り）", amt:"1パック（50枚入り）単位", desc:"寿司のり50枚入りです。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック（50枚入り）", listed:true },
+    { img:"assets/masa-asari.jpg", name:"あさりの佃煮", unitKg:1, unitPrice:5, unit:"パック", amt:"1パック単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", listed:true },
+    { img:"assets/sakana-48.jpg", name:"味噌漬け", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
+    { img:"", name:"西京漬け", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
+    { img:"", name:"味醂干し", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
+    { img:"assets/inline-8cd1909c9a.jpg", name:"アジの開き", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品（赤アジの干物）。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true }
   ];
   var USD_MMK = 5500, MIN_ORDER = 150;
   function fmtNum(n){ var v = Math.round(n * 100) / 100; return String(v); }
@@ -2064,13 +2109,20 @@
     if(v && v > 0) return v;
     return 15;
   }
-  function priceLabel(it){ return fmtNum(unitKg(it)) + 'kg ＝ $' + fmtNum(unitPrice(it)); }
+  /* 商品の単位（kg／パック／本など）。無い商品は今まで通り kg として扱う */
+  function unitLabel(it){
+    var u = String((it && it.unit) || '').trim();
+    return u || 'kg';
+  }
+  /* 「1kg」「1パック」のような、1回分の量＋単位の表示 */
+  function stepLabel(it){ return fmtNum(unitKg(it)) + unitLabel(it); }
+  function priceLabel(it){ return stepLabel(it) + ' ＝ $' + fmtNum(unitPrice(it)); }
   function addonKg(it){
     var n = /(\d+(?:\.\d+)?)/.exec(it.addAmt || '');
     if(n) return parseFloat(n[1]);
     return unitKg(it);
   }
-  /* 計算は「その重さあたりの金額」でやる：注文したkg ÷ 値段の重さ(kg) × その金額(ドル) */
+  /* 計算は「1回分の量あたりの金額」でやる：注文した量 ÷ 1回分の量 × その金額(ドル)。単位がkgでもパックでも同じ計算 */
   function addonEstUSD(it){ return Math.round((addonKg(it) / unitKg(it)) * unitPrice(it) * 100) / 100; }
   function selectedAddonsTotal(){
     return EXTRA.reduce(function(s, it){ return s + (it.addOn && it.name.trim() ? addonEstUSD(it) : 0); }, 0);
@@ -2327,8 +2379,8 @@
     return row;
   }
   /* 単品の行：届ける魚の行と同じ並びにする。
-     写真→名前→一言→値段（重さと金額）→写真を変える→削除の順に1列で出す。
-     魚か魚以外かを選ぶ欄は置かない。値段は「何kg ＝ 何ドル」の形で、
+     写真→名前→一言→値段（単位と量と金額）→写真を変える→削除の順に1列で出す。
+     魚か魚以外かを選ぶ欄は置かない。値段は「1kg ＝ 何ドル」「1パック ＝ 何ドル」の形で、
      重さのマスも金額のマスも両方自由に書き換えられる（例：2kg ＝ 20ドル）。
      計算は、その重さあたりの金額でやる。
      このリストに並んでいるものがそのまま単品に出るので、出す／出さないのボタンは置かない。
@@ -2341,13 +2393,17 @@
       '<div class="reg-in">' +
         '<input type="text" class="reg-name" aria-label="商品の名前" placeholder="商品の名前（例：イカ）" />' +
         '<textarea class="reg-desc grow" rows="2" aria-label="一言" placeholder="一言（例：お届けまでにお時間をいただく場合があります）"></textarea>' +
-        '<label class="fld-label">値段 <span>（重さも金額も、両方変えられます）</span></label>' +
+        '<label class="fld-label">値段 <span>（単位・量・金額、全部変えられます）</span></label>' +
         '<div class="reg-price-row">' +
-          '<input type="text" inputmode="decimal" class="reg-unit-kg" aria-label="値段のもとになる重さ（kg）。数字を書き換えられます" />' +
-          '<span>kg ＝</span>' +
-          '<input type="text" inputmode="decimal" class="reg-unit-price" aria-label="その重さの金額（ドル）。数字を書き換えられます" />' +
+          '<span>単位：</span>' +
+          '<select class="reg-unit-sel" aria-label="単位（kg・パック・本など）"></select>' +
+        '</div>' +
+        '<div class="reg-price-row">' +
+          '<input type="text" inputmode="decimal" class="reg-unit-kg" aria-label="値段のもとになる量。数字を書き換えられます" />' +
+          '<span class="reg-unit-word">kg</span><span>＝</span>' +
+          '<input type="text" inputmode="decimal" class="reg-unit-price" aria-label="その量の金額（ドル）。数字を書き換えられます" />' +
           '<span>ドル</span></div>' +
-        '<span class="reg-price-note">例：左に「2」、右に「20」と入れると「2kg ＝ 20ドル」になります。お客さんは、この重さの倍数（2kg・4kg・6kg…）で選べます。</span>' +
+        '<span class="reg-price-note">例：単位が「kg」で左に「2」、右に「20」と入れると「2kg ＝ 20ドル」になります。単位が「パック」で左に「1」、右に「3」なら「1パック ＝ 3ドル」。お客さんは、この単位の倍数で選べます。</span>' +
       '</div>';
     var img = row.querySelector('img');
     var nameIn = row.querySelector('.reg-name'); nameIn.value = item.name;
@@ -2356,15 +2412,35 @@
     descIn.addEventListener('input', function(e){ item.desc = e.target.value; autoGrow(descIn); });
     var kgIn = row.querySelector('.reg-unit-kg');
     var priceIn = row.querySelector('.reg-unit-price');
+    var unitSel = row.querySelector('.reg-unit-sel');
+    var unitWord = row.querySelector('.reg-unit-word');
     kgIn.value = fmtNum(unitKg(item));
     priceIn.value = fmtNum(unitPrice(item));
+    /* 単位の選択肢。今の単位が一覧に無い場合は、その単位も選択肢に足して選ばれた状態にする */
+    var UNIT_OPTIONS = ['kg', 'パック', '本', 'パック（50枚入り）', '個', 'セット', '尾', '袋'];
+    var curUnit = unitLabel(item);
+    if(UNIT_OPTIONS.indexOf(curUnit) < 0) UNIT_OPTIONS.push(curUnit);
+    UNIT_OPTIONS.forEach(function(u){
+      var op = document.createElement('option');
+      op.value = u; op.textContent = u;
+      if(u === curUnit) op.selected = true;
+      unitSel.appendChild(op);
+    });
+    if(unitWord) unitWord.textContent = curUnit;
+    unitSel.addEventListener('change', function(e){
+      item.unit = e.target.value;
+      if(unitWord) unitWord.textContent = unitLabel(item);
+      item.amt = stepLabel(item) + '単位';
+      item.addAmt = stepLabel(item);
+      renderAddonCatalog(); renderAddonSummary();
+    });
     kgIn.addEventListener('input', function(e){
       var v = parseFloat(String(e.target.value).replace(/[^0-9.]/g, ''));
       if(v && v > 0){
         item.unitKg = v;
-        item.amt = fmtNum(v) + 'kg単位';
-        /* 重さを変えたら、お客さんの最初の量もその重さに合わせる */
-        item.addAmt = fmtNum(v) + 'kg';
+        item.amt = stepLabel(item) + '単位';
+        /* 量を変えたら、お客さんの最初の量もその量に合わせる */
+        item.addAmt = stepLabel(item);
       }
       renderAddonCatalog(); renderAddonSummary();
     });
@@ -2425,7 +2501,7 @@
   }
   renderExtraList();
   document.getElementById('add-extra-btn').addEventListener('click', function(){
-    EXTRA.push({ img:PHOTOS[0].src, name:'', unitKg:1, unitPrice:15, amt:'1kg単位', desc:'', addOn:false, addAmt:'1kg', listed:true });
+    EXTRA.push({ img:PHOTOS[0].src, name:'', unitKg:1, unitPrice:15, unit:'kg', amt:'1kg単位', desc:'', addOn:false, addAmt:'1kg', listed:true });
     renderExtraList(); renderAddonCatalog();
     var inputs = extraList.querySelectorAll('.reg-name');
     if(inputs.length) inputs[inputs.length - 1].focus();
@@ -2438,23 +2514,26 @@
   }
   function renderAddonCatalog(){
     addonGrid.innerHTML = '';
-    var kakouHeadingAdded = false;
+    var headingsAdded = {};
+    function addGroupHeading(group, key){
+      if(headingsAdded[group]) return;
+      headingsAdded[group] = true;
+      var gh = document.createElement('h3');
+      gh.className = 'addon-group-title';
+      gh.textContent = t(key);
+      addonGrid.appendChild(gh);
+    }
     EXTRA.forEach(function(it){
       if(!it.name.trim()) return;
-      if(it.group === 'kakou' && !kakouHeadingAdded){
-        kakouHeadingAdded = true;
-        var gh = document.createElement('h3');
-        gh.className = 'addon-group-title';
-        gh.textContent = t('addon-group-kakou');
-        addonGrid.appendChild(gh);
-      }
+      if(it.group === 'kakou') addGroupHeading('kakou', 'addon-group-kakou');
+      if(it.group === 'drink') addGroupHeading('drink', 'addon-group-drink');
       var card = document.createElement('article');
       card.className = 'cat addon' + (it.addOn ? ' on' : '');
       card.innerHTML = (it.img ? '<img src="'+it.img+'" alt="'+esc(it.name)+'の写真" loading="lazy" />' : '') +
         '<div class="cat-in"><h3>'+esc(it.name)+'</h3>' +
         (it.desc ? '<p>'+esc(it.desc)+'</p>' : '') +
         '<p class="addon-amt">' + tf('addon-price-line', { price: priceLabel(it), mmk: fmtMMK(unitPrice(it)) }) + '</p>' +
-        '<span class="badge next">' + tf('addon-badge', { kg: fmtNum(unitKg(it)) }) + '</span></div>';
+        '<span class="badge next">' + tf('addon-badge', { label: stepLabel(it) }) + '</span></div>';
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'addon-btn';
       btn.setAttribute('aria-pressed', it.addOn ? 'true' : 'false');
@@ -2462,37 +2541,47 @@
       btn.setAttribute('aria-label', it.name + 'を単品注文するかどうか');
       btn.addEventListener('click', function(){
         it.addOn = !it.addOn;
-        if(it.addOn && addonKg(it) <= 0){ it.addAmt = fmtNum(unitKg(it)) + 'kg'; }
+        if(it.addOn && addonKg(it) <= 0){ it.addAmt = stepLabel(it); }
         renderAddonCatalog(); renderAddonSummary();
       });
       card.querySelector('.cat-in').appendChild(btn);
       if(it.addOn){
-        /* 量は、値段の重さの倍数で選ぶ：1kg単位なら1・2・3…kg、2kg＝20ドルなら2・4・6…kg。
-           金額は選んだkgに合わせて、その重さあたりの金額で計算される */
+        /* 量は、値段の単位の倍数で選ぶ：1kg単位なら1・2・3…kg、1パック単位なら1・2・3…パック。
+           金額は選んだ量に合わせて、1回分の量あたりの金額で計算される */
         var q = document.createElement('select');
         q.className = 'addon-qty';
-        q.setAttribute('aria-label', it.name + 'の量（kg）');
+        q.setAttribute('aria-label', it.name + 'の量');
         var curPacks = Math.round(addonKg(it) / unitKg(it));
         if(!(curPacks >= 1)) curPacks = 1;
         if(curPacks > 10) curPacks = 10;
         for(var pi = 1; pi <= 10; pi++){
           var opt = document.createElement('option');
-          var kg = unitKg(it) * pi;
+          var step = unitKg(it) * pi;
           opt.value = String(pi);
-          opt.textContent = fmtNum(kg) + 'kg（$' + fmtNum(unitPrice(it) * pi) + '）';
+          opt.textContent = fmtNum(step) + unitLabel(it) + '（$' + fmtNum(unitPrice(it) * pi) + '）';
           if(pi === curPacks) opt.selected = true;
           q.appendChild(opt);
         }
-        it.addAmt = fmtNum(unitKg(it) * curPacks) + 'kg';
+        it.addAmt = fmtNum(unitKg(it) * curPacks) + unitLabel(it);
         q.addEventListener('change', function(e){
           var packs = parseInt(e.target.value, 10) || 1;
-          it.addAmt = fmtNum(unitKg(it) * packs) + 'kg';
+          it.addAmt = fmtNum(unitKg(it) * packs) + unitLabel(it);
           renderAddonSummary();
         });
         card.querySelector('.cat-in').appendChild(q);
       }
       addonGrid.appendChild(card);
     });
+    /* 「日本の飲み物」カテゴリ（2026-12-27の通話で新設）。値段が未定なので、
+       商品が登録されるまでは見出しと「準備中」だけを出す */
+    if(!headingsAdded['drink']){
+      addGroupHeading('drink', 'addon-group-drink');
+      var soon = document.createElement('p');
+      soon.className = 'note-small';
+      soon.style.margin = '0';
+      soon.textContent = t('addon-drink-soon');
+      addonGrid.appendChild(soon);
+    }
   }
   function renderAddonSummary(){
     var sel = selectedAddons();
@@ -3293,10 +3382,12 @@
 
   /* ---- Quantity & order ---- */
   var qty = 1, PRICE = 150;
+  /* たこ焼きセット（2026-12-27の通話で新設。100ドル。150ドルセットと並ぶセットとして注文欄に出す） */
+  var tqty = 0, TAKO_PRICE = 100;
   var qtyNum = document.getElementById('qty-num');
   var totalQty = document.getElementById('total-qty');
   var totalPrice = document.getElementById('total-price');
-  function grandTotal(){ return PRICE * qty + selectedAddonsTotal(); }
+  function grandTotal(){ return PRICE * qty + TAKO_PRICE * tqty + selectedAddonsTotal(); }
   function renderGrandTotal(){
     var gt = grandTotal();
     var el = document.getElementById('grand-total');
@@ -3324,6 +3415,16 @@
   document.getElementById('qty-minus').addEventListener('click', function(){ if(qty>0){ qty--; renderQty(); } });
   document.getElementById('qty-plus').addEventListener('click', function(){ if(qty<10){ qty++; renderQty(); } });
   renderQty();
+  var tqtyNum = document.getElementById('tqty-num');
+  function renderTQty(){
+    if(tqtyNum) tqtyNum.textContent = '× ' + tqty;
+    renderGrandTotal();
+  }
+  var tMinus = document.getElementById('tqty-minus');
+  var tPlus = document.getElementById('tqty-plus');
+  if(tMinus) tMinus.addEventListener('click', function(){ if(tqty>0){ tqty--; renderTQty(); } });
+  if(tPlus) tPlus.addEventListener('click', function(){ if(tqty<10){ tqty++; renderTQty(); } });
+  renderTQty();
 
   var doneBox = document.getElementById('done-box');
   var errEl = document.getElementById('form-err');
@@ -3346,7 +3447,7 @@
       if(memberSec) memberSec.scrollIntoView({ behavior:'smooth', block:'center' });
       return;
     }
-    if(qty === 0 && addonsPre.length === 0){
+    if(qty === 0 && tqty === 0 && addonsPre.length === 0){
       errEl.textContent = t('err-need-items');
       errEl.style.display = 'block';
       doneBox.style.display = 'none';
@@ -3363,6 +3464,7 @@
     /* 確認では、セット数・単品の内訳と合計金額を大きく出す */
     var confirmItems = [];
     if(qty > 0) confirmItems.push({ name: tf('confirm-set-item', { qty: qty }), amt:'$' + (PRICE * qty) });
+    if(tqty > 0) confirmItems.push({ name: tf('tako-confirm-item', { qty: tqty }), amt:'$' + (TAKO_PRICE * tqty) });
     addonsPre.forEach(function(it){
       confirmItems.push({ name:it.name + '　' + (it.addAmt || it.amt) + '（' + priceLabel(it) + '）', amt:'$' + fmtNum(addonEstUSD(it)) });
     });
@@ -3380,7 +3482,7 @@
     /* 一言備考は注文欄には置かない。会員登録で登録した備考をそのまま使う */
     var note = (me.note || '').trim();
     var addons = selectedAddons();
-    if(qty === 0 && addons.length === 0){
+    if(qty === 0 && tqty === 0 && addons.length === 0){
       errEl.textContent = t('err-need-items');
       errEl.style.display = 'block';
       doneBox.style.display = 'none';
@@ -3411,10 +3513,13 @@
       (qty > 0
         ? 'コース：150ドルセット × ' + qty + 'セット\n' + '今月の内容：' + monthContentsText + '\n'
         : 'コース：今月はセットなし（単品だけの注文）\n') +
-      (addons.length
-        ? '単品注文（kg単位）：\n' + addons.map(function(it){ return '・' + it.name + '　' + (it.addAmt || it.amt) + '（' + priceLabel(it) + '）　$' + fmtNum(addonEstUSD(it)); }).join('\n') + '\n'
+      (tqty > 0
+        ? 'たこ焼きセット：$100 × ' + tqty + 'セット（たこ焼き器・タコ・青のり・特製ソース）\n'
         : '') +
-      'セット分：$' + (PRICE * qty) + (addons.length ? '\n単品分：$' + addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0) + '（約' + fmtMMK(addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0)) + 'チャット。チャットの金額は、注文した日のレートで計算します）' : '') + '\n' +
+      (addons.length
+        ? '単品注文：\n' + addons.map(function(it){ return '・' + it.name + '　' + (it.addAmt || it.amt) + '（' + priceLabel(it) + '）　$' + fmtNum(addonEstUSD(it)); }).join('\n') + '\n'
+        : '') +
+      'セット分：$' + (PRICE * qty) + (tqty > 0 ? '\nたこ焼きセット分：$' + (TAKO_PRICE * tqty) : '') + (addons.length ? '\n単品分：$' + addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0) + '（約' + fmtMMK(addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0)) + 'チャット。チャットの金額は、注文した日のレートで計算します）' : '') + '\n' +
       '合計：$' + grandTotal() + '\n' +
       (deliver ? 'お届け予定：' + deliver + '\n' : '') +
       'お名前：' + name + '\n' +
@@ -3423,6 +3528,7 @@
     /* お客さんの管理へ自動で追加：登録済みの人ならその人の履歴へ、初めての人なら新規登録して履歴をため始める。注文日も保存する */
     var orderDetail =
       (qty > 0 ? '150ドルセット × ' + qty + 'セット' + (monthContentsText ? '（' + monthContentsText + '）' : '') : '単品だけの注文') +
+      (tqty > 0 ? '／たこ焼きセット × ' + tqty + 'セット' : '') +
       (addons.length ? '／単品：' + addons.map(function(it){ return it.name + ' ' + (it.addAmt || it.amt); }).join('、') : '');
     var recordedCust = recordOrderToCustomer({
       name:name, contact:contact, note:note, when:now, no:no,
@@ -3719,7 +3825,7 @@
       deadline: deadlineInput ? String(deadlineInput.value || '') : '',
       rate: USD_MMK,
       stock: STOCK.map(function(f){ return { name: f.name, note: f.note || '', img: f.img || '' }; }),
-      extras: EXTRA.map(function(it){ return { name: it.name, desc: it.desc || '', img: it.img || '', unitKg: unitKg(it), unitPrice: unitPrice(it), group: it.group || '' }; })
+      extras: EXTRA.map(function(it){ return { name: it.name, desc: it.desc || '', img: it.img || '', unitKg: unitKg(it), unitPrice: unitPrice(it), unit: unitLabel(it), group: it.group || '' }; })
     };
   }
   function sbSaveSettingsIfAdmin(){
@@ -3758,7 +3864,8 @@
         var ne = payload.extras.filter(function(it){ return it && String(it.name || '').trim(); }).map(function(it){
           var kg = parseFloat(it.unitKg) > 0 ? parseFloat(it.unitKg) : 1;
           var pr = parseFloat(it.unitPrice) > 0 ? parseFloat(it.unitPrice) : 15;
-          var o = { img: sbPhotoOk(it.img), name: String(it.name || ''), desc: String(it.desc || it.note || ''), unitKg: kg, unitPrice: pr, amt: fmtNum(kg) + 'kg単位', addOn: false, addAmt: fmtNum(kg) + 'kg', listed: true };
+          var un = String(it.unit || 'kg').trim() || 'kg';
+          var o = { img: sbPhotoOk(it.img), name: String(it.name || ''), desc: String(it.desc || it.note || ''), unitKg: kg, unitPrice: pr, unit: un, amt: fmtNum(kg) + un + '単位', addOn: false, addAmt: fmtNum(kg) + un, listed: true };
           if(it.group) o.group = it.group;
           return o;
         });
