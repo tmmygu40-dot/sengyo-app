@@ -42,6 +42,7 @@
   #member{order:3}
   #order{order:4}
   #customer-view{order:2}
+  #uminokoe{order:3}
   #to-page2{order:5}
   #page2-head{order:1}
   #addons{order:4}
@@ -66,6 +67,7 @@
   body[data-view="customer"][data-cpage="2"] #order,
   body[data-view="customer"][data-cpage="2"] #customer-view,
   body[data-view="customer"][data-cpage="2"] #to-page2,
+  body[data-view="customer"][data-cpage="2"] #uminokoe,
   body[data-view="customer"][data-cpage="2"] #strengths{display:none !important}
   body[data-view="customer"][data-cpage="2"] .sticky{display:none !important}
   .cpage-nav{display:flex; gap:8px; padding:12px 0 0}
@@ -176,6 +178,18 @@
   h2::after{content:""; position:absolute; left:0; bottom:-4px; width:88px; height:4px; background:var(--sun); border-radius:99px; box-shadow:92px 0 0 var(--gold)}
   .lead{color:var(--ink2); margin:0 0 12px; font-size:15.5px}
   .note-small{font-size:13.5px; color:var(--ink2)}
+
+  /* ---------- 「海の声」公式動画（タップした時だけ読み込む軽い埋め込み） ---------- */
+  .yt-box{position:relative; width:100%; aspect-ratio:16/9; border:3px solid var(--sea); border-radius:var(--radius); overflow:hidden; background:#000}
+  .yt-facade{position:absolute; inset:0; width:100%; height:100%; padding:0; border:none; background:none; display:block}
+  .yt-facade img{width:100%; height:100%; object-fit:cover}
+  .yt-play{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:76px; height:54px; border-radius:14px; background:var(--accent); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:24px;
+    box-shadow:0 4px 14px rgba(0,0,0,.45); border:2px solid #fff;
+  }
+  .yt-iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
 
   /* ---------- Course card ---------- */
   .course{
@@ -1314,6 +1328,19 @@
     <p class="note-small" style="text-align:center; margin-top:12px" data-i18n-html="cv-note">注文と見送りは、<b>下の注文欄</b>からできます。</p>
   </section>
 
+  <!-- ===== 「海の声」公式動画（au公式YouTube。タップした時だけプレーヤーを読み込む） ===== -->
+  <section id="uminokoe" class="only-customer">
+    <h2 data-i18n="umi-h2">♪ 海の声</h2>
+    <p class="lead" data-i18n="umi-lead">海の歌をどうぞ。タップすると流れます。</p>
+    <div class="yt-box" id="yt-box">
+      <button type="button" class="yt-facade" id="yt-facade" data-i18n-aria="umi-aria" aria-label="「海の声」の動画を再生する">
+        <img src="https://i.ytimg.com/vi/-zQWavER7to/hqdefault.jpg" alt="「海の声」フルver. / 浦島太郎（桐谷健太）【公式】" loading="lazy" />
+        <span class="yt-play" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <p class="note-small" style="text-align:center; margin-top:8px" data-i18n="umi-note">au公式の動画です。タップするとYouTubeで再生されます。</p>
+  </section>
+
   <!-- ===== How it works ===== -->
   <section id="flow" class="only-customer">
     <h2 data-i18n="flow-h2">注文からお届けまで</h2>
@@ -1728,6 +1755,10 @@
   }
   /* HTMLに書かれた固定文面の英語辞書（日本語は原文を捕まえて使う） */
   var EN_STATIC = {
+    'umi-h2': '♪ Umi no Koe (Song of the Sea)',
+    'umi-lead': 'A song of the sea for you. Tap to play.',
+    'umi-note': 'Official au video. Tap to play on YouTube.',
+    'umi-aria': 'Play the "Umi no Koe" video',
     'hero-tag': 'Delivered once a month',
     'hero-h1-1': 'Fresh Fish',
     'hero-h1-2': 'Surprise Box',
@@ -4522,6 +4553,23 @@
     pvObs.observe(document.body, { childList:true, subtree:true });
   }
   markZoomable();
+
+  /* 「海の声」公式動画：タップされた時だけYouTubeプレーヤーを読み込む（ページを重くしないため） */
+  var ytFacade = document.getElementById('yt-facade');
+  if(ytFacade){
+    ytFacade.addEventListener('click', function(){
+      var box = document.getElementById('yt-box');
+      if(!box) return;
+      var ifr = document.createElement('iframe');
+      ifr.className = 'yt-iframe';
+      ifr.src = 'https://www.youtube-nocookie.com/embed/-zQWavER7to?autoplay=1&rel=0&playsinline=1';
+      ifr.title = '「海の声」 フルver. / 浦島太郎（桐谷健太） 【公式】';
+      ifr.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture; web-share');
+      ifr.setAttribute('allowfullscreen', '');
+      box.innerHTML = '';
+      box.appendChild(ifr);
+    });
+  }
 
   /* 初期表示：保存された言語（なければ日本語）で固定文面を出す */
   refreshLangUI();
