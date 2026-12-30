@@ -2116,15 +2116,15 @@
      入れる／入れないの切り替えボタンは置かない。本当に消すのは「削除」の時だけ。
      入力は2つだけ：name（名前）と note（量・一言を1つにまとめたもの） */
   var STOCK = [
-    { img:"assets/sakana-03.jpg", name:"マグロ", note:"1柵・今月いちばんのおすすめ。刺身で", inMonth:true },
+    { img:"assets/sakana-03.jpg", name:"マグロ", note:"切り身・今月いちばんのおすすめ。刺身で", inMonth:true },
     { img:"assets/sakana-49.jpg", name:"カツオ", note:"4種盛りの1つ。たたき・刺身で", inMonth:true },
     { img:"assets/sakana-02.jpg", name:"フエダイ", note:"4種盛りの1つ。刺身で", inMonth:true },
     { img:"assets/sakana-19.jpg", name:"イカ", note:"4種盛りの1つ。刺身で", inMonth:true },
     { img:"assets/sakana-05.jpg", name:"サワラ", note:"4種盛りの1つ。刺身で", inMonth:true },
-    { img:"assets/sakana-01.jpg", name:"ハタ", note:"1尾・煮付けにも刺身にも", inMonth:true },
-    { img:"assets/sakana-17.jpg", name:"太刀魚", note:"2尾・塩焼きで美味しい", inMonth:true },
-    { img:"assets/sakana-20.jpg", name:"サワラ", note:"1尾・西京漬けや塩焼きで", inMonth:true },
-    { img:"assets/sakana-21.jpg", name:"キス", note:"5尾・天ぷらで美味しい", inMonth:true }
+    { img:"assets/sakana-01.jpg", name:"ハタ", note:"煮付けにも刺身にも", inMonth:true },
+    { img:"assets/sakana-17.jpg", name:"太刀魚", note:"塩焼きで美味しい", inMonth:true },
+    { img:"assets/sakana-20.jpg", name:"サワラ", note:"西京漬けや塩焼きで", inMonth:true },
+    { img:"assets/sakana-21.jpg", name:"キス", note:"天ぷらで美味しい", inMonth:true }
   ];
   /* 単品注文のカタログ（魚に限らず登録できる）
      値段は商品ごとに「unitKg（1回分の量） × unit（単位） ＝ unitPrice ドル」で持つ。
@@ -2405,8 +2405,8 @@
         '<label class="fld-label">魚の名前' +
           '<input type="text" class="reg-name" aria-label="魚の名前" placeholder="例：マグロ" />' +
         '</label>' +
-        '<label class="fld-label">量・一言 <span>（例：1柵・今月いちばんのおすすめ。刺身で）</span>' +
-          '<textarea class="reg-note grow" rows="2" aria-label="量と一言" placeholder="例：1柵・今月いちばんのおすすめ。刺身で"></textarea>' +
+        '<label class="fld-label">量・一言 <span>（例：切り身・今月いちばんのおすすめ。刺身で）</span>' +
+          '<textarea class="reg-note grow" rows="2" aria-label="量と一言" placeholder="例：切り身・今月いちばんのおすすめ。刺身で"></textarea>' +
         '</label>' +
       '</div>';
     var img = row.querySelector('img');
