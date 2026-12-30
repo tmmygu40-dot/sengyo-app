@@ -1559,7 +1559,7 @@
       <p class="confirm-pay-label" data-i18n="pay-label">お支払い方法を選んでください</p>
       <label class="pay-opt"><input type="radio" name="pay-method" value="cod" checked /><span data-i18n="pay-cod">届いた時に払う（着払い）</span></label>
       <label class="pay-opt"><input type="radio" name="pay-method" value="shop" /><span data-i18n="pay-shop">JAPAN SHOPで直接払う</span></label>
-      <label class="pay-opt"><input type="radio" name="pay-method" value="kbzpay" /><span data-i18n="pay-kbz">KBZPayで払う</span></label>
+      <label class="pay-opt"><input type="radio" name="pay-method" value="kbzpay" /><span data-i18n="pay-kbz">KBZPayで払う（番号 09250651512）</span></label>
       <label class="pay-opt"><input type="radio" name="pay-method" value="bank" /><span data-i18n="pay-bank">日本の口座へ振り込む</span></label>
       <label class="pay-opt"><input type="radio" name="pay-method" value="cash" /><span data-i18n="pay-cash">現金で払う（チャット／ドル／円）</span></label>
     </div>
@@ -1899,7 +1899,7 @@
     'pay-label': 'Choose how to pay',
     'pay-cod': 'Pay when it arrives (cash on delivery)',
     'pay-shop': 'Pay at JAPAN SHOP',
-    'pay-kbz': 'Pay by KBZPay',
+    'pay-kbz': 'Pay by KBZPay (No. 09250651512)',
     'pay-bank': 'Bank transfer to a Japanese account',
     'pay-cash': 'Pay in cash (kyat / dollars / yen)',
     'confirm-total-label': 'Total',
@@ -3534,6 +3534,7 @@
     /* 一言備考は注文欄には置かない。会員登録で登録した備考をそのまま使う */
     var note = (me.note || '').trim();
     var payLabel = payMethodLabel();
+    var payValue = (document.querySelector('input[name="pay-method"]:checked') || {}).value || 'cod';
     var addons = selectedAddons();
     if(qty === 0 && tqty === 0 && addons.length === 0){
       errEl.textContent = t('err-need-items');
@@ -3574,7 +3575,7 @@
         : '') +
       'セット分：$' + (PRICE * qty) + (tqty > 0 ? '\nたこ焼きセット分：$' + (TAKO_PRICE * tqty) : '') + (addons.length ? '\n単品分：$' + addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0) + '（約' + fmtMMK(addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0)) + 'チャット。チャットの金額は、注文した日のレートで計算します）' : '') + '\n' +
       '合計：$' + grandTotal() + '\n' +
-      '支払い方法：' + payLabel + '\n' +
+      '支払い方法：' + payLabel + (payValue === 'kbzpay' ? '（送り先の番号：09250651512）' : '') + '\n' +
       (deliver ? 'お届け予定：' + deliver + '\n' : '') +
       'お名前：' + name + '\n' +
       '連絡先：' + contact + (me.address ? '\nお届け先（会員登録）：' + me.address : '') + (note ? '\n一言備考：' + note : '');
