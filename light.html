@@ -614,6 +614,7 @@
   .confirm-pay-label{font-weight:900; margin:0 0 8px}
   .pay-opt{display:block; padding:10px 12px; border:2px solid var(--sea); border-radius:12px; margin-bottom:8px; font-size:17px; background:var(--surface)}
   .pay-opt input{transform:scale(1.3); margin-right:8px}
+  .pay-detail{display:block; font-size:14px; margin-top:4px; font-weight:700}
   .confirm-ok{width:100%; margin-top:10px; min-height:62px; border-radius:14px; border:none; background:#c22f1d; color:#fff; font-size:18px; font-weight:900}
   .confirm-ok-ship{background:var(--ok) !important}
 
@@ -1560,7 +1561,7 @@
       <label class="pay-opt"><input type="radio" name="pay-method" value="cod" checked /><span data-i18n="pay-cod">届いた時に払う（着払い）</span></label>
       <label class="pay-opt"><input type="radio" name="pay-method" value="shop" /><span data-i18n="pay-shop">JAPAN SHOPで直接払う</span></label>
       <label class="pay-opt"><input type="radio" name="pay-method" value="kbzpay" /><span data-i18n="pay-kbz">KBZPayで払う（番号 09250651512）</span></label>
-      <label class="pay-opt"><input type="radio" name="pay-method" value="bank" /><span data-i18n="pay-bank">日本の口座へ振り込む（イオン銀行）</span></label>
+      <label class="pay-opt"><input type="radio" name="pay-method" value="bank" /><span data-i18n="pay-bank">日本の口座へ振り込む（イオン銀行）</span><span class="pay-detail">イオン銀行 ダイヤモンド支店 普通 5149814 イシガミマサヒロ</span></label>
       <label class="pay-opt"><input type="radio" name="pay-method" value="cash" /><span data-i18n="pay-cash">現金で払う（チャット／ドル／円）</span></label>
     </div>
     <button type="button" class="confirm-cancel" id="order-confirm-cancel" data-i18n="confirm-cancel">やめる</button>
