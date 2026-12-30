@@ -2605,16 +2605,6 @@
       }
       addonGrid.appendChild(card);
     });
-    /* 「日本の飲み物」カテゴリ（2026-12-27の通話で新設）。値段が未定なので、
-       商品が登録されるまでは見出しと「準備中」だけを出す */
-    if(!headingsAdded['drink']){
-      addGroupHeading('drink', 'addon-group-drink');
-      var soon = document.createElement('p');
-      soon.className = 'note-small';
-      soon.style.margin = '0';
-      soon.textContent = t('addon-drink-soon');
-      addonGrid.appendChild(soon);
-    }
   }
   function renderAddonSummary(){
     var sel = selectedAddons();
