@@ -610,6 +610,10 @@
   .confirm-box h3{margin:0 0 8px; font-size:23px; font-weight:900; line-height:1.35}
   .confirm-box p{margin:0; font-size:17.5px; line-height:1.65; color:var(--ink2); overflow-wrap:break-word}
   .confirm-cancel{width:100%; margin-top:18px; min-height:62px; border-radius:14px; border:2px solid var(--sea); background:var(--surface); color:var(--sea); font-size:18px; font-weight:900}
+  .confirm-pay{margin-top:14px; text-align:left}
+  .confirm-pay-label{font-weight:900; margin:0 0 8px}
+  .pay-opt{display:block; padding:10px 12px; border:2px solid var(--sea); border-radius:12px; margin-bottom:8px; font-size:17px; background:var(--surface)}
+  .pay-opt input{transform:scale(1.3); margin-right:8px}
   .confirm-ok{width:100%; margin-top:10px; min-height:62px; border-radius:14px; border:none; background:#c22f1d; color:#fff; font-size:18px; font-weight:900}
   .confirm-ok-ship{background:var(--ok) !important}
 
@@ -1348,7 +1352,7 @@
     <div class="steps">
       <div class="step"><div class="no">1</div><div><b data-i18n="step1-b">まささんからお知らせが届く</b><p data-i18n="step1-p">その月に実際に獲れた魚が「今月はこれです」と、写真付きで届きます。</p></div></div>
       <div class="step"><div class="no">2</div><div><b data-i18n="step2-b">「注文する」を押すだけ</b><p data-i18n="step2-p">中身は選べません。会員登録（1回だけ）をしておけば、お名前・連絡先の入力は要りません。休みたい月は「今月は見送る」でOK。個数は2セット・3セットも選べます。</p></div></div>
-      <div class="step"><div class="no">3</div><div><b data-i18n="step3-b">JAPAN SHOPでお支払い</b><p data-i18n="step3-p">ヤンゴンの JAPAN SHOP で、150ドル×セット数をお支払いください。</p></div></div>
+      <div class="step"><div class="no">3</div><div><b data-i18n="step3-b">お支払い（方法は選べます）</b><p data-i18n="step3-p">注文の時に選んだ方法でお支払いください。着払い・JAPAN SHOP・KBZPay・日本の口座・現金（チャット／ドル／円）から選べます。</p></div></div>
       <div class="step"><div class="no">4</div><div><b data-i18n="step4-b">真空パック・冷凍で発送</b><p data-i18n="step4-p">お届け予定日に合わせて発送します。発送したら「発送しました」の連絡が届きます。あとは届くのを待つだけです。</p></div></div>
     </div>
 
@@ -1523,7 +1527,7 @@
         <p style="margin:6px 0 0" data-i18n="done-cancel-note">注文の取り消し・変更は、発送前ならMessengerでまささんへ連絡すれば大丈夫です。（キャンセルも同じです）</p>
         <ul class="timeline">
           <li class="on"><span class="dot"></span><span data-i18n="tl-1">注文受付ずみ</span></li>
-          <li class="future"><span class="dot"></span><span data-i18n="tl-2">JAPAN SHOPでお支払い</span></li>
+          <li class="future"><span class="dot"></span><span data-i18n="tl-2">お支払い</span></li>
           <li class="future" id="done-ship-step"><span class="dot"></span>真空パック・冷凍で発送 → 「発送しました」の連絡が届きます</li>
         </ul>
       </div>
@@ -1550,6 +1554,14 @@
       <ul id="order-confirm-items"></ul>
       <div class="confirm-total"><span class="ct-label" data-i18n="confirm-total-label">合計</span><span class="ct-num" id="order-confirm-total"></span></div>
       <p class="confirm-total-sub" id="order-confirm-total-sub"></p>
+    </div>
+    <div class="confirm-pay" id="order-confirm-pay" hidden>
+      <p class="confirm-pay-label" data-i18n="pay-label">お支払い方法を選んでください</p>
+      <label class="pay-opt"><input type="radio" name="pay-method" value="cod" checked /><span data-i18n="pay-cod">届いた時に払う（着払い）</span></label>
+      <label class="pay-opt"><input type="radio" name="pay-method" value="shop" /><span data-i18n="pay-shop">JAPAN SHOPで直接払う</span></label>
+      <label class="pay-opt"><input type="radio" name="pay-method" value="kbzpay" /><span data-i18n="pay-kbz">KBZPayで払う</span></label>
+      <label class="pay-opt"><input type="radio" name="pay-method" value="bank" /><span data-i18n="pay-bank">日本の口座へ振り込む</span></label>
+      <label class="pay-opt"><input type="radio" name="pay-method" value="cash" /><span data-i18n="pay-cash">現金で払う（チャット／ドル／円）</span></label>
     </div>
     <button type="button" class="confirm-cancel" id="order-confirm-cancel" data-i18n="confirm-cancel">やめる</button>
     <button type="button" class="confirm-ok confirm-ok-order" id="order-confirm-ok">注文する</button>
@@ -1713,6 +1725,11 @@
     'confirm-skip-msg': { ja:'今月分は注文せず、見送ります。内容を確認してください。よろしければ『見送る』を押してください。', en:'You will skip this month and not order. Please check, and tap \u201CSkip this month\u201D if that\u2019s OK.' },
     'confirm-order-ok': { ja:'注文する', en:'Place order' },
     'confirm-skip-ok': { ja:'見送る', en:'Skip this month' },
+    'pay-name-cod': { ja:'着払い（届いた時に払う）', en:'Cash on delivery' },
+    'pay-name-shop': { ja:'JAPAN SHOPで直接払い', en:'Pay at JAPAN SHOP' },
+    'pay-name-kbzpay': { ja:'KBZPay', en:'KBZPay' },
+    'pay-name-bank': { ja:'日本の口座へ振り込み', en:'Japanese bank transfer' },
+    'pay-name-cash': { ja:'現金（チャット／ドル／円）', en:'Cash (kyat / dollars / yen)' },
     'confirm-set-item': { ja:'150ドルセット × {qty}セット', en:'$150 set \u00D7 {qty}' },
     'confirm-total-sub': { ja:'約{mmk}チャット（注文した日のレートで計算）／150ドル以上は送料無料', en:'About {mmk} kyat (calculated at the rate on the day you order) / Free shipping on orders of $150 or more' },
     'member-err-name': { ja:'お名前を入れてください', en:'Please enter your name' },
@@ -1802,8 +1819,8 @@
     'step1-p': 'The fish actually caught that month arrives as \u201CThis month\u2019s catch\u201D, with photos.',
     'step2-b': 'Just tap \u201COrder\u201D',
     'step2-p': 'You can\u2019t choose the contents. If you\u2019ve signed up (just once), you don\u2019t need to enter your name or contact details. For a month you want to rest, \u201CSkip this month\u201D is fine. You can also choose 2 or 3 sets.',
-    'step3-b': 'Pay at JAPAN SHOP',
-    'step3-p': 'Please pay $150 \u00D7 number of sets at JAPAN SHOP in Yangon.',
+    'step3-b': 'Pay (you can choose how)',
+    'step3-p': 'Please pay using the method you chose when ordering: cash on delivery, at JAPAN SHOP, KBZPay, a Japanese bank account, or cash (kyat / dollars / yen).',
     'step4-b': 'Shipped vacuum-packed & frozen',
     'step4-p': 'We ship to match the delivery date. When we ship, you\u2019ll get a \u201CShipped\u201D message. Then just wait for it to arrive.',
     'returns-note': '<b>About returns:</b> As this is fresh food, we cannot accept returns after delivery. If the wrong item arrives or something is damaged, please contact us on Messenger.',
@@ -1877,8 +1894,14 @@
     'done-ship-note': 'When we ship, we\u2019ll let you know the delivery date on Messenger.',
     'done-cancel-note': 'To change or cancel your order, just contact Masa-san on Messenger before shipping. (Cancellations are the same.)',
     'tl-1': 'Order received',
-    'tl-2': 'Pay at JAPAN SHOP',
+    'tl-2': 'Payment',
     'footer-p': 'Otanoshimi Fresh Fish Delivery \u2014 Payment & shipping: JAPAN SHOP, Yangon',
+    'pay-label': 'Choose how to pay',
+    'pay-cod': 'Pay when it arrives (cash on delivery)',
+    'pay-shop': 'Pay at JAPAN SHOP',
+    'pay-kbz': 'Pay by KBZPay',
+    'pay-bank': 'Bank transfer to a Japanese account',
+    'pay-cash': 'Pay in cash (kyat / dollars / yen)',
     'confirm-total-label': 'Total',
     'confirm-cancel': 'Cancel',
     'pv-close': 'Close \u2715',
@@ -2834,6 +2857,8 @@
         orderConfirmDetail.hidden = true;
       }
     }
+    var payBlock = document.getElementById('order-confirm-pay');
+    if(payBlock) payBlock.hidden = !(kind === 'order' && detail && detail.items && detail.items.length);
     if(orderConfirmOk){
       orderConfirmOk.textContent = okText;
       orderConfirmOk.className = 'confirm-ok ' + (kind === 'skip' ? 'confirm-ok-skip' : 'confirm-ok-order');
@@ -2841,6 +2866,11 @@
     lastFocusBeforeOrderConfirm = document.activeElement;
     if(orderConfirmOverlay) orderConfirmOverlay.hidden = false;
     if(orderConfirmCancel) orderConfirmCancel.focus();
+  }
+  function payMethodLabel(){
+    var sel = document.querySelector('input[name="pay-method"]:checked');
+    var v = sel ? sel.value : 'cod';
+    return t('pay-name-' + v);
   }
   function closeOrderConfirm(){
     pendingOrderAction = null;
@@ -3503,6 +3533,7 @@
     var contact = (me.phone || me.facebook || '').trim();
     /* 一言備考は注文欄には置かない。会員登録で登録した備考をそのまま使う */
     var note = (me.note || '').trim();
+    var payLabel = payMethodLabel();
     var addons = selectedAddons();
     if(qty === 0 && tqty === 0 && addons.length === 0){
       errEl.textContent = t('err-need-items');
@@ -3543,6 +3574,7 @@
         : '') +
       'セット分：$' + (PRICE * qty) + (tqty > 0 ? '\nたこ焼きセット分：$' + (TAKO_PRICE * tqty) : '') + (addons.length ? '\n単品分：$' + addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0) + '（約' + fmtMMK(addons.reduce(function(s, it){ return s + addonEstUSD(it); }, 0)) + 'チャット。チャットの金額は、注文した日のレートで計算します）' : '') + '\n' +
       '合計：$' + grandTotal() + '\n' +
+      '支払い方法：' + payLabel + '\n' +
       (deliver ? 'お届け予定：' + deliver + '\n' : '') +
       'お名前：' + name + '\n' +
       '連絡先：' + contact + (me.address ? '\nお届け先（会員登録）：' + me.address : '') + (note ? '\n一言備考：' + note : '');
@@ -3551,7 +3583,7 @@
     var orderDetail =
       (qty > 0 ? '150ドルセット × ' + qty + 'セット' + (monthContentsText ? '（' + monthContentsText + '）' : '') : '単品だけの注文') +
       (tqty > 0 ? '／たこ焼きセット × ' + tqty + 'セット' : '') +
-      (addons.length ? '／単品：' + addons.map(function(it){ return it.name + ' ' + (it.addAmt || it.amt); }).join('、') : '');
+      (addons.length ? '／単品：' + addons.map(function(it){ return it.name + ' ' + (it.addAmt || it.amt); }).join('、') : '') + '／支払い：' + payLabel;
     var recordedCust = recordOrderToCustomer({
       name:name, contact:contact, note:note, when:now, no:no,
       total:grandTotal(), detail:orderDetail
