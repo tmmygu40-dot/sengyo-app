@@ -1,0 +1,25 @@
+{
+  "name": "お楽しみ鮮魚便",
+  "short_name": "鮮魚便",
+  "description": "ヤンゴン JAPAN SHOP の冷凍魚おまかせセット注文アプリ",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8e1",
+  "theme_color": "#0b2e59",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

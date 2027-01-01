@@ -4,11 +4,25 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
+<meta name="description" content="ヤンゴンのJAPAN SHOPが届ける、月1回の冷凍魚おまかせセットと単品注文。Monthly surprise frozen fish delivery in Yangon." />
+<meta name="theme-color" content="#0b2e59" />
+<link rel="canonical" href="https://tmmygu40-dot.github.io/sengyo-app/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="お楽しみ鮮魚便｜ヤンゴン JAPAN SHOP" />
+<meta property="og:description" content="月1回150ドルのおまかせ冷凍魚セット。単品注文もできます。日本語・English対応。" />
+<meta property="og:url" content="https://tmmygu40-dot.github.io/sengyo-app/" />
+<meta property="og:image" content="https://tmmygu40-dot.github.io/sengyo-app/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <title>お楽しみ鮮魚便 注文アプリ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Thai:wght@400;700;900&family=Noto+Sans+Myanmar:wght@400;700;900&family=Noto+Sans+Devanagari:wght@400;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#fff8e1; --surface:#fff8e7; --surface2:#fff1c2;
@@ -24,7 +38,7 @@
   html{scroll-behavior:smooth; overflow-x:clip}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    font-family:"Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans KR","Noto Sans Thai","Noto Sans Myanmar","Noto Sans Devanagari","Padauk",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
     font-size:17px; line-height:1.6;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
     overflow-x:clip; max-width:100%;
@@ -76,7 +90,7 @@
     background:var(--surface); color:var(--sea); font-size:18px; font-weight:900; padding:8px 6px; line-height:1.35;
   }
   .cpage-nav button[aria-pressed="true"]{background:var(--sea); color:#fff}
-  .cpage-nav button small{display:block; font-size:14px; font-weight:700; opacity:.85; margin-top:2px}
+  .cpage-nav button small{display:block; font-size:15px; font-weight:700; opacity:.85; margin-top:2px}
   .to-page2-box{
     background:var(--surface); border:3px solid var(--sea); border-top:10px solid var(--gold); border-radius:var(--radius); padding:20px;
   }
@@ -110,7 +124,7 @@
     overflow-wrap:break-word; line-height:1.35;
   }
   .view-switch button[aria-pressed="true"]{background:var(--sea); color:#fff}
-  .view-switch button small{display:block; font-size:14px; font-weight:700; opacity:.85; margin-top:2px}
+  .view-switch button small{display:block; font-size:15px; font-weight:700; opacity:.85; margin-top:2px}
   body[data-view="customer"] .only-masa{display:none !important}
   body[data-view="masa"] .only-customer{display:none !important}
   body[data-view="masa"] #composer{order:1}
@@ -177,7 +191,7 @@
   h2{font-size:27.5px; font-weight:900; margin:0 0 6px; line-height:1.35; padding-bottom:8px; border-bottom:4px solid var(--sea); position:relative; overflow-wrap:break-word}
   h2::after{content:""; position:absolute; left:0; bottom:-4px; width:88px; height:4px; background:var(--sun); border-radius:99px; box-shadow:92px 0 0 var(--gold)}
   .lead{color:var(--ink2); margin:0 0 12px; font-size:15.5px}
-  .note-small{font-size:13.5px; color:var(--ink2)}
+  .note-small{font-size:15px; color:var(--ink2)}
 
   /* ---------- 「海の声」公式動画（タップした時だけ読み込む軽い埋め込み） ---------- */
   .yt-box{position:relative; width:100%; aspect-ratio:16/9; border:3px solid var(--sea); border-radius:var(--radius); overflow:hidden; background:#000}
@@ -243,8 +257,8 @@
   .fish img{width:168px; aspect-ratio:1.618/1; object-fit:cover; background:var(--surface2); flex:0 0 auto; align-self:flex-start}
   .fish .fish-in{padding:12px 14px 12px 0; flex:1 1 auto; min-width:0}
   .fish h3{margin:0; font-size:17px; font-weight:900; overflow-wrap:anywhere}
-  .fish .en{font-size:14px; color:var(--ink2); font-weight:500; overflow-wrap:anywhere}
-  .fish p{margin:3px 0 0; font-size:14px; color:var(--ink2); line-height:1.5; overflow-wrap:break-word}
+  .fish .en{font-size:15px; color:var(--ink2); font-weight:500; overflow-wrap:anywhere}
+  .fish p{margin:3px 0 0; font-size:15px; color:var(--ink2); line-height:1.5; overflow-wrap:break-word}
   .fish .amt{display:inline-block; margin-top:6px; font-weight:900; color:var(--sea); font-size:17px}
   @media (max-width:520px){ .fish img{width:150px} }
 
@@ -265,7 +279,7 @@
     border:3px solid var(--gold);
   }
   .step b{font-size:15.5px}
-  .step p{margin:2px 0 0; color:var(--ink2); font-size:14px}
+  .step p{margin:2px 0 0; color:var(--ink2); font-size:15px}
 
   /* ---------- Catalog ---------- */
   .catalog{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -274,9 +288,9 @@
   .cat img{width:100%; height:120px; object-fit:contain; background:var(--surface2)}
   .cat .cat-in{padding:8px 10px 10px; min-width:0}
   .cat h3{margin:0; font-size:15.5px; font-weight:900; overflow-wrap:anywhere}
-  .cat p{margin:2px 0 0; font-size:13.5px; color:var(--ink2); overflow-wrap:break-word}
+  .cat p{margin:2px 0 0; font-size:15px; color:var(--ink2); overflow-wrap:break-word}
   .cat .addon-amt{overflow-wrap:break-word}
-  .badge{display:inline-block; font-size:14px; font-weight:900; padding:3px 10px; border-radius:999px; margin-top:8px}
+  .badge{display:inline-block; font-size:15px; font-weight:900; padding:3px 10px; border-radius:999px; margin-top:8px}
   .badge.in{background:#e3f4ea; color:var(--ok)}
   .badge.next{background:var(--surface2); color:var(--ink2)}
 
@@ -409,7 +423,7 @@
   }
   .word-box .word-label{
     display:inline-block; background:var(--gold); color:#231a00; font-weight:900;
-    font-size:14px; padding:3px 10px; border-radius:999px; margin-bottom:6px;
+    font-size:15px; padding:3px 10px; border-radius:999px; margin-bottom:6px;
   }
   .word-box p{margin:0; font-size:15.5px; font-weight:700}
   .bonus-line{
@@ -521,14 +535,14 @@
      見出し（太字＋小さな説明）を上に置き、その下に入力欄を横いっぱいに置く。
      見出しなしで入力欄だけ並ぶと、どれが何の欄か分からなくなるため */
   .reg-in .fld-label{display:block; font-weight:900; font-size:16.5px; line-height:1.45}
-  .reg-in .fld-label span{font-weight:500; color:var(--ink2); font-size:14.5px}
+  .reg-in .fld-label span{font-weight:500; color:var(--ink2); font-size:15px}
   .reg-in .fld-label input, .reg-in .fld-label textarea{margin-top:4px}
   /* 行の中の金額入力欄：種類の単価と並べて、金額そのものを数字で書き換えられるようにする */
   .reg-price-row{display:flex; align-items:center; gap:8px; font-weight:900; font-size:16px; min-width:0}
   .reg-price-row .reg-price{flex:1 1 auto; min-width:0; text-align:center; font-weight:900; font-size:19px}
   .reg-price-row .reg-unit-kg, .reg-price-row .reg-unit-price{flex:1 1 0; min-width:0; text-align:center; font-weight:900; font-size:20px; padding:11px 8px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:52px; font-family:inherit}
   .reg-price-row .reg-unit-sel{flex:1 1 auto; min-width:0; font-weight:900; font-size:18px; padding:11px 8px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:52px; font-family:inherit}
-  .reg-price-note{font-size:14.5px; color:var(--ink2); font-weight:500; line-height:1.5}
+  .reg-price-note{font-size:15px; color:var(--ink2); font-weight:500; line-height:1.5}
   .reg.off-month{opacity:.6}
   /* 単品の行も魚と同じシンプルな縦並びにする：
      写真→名前→説明→値段の種類→写真を変える→ボタン の順に1列で大きく出す。
@@ -568,7 +582,7 @@
   }
   .pp-panel.open{display:block}
   .pp-group{
-    font-size:14px; font-weight:900; color:var(--ink2); background:var(--surface2);
+    font-size:15px; font-weight:900; color:var(--ink2); background:var(--surface2);
     padding:8px 12px; position:sticky; top:0; z-index:1;
   }
   .pp-opt{
@@ -580,18 +594,18 @@
   .pp-opt img{width:56px; height:56px; object-fit:contain; background:var(--surface2); border-radius:8px; flex:0 0 auto}
   .pp-noimg{
     width:56px; height:56px; border-radius:8px; background:var(--surface2); color:var(--ink2);
-    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; flex:0 0 auto;
   }
   .pp-opt-name{flex:1 1 auto; min-width:0; font-size:16px; font-weight:700; line-height:1.4; overflow-wrap:anywhere}
   .pp-opt.sel{background:var(--surface2)}
-  .pp-opt.sel .pp-opt-name::after{content:"　✓ 選択中"; color:var(--sea); font-size:14px}
+  .pp-opt.sel .pp-opt-name::after{content:"　✓ 選択中"; color:var(--sea); font-size:15px}
   /* 写真を撮る・追加する（「写真なし」の代わり） */
   .pp-add{padding:12px; background:var(--surface2); border-bottom:1.5px solid var(--line)}
   .pp-add-btns{display:grid; gap:8px}
   .pp-camera-btn,.pp-file-btn{min-height:58px; border-radius:12px; font-size:17px; font-weight:900; padding:10px 12px}
   .pp-camera-btn{border:none; background:var(--sea); color:#fff}
   .pp-file-btn{border:2px solid var(--sea); background:var(--surface); color:var(--sea)}
-  .pp-add-note{margin:8px 0 0; font-size:14.5px; color:var(--ink2); line-height:1.55}
+  .pp-add-note{margin:8px 0 0; font-size:15px; color:var(--ink2); line-height:1.55}
   .pp-add-form{display:none; margin-top:12px; background:var(--surface); border:1.5px solid var(--gold); border-radius:12px; padding:12px}
   .pp-add-form.open{display:block}
   .pp-add-form img{width:100%; height:170px; object-fit:contain; background:var(--surface2); border-radius:10px}
@@ -602,11 +616,14 @@
   .pp-add-msg{font-size:15px; color:var(--accent); font-weight:700; margin-top:8px; display:none}
   /* 保管庫：追加した写真の削除ボタン */
   .pick-del{width:100%; margin-top:8px; min-height:48px; border-radius:10px; border:2px solid #c22f1d; background:var(--surface); color:#c22f1d; font-size:15px; font-weight:900}
-  .pick-custom-tag{display:inline-block; font-size:13px; font-weight:900; background:var(--gold); color:#231a00; border-radius:999px; padding:2px 9px; margin-bottom:4px}
+  .pick-custom-tag{display:inline-block; font-size:15px; font-weight:900; background:var(--gold); color:#231a00; border-radius:999px; padding:2px 9px; margin-bottom:4px}
   /* 削除の確認（うっかり消えないように1回はさむ） */
   .confirm-overlay{position:fixed; inset:0; z-index:80; background:rgba(10,30,40,.62); display:flex; align-items:center; justify-content:center; padding:18px}
   .confirm-overlay[hidden]{display:none !important}
   .confirm-box{background:var(--surface); color:var(--ink); border-radius:18px; padding:22px 18px; width:100%; max-width:440px; box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  /* 確認画面がスマホの高さに収まらないときも、スクロールして確定できるようにする */
+  .confirm-overlay{overflow-y:auto;align-items:flex-start;box-sizing:border-box}
+  .confirm-box{margin:auto 0;max-height:100%;overflow-y:auto;box-sizing:border-box}
   .confirm-box h3{margin:0 0 8px; font-size:23px; font-weight:900; line-height:1.35}
   .confirm-box p{margin:0; font-size:17.5px; line-height:1.65; color:var(--ink2); overflow-wrap:break-word}
   .confirm-cancel{width:100%; margin-top:18px; min-height:62px; border-radius:14px; border:2px solid var(--sea); background:var(--surface); color:var(--sea); font-size:18px; font-weight:900}
@@ -614,7 +631,7 @@
   .confirm-pay-label{font-weight:900; margin:0 0 8px}
   .pay-opt{display:block; padding:10px 12px; border:2px solid var(--sea); border-radius:12px; margin-bottom:8px; font-size:17px; background:var(--surface)}
   .pay-opt input{transform:scale(1.3); margin-right:8px}
-  .pay-detail{display:block; font-size:14px; margin-top:4px; font-weight:700}
+  .pay-detail{display:block; font-size:15px; margin-top:4px; font-weight:700}
   .confirm-ok{width:100%; margin-top:10px; min-height:62px; border-radius:14px; border:none; background:#c22f1d; color:#fff; font-size:18px; font-weight:900}
   .confirm-ok-ship{background:var(--ok) !important}
 
@@ -669,7 +686,7 @@
   .cust-card{display:flex; gap:12px; background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:14px; min-width:0}
   .cust-check{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:4px}
   .cust-check input[type="checkbox"]{width:34px; height:34px; min-height:34px; accent-color:var(--sea); cursor:pointer; margin:0}
-  .cust-check span{font-size:13.5px; font-weight:900; color:var(--sea); text-align:center; line-height:1.35}
+  .cust-check span{font-size:15px; font-weight:900; color:var(--sea); text-align:center; line-height:1.35}
   .cust-main{flex:1 1 auto; min-width:0; display:grid; gap:8px}
   .cust-main label{font-weight:900; font-size:15px}
   .cust-main input,.cust-main textarea{width:100%; margin-top:3px; padding:11px 12px; font-size:17px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:48px}
@@ -700,7 +717,7 @@
   .orderer-list{display:grid; gap:10px; margin-top:12px}
   .orderer-card{background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px}
   .orderer-card .o-name{font-size:19px; font-weight:900}
-  .orderer-card .o-badge{display:inline-block; font-size:14px; font-weight:900; padding:3px 10px; border-radius:999px; margin-left:8px; vertical-align:middle}
+  .orderer-card .o-badge{display:inline-block; font-size:15px; font-weight:900; padding:3px 10px; border-radius:999px; margin-left:8px; vertical-align:middle}
   .orderer-card .o-badge.yes{background:#e3f4ea; color:var(--ok)}
   .orderer-card .o-badge.no{background:var(--surface2); color:var(--ink2)}
   .orderer-card .o-detail{margin:4px 0 0; font-size:16.5px; color:var(--ink2); overflow-wrap:break-word}
@@ -716,10 +733,10 @@
   .cust-group .cust-list{margin-top:12px}
   .cust-roster{display:flex; flex-wrap:wrap; gap:8px; background:var(--surface2); border-radius:12px; padding:12px; margin-top:10px}
   .cust-roster span{background:var(--surface); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; font-weight:900; font-size:16.5px}
-  .cust-roster span i{font-style:normal; color:var(--accent); font-size:13.5px; font-weight:900; margin-left:6px}
+  .cust-roster span i{font-style:normal; color:var(--accent); font-size:15px; font-weight:900; margin-left:6px}
   #member .order-box h3{margin:0 0 6px; font-size:22px; font-weight:900}
   .cust-del{align-self:flex-end; min-height:50px; padding:8px 18px; border-radius:10px; border:2px solid #c22f1d; background:var(--surface); color:#c22f1d; font-size:16px; font-weight:900}
-  .sample-tag{display:inline-block; font-size:13px; font-weight:900; background:var(--gold); color:#231a00; border-radius:999px; padding:2px 9px; vertical-align:middle}
+  .sample-tag{display:inline-block; font-size:15px; font-weight:900; background:var(--gold); color:#231a00; border-radius:999px; padding:2px 9px; vertical-align:middle}
 
   /* ---------- お客さんの記録（管理画面・1人1行のシンプルな一覧） ---------- */
   .records-box{background:var(--surface); border:3px solid var(--sea); border-top:10px solid #d92323; border-radius:var(--radius); padding:20px; min-width:0; overflow:hidden}
@@ -771,7 +788,7 @@
     display:flex; align-items:center; justify-content:center; flex:0 0 auto;
   }
   .strength h3{margin:0; font-size:16px; font-weight:900; line-height:1.4}
-  .strength p{margin:3px 0 0; font-size:14px; color:var(--ink2); line-height:1.55}
+  .strength p{margin:3px 0 0; font-size:15px; color:var(--ink2); line-height:1.55}
 
   /* ---------- Fish kinds ---------- */
   .kinds{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -780,7 +797,7 @@
   .kind img{width:100%; height:120px; object-fit:contain; background:var(--surface2)}
   .kind .kind-in{padding:9px 12px 12px}
   .kind h3{margin:0; font-size:17px; font-weight:900}
-  .kind p{margin:3px 0 0; font-size:14px; color:var(--ink2); line-height:1.55}
+  .kind p{margin:3px 0 0; font-size:15px; color:var(--ink2); line-height:1.55}
   .honest-note{
     margin-top:14px; background:var(--surface2); border-radius:14px;
     padding:14px 16px; font-size:17px; font-weight:500;
@@ -823,7 +840,7 @@
     font-size:21px; font-weight:900; text-decoration:none;
     box-shadow:0 6px 18px rgba(217,35,35,.35);
   }
-  footer{padding:20px 0 14px; color:var(--ink2); font-size:13px}
+  footer{padding:20px 0 14px; color:var(--ink2); font-size:15px}
 
   /* ---------- 飾りイラスト（大漁旗風・ところどころに少しだけ） ---------- */
   .accent-tai-strengths{width:118px; height:auto; margin:16px 4px 2px auto; border-radius:16px}
@@ -865,22 +882,22 @@
      折り返して全文を見せる（.fit-wrap） */
   .fish .fish-in{padding-top:10px; padding-bottom:10px}
   .fish h3{font-size:16.5px; line-height:1.3; white-space:nowrap}
-  .fish p{font-size:13.5px; line-height:1.35; margin-top:2px; white-space:nowrap}
-  .fish .amt{font-size:13.5px; margin-top:3px; white-space:nowrap}
+  .fish p{font-size:15px; line-height:1.35; margin-top:2px; white-space:nowrap}
+  .fish .amt{font-size:15px; margin-top:3px; white-space:nowrap}
   .cat .cat-in{padding:8px 10px 10px}
   .cat h3{font-size:15.5px; line-height:1.3; white-space:nowrap}
-  .cat p{font-size:13px; line-height:1.35; margin-top:1px; white-space:nowrap}
-  .cat .addon-amt{font-size:13px; line-height:1.35; white-space:nowrap}
-  .cat .badge{font-size:11.5px; margin-top:6px; white-space:nowrap}
-  .cat .addon-btn{font-size:14px; min-height:46px; margin-top:8px; white-space:nowrap}
-  .cat .addon-qty{font-size:14px; min-height:42px; padding:8px 10px}
+  .cat p{font-size:15px; line-height:1.35; margin-top:1px; white-space:nowrap}
+  .cat .addon-amt{font-size:15px; line-height:1.35; white-space:nowrap}
+  .cat .badge{font-size:15px; margin-top:6px; white-space:nowrap}
+  .cat .addon-btn{font-size:15px; min-height:46px; margin-top:8px; white-space:nowrap}
+  .cat .addon-qty{font-size:15px; min-height:42px; padding:8px 10px}
   .addon-group-title{font-size:17px; padding:8px 12px; white-space:nowrap}
   .kind h3{font-size:16.5px; line-height:1.3; white-space:nowrap}
   .kind .kind-in{padding:10px 12px 12px}
-  .kind p{font-size:13.5px; line-height:1.45; margin-top:2px; white-space:nowrap}
-  figure.ph figcaption{font-size:13px; line-height:1.3; padding:6px 8px; white-space:nowrap}
-  .veg-gallery figure.ph figcaption{font-size:13px}
-  .pick-card .pick-name{font-size:14px; line-height:1.3; white-space:nowrap}
+  .kind p{font-size:15px; line-height:1.45; margin-top:2px; white-space:nowrap}
+  figure.ph figcaption{font-size:15px; line-height:1.3; padding:6px 8px; white-space:nowrap}
+  .veg-gallery figure.ph figcaption{font-size:15px}
+  .pick-card .pick-name{font-size:15px; line-height:1.3; white-space:nowrap}
   .pick-group-title{font-size:17px; padding:8px 12px; white-space:nowrap}
   /* 最小サイズまで縮めても1行に入らない行だけ、折り返して全文を見せる受け皿 */
   .fit-wrap{white-space:normal !important; overflow-wrap:break-word; max-width:100%}
@@ -916,13 +933,13 @@
 
   /* ---------- Buttons: intermediate — midway between original and compact, height 46-48px, text 18-19px, colors unchanged ---------- */
   .cpage-nav button{min-height:47px; font-size:18px; padding:6px 6px; border-radius:12px}
-  .cpage-nav button small{font-size:13px; margin-top:1px}
+  .cpage-nav button small{font-size:15px; margin-top:1px}
   .to-page2-btn{min-height:47px; font-size:18px; border-radius:13px; margin-top:13px}
   .back-btn{min-height:47px; font-size:18px; padding:8px 11px; border-radius:12px}
   .page2-jumps a{min-height:47px; font-size:18px; padding:6px 9px}
   .view-switch{padding:8px 16px; gap:9px}
   .view-switch button{min-height:47px; font-size:18px; padding:6px 6px; border-radius:12px}
-  .view-switch button small{font-size:13px; margin-top:1px}
+  .view-switch button small{font-size:15px; margin-top:1px}
   .month-tabs button{min-height:47px; font-size:18px; border-radius:12px}
   .qty button{width:46px; height:46px; min-height:46px; font-size:24px; border-radius:12px}
   .order-btn{min-height:47px; font-size:19px; border-radius:13px; padding:8px 11px}
@@ -996,7 +1013,7 @@
   .sw-member-row{display:flex; align-items:center; gap:12px; background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer}
   .sw-member-row input[type="checkbox"]{width:34px; height:34px; min-height:34px; accent-color:var(--sea); cursor:pointer; margin:0; flex:0 0 auto}
   .sw-member-row .sw-mname{font-size:18px; font-weight:900; line-height:1.4; overflow-wrap:anywhere}
-  .sw-member-row .sw-mfb{display:block; font-size:14.5px; font-weight:500; color:var(--ink2)}
+  .sw-member-row .sw-mfb{display:block; font-size:15px; font-weight:500; color:var(--ink2)}
   .sw-add-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
   .sw-add-row input{flex:1 1 200px}
   .sw-add-row button{min-height:47px; font-size:18px; font-weight:900; border-radius:12px; padding:8px 18px; border:2px solid var(--sea); background:var(--surface); color:var(--sea)}
@@ -1005,7 +1022,7 @@
   .sw-row{display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:12px; margin-top:8px}
   .sw-row.sent{background:#eafaf0; border-color:var(--ok)}
   .sw-row .sw-name{flex:1 1 160px; min-width:0; font-size:20px; font-weight:900; line-height:1.4; overflow-wrap:anywhere}
-  .sw-row .sw-name .sw-fb{display:block; font-size:14.5px; font-weight:500; color:var(--ink2)}
+  .sw-row .sw-name .sw-fb{display:block; font-size:15px; font-weight:500; color:var(--ink2)}
   .sw-row .sw-sent-label{flex:1 1 160px; min-width:0; font-size:16.5px; font-weight:900; color:var(--ok)}
   .sw-row button{min-height:47px; font-size:17px; font-weight:900; border-radius:11px; padding:7px 14px}
   .sw-copy-btn{border:2px solid var(--sea); background:var(--surface); color:var(--sea)}
@@ -1029,6 +1046,79 @@
     border-radius:12px; border:2px solid var(--sea); background:var(--surface); color:var(--sea);
     font-size:18px; font-weight:900; text-decoration:none; padding:8px 11px; text-align:center; line-height:1.35;
   }
+
+  /* 2027-01-01 修正版：管理画面の保護と読みやすさ */
+  body[data-view="masa"]:not([data-admin="verified"]) main > :not(#admin-login),
+  body[data-view="masa"]:not([data-admin="verified"]) #accent-masa,
+  body:not([data-admin="verified"]) #ship-confirm,
+  body:not([data-admin="verified"]) #sw-confirm,
+  body:not([data-admin="verified"]) #delete-confirm {display:none !important;}
+  .sync-panel{max-width:860px;margin:10px auto;padding:14px 16px;border:2px solid #0b2e59;border-radius:12px;background:#fff;color:#172334;font-size:17px;line-height:1.6;box-sizing:border-box;width:calc(100% - 24px)}
+  .sync-panel[hidden],.sync-inline[hidden]{display:none !important}
+  .sync-panel p{margin:0 0 8px}.sync-panel p:last-child{margin-bottom:0}
+  .sync-panel.sync-error{background:#fff4e5;border-color:#9b3d00;color:#542400}
+  #sync-panel button,.sync-retry-btn{display:block;min-height:48px;margin-top:10px;padding:10px 16px;border:2px solid #0b2e59;border-radius:12px;background:#fff;color:#0b2e59;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+  #done-sync-status,#member-sync-status{margin:8px 0 0;overflow-wrap:anywhere}
+  #order-no{overflow-wrap:anywhere}
+  #done-sync-status{margin-bottom:12px !important}
+  .legal-links{display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0}
+  .legal-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#0b2e59;font-size:16px;font-weight:700;text-decoration:underline;text-align:center;padding:4px 8px}
+  .view-switch{background:var(--bg,#fff7e6)}
+  .sticky{background:var(--bg,#fff7e6);padding-top:10px}
+  html{scroll-padding-top:100px;scroll-padding-bottom:110px}
+  main section[id]{scroll-margin-top:100px}
+  @media(max-width:360px){
+    .view-switch,.sticky,.lang-switch{padding-left:8px;padding-right:8px}
+    .view-switch{gap:6px}
+    .view-switch button{font-size:16px;padding:6px 2px;white-space:nowrap}
+    .view-switch button small{white-space:normal;font-size:15px}
+  }
+  /* ---------- 多言語：言語を選ぶボタンと一覧 ---------- */
+  .lang-switch .lang-open{flex:1 1 100%; min-height:58px; font-size:21px; border-radius:14px; border:3px solid var(--sea); background:var(--surface); color:var(--sea); font-weight:900; padding:8px 12px; line-height:1.35; overflow-wrap:anywhere}
+  .lang-dialog{position:fixed; inset:0; z-index:10050; background:rgba(0,0,0,.55); display:flex; align-items:flex-start; justify-content:center; padding:calc(12px + env(safe-area-inset-top,0px)) 10px 12px; overflow-y:auto; box-sizing:border-box}
+  .lang-dialog[hidden]{display:none}
+  .lang-dialog-box{background:#fff; border-radius:16px; padding:16px 12px; width:100%; max-width:560px; box-sizing:border-box; margin:auto}
+  .lang-dialog-box h2{font-size:22px; margin:0 0 12px; text-align:center; color:var(--sea)}
+  .lang-list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .lang-list button{min-height:62px; font-size:21px; font-weight:800; border:2px solid var(--sea); border-radius:12px; background:#fff; color:var(--sea); padding:6px; line-height:1.3; overflow-wrap:anywhere}
+  .lang-list button[aria-pressed="true"]{background:var(--sea); color:#fff}
+  .lang-close{display:block; width:100%; margin-top:14px; min-height:56px; font-size:20px; font-weight:800; border-radius:12px; border:2px solid #555; background:#f2f2f2; color:#222}
+  @media (max-width:340px){ .lang-list{grid-template-columns:1fr} }
+  /* ---------- 不具合・ご意見 ---------- */
+  .feedback-open{display:block; width:100%; max-width:520px; margin:18px auto 6px; min-height:60px; font-size:21px; font-weight:900; border-radius:14px; border:3px solid var(--sea); background:#fff; color:var(--sea); padding:8px 12px; line-height:1.35}
+  .fb-dialog{position:fixed; inset:0; z-index:10050; background:rgba(0,0,0,.55); display:flex; align-items:flex-start; justify-content:center; padding:calc(12px + env(safe-area-inset-top,0px)) 10px 12px; overflow-y:auto; box-sizing:border-box}
+  .fb-dialog[hidden]{display:none}
+  .fb-box{background:#fff; border-radius:16px; padding:16px 14px; width:100%; max-width:560px; box-sizing:border-box; margin:auto}
+  .fb-box h2{font-size:23px; margin:0 0 8px; color:var(--sea)}
+  .fb-box p{font-size:17px; margin:6px 0}
+  .fb-box label{display:block; font-weight:800; font-size:18px; margin-top:12px}
+  .fb-box textarea,.fb-box input{width:100%; box-sizing:border-box; font-size:19px; padding:10px; border:2px solid #667; border-radius:10px; margin-top:4px}
+  .fb-box textarea{min-height:140px}
+  .fb-actions{display:flex; gap:10px; margin-top:14px}
+  .fb-actions button{flex:1 1 0; min-height:58px; font-size:20px; font-weight:900; border-radius:12px; border:2px solid var(--sea)}
+  .fb-actions .fb-send{background:var(--sea); color:#fff}
+  .fb-actions .fb-cancel{background:#fff; color:var(--sea)}
+  .fb-status{font-weight:800; color:#8f1010}
+  /* ---------- エラー時の案内 ---------- */
+  #sengyo-error-fallback{position:fixed; left:0; right:0; bottom:0; z-index:10060; background:#fff4f4; border-top:4px solid #8f1010; padding:16px; text-align:center; box-shadow:0 -4px 12px rgba(0,0,0,.2)}
+  #sengyo-error-fallback h2{font-size:22px; margin:0 0 6px; color:#8f1010}
+  #sengyo-error-fallback p{font-size:18px; margin:0 0 10px}
+  #sengyo-error-fallback button{min-height:58px; min-width:220px; font-size:21px; font-weight:900; border-radius:12px; border:none; background:#8f1010; color:#fff; padding:8px 18px}
+  /* 長い単語でも横にはみ出さないように */
+  main, footer, .lang-dialog-box, .fb-box{overflow-wrap:anywhere}
+  /* ビルマ語・タイ語などは文字の間隔を空けると文字が崩れるので、間隔を空けない */
+  html[lang="my"] *, html[lang="th"] *, html[lang="hi"] *, html[lang="ne"] *{letter-spacing:normal !important}
+  html[lang="my"] body, html[lang="my"] button{line-height:1.8}
+  html[lang="my"] .hero h1{line-height:1.6}
+  /* ビルマ語の見出しは途中で改行すると読みにくいので、1行のまま少し小さくして収める */
+  html[lang="my"] .hero h1{font-size:clamp(24px,7.6vw,68px)}
+  html[lang="my"] .hero h1 .h1-line{white-space:nowrap}
+  /* 下の注文ボタン：長い訳文でも切れないように折り返す */
+  @media (max-width:420px){
+    .sticky a{height:auto; white-space:normal; flex-wrap:wrap}
+    .sticky a span{white-space:normal; overflow-wrap:break-word; word-break:normal}
+  }
+  html[lang="th"] body{line-height:1.7}
 </style>
 </head>
 <body data-view="customer" data-cpage="1">
@@ -1039,9 +1129,15 @@
   <button type="button" id="view-masa" aria-pressed="false">まささんの画面<small>管理画面</small></button>
 </div>
 <!-- ===== 言語切り替え（お客さんの画面だけ。管理画面は日本語のまま） ===== -->
-<div class="lang-switch only-customer" role="group" aria-label="Language / 言語切り替え">
-  <button type="button" id="lang-ja" aria-pressed="true">日本語</button>
-  <button type="button" id="lang-en" aria-pressed="false">English</button>
+<div class="lang-switch only-customer">
+  <button type="button" id="lang-open" class="lang-open" aria-haspopup="dialog" aria-controls="lang-dialog"><span aria-hidden="true">🌐</span> <span id="lang-open-label">言語 / Language</span>：<b id="lang-open-current">日本語</b> <span aria-hidden="true">▼</span></button>
+</div>
+<div id="lang-dialog" class="lang-dialog" role="dialog" aria-modal="true" aria-labelledby="lang-dialog-title" hidden>
+  <div class="lang-dialog-box">
+    <h2 id="lang-dialog-title">言語を選んでください / Choose your language</h2>
+    <div id="lang-list" class="lang-list"></div>
+    <button type="button" id="lang-close" class="lang-close">閉じる / Close</button>
+  </div>
 </div>
 <!-- ===== Hero（大漁旗ミックスデザイン） ===== -->
 <header class="hero">
@@ -1054,6 +1150,8 @@
     </div>
   </div>
 </header>
+
+<div id="sync-panel" class="sync-panel" role="status" aria-live="polite" hidden></div>
 
 <main class="wrap">
 
@@ -1143,7 +1241,9 @@
       </div>
       <p class="admin-status" id="admin-status" role="status"></p>
     </div>
-    <p class="note-small" id="admin-note" style="margin-top:8px">ログインするとサーバーの全員分が見られます</p>
+    <p class="note-small" id="admin-note" style="margin-top:8px">管理画面は、登録された管理者だけが使えます。</p>
+    <button type="button" class="admin-sub-btn" id="admin-reload" style="margin-top:10px;min-height:47px;padding:8px 16px;font-size:17px">もう一度読み込む</button>
+    <div id="admin-sync-status" class="sync-inline" role="alert" hidden></div>
   </section>
 
   <!-- ===== お客さんの画面を確認（管理画面から言語を選んで切り替え） ===== -->
@@ -1336,14 +1436,14 @@
   <!-- ===== 「海の声」公式動画（au公式YouTube。タップした時だけプレーヤーを読み込む） ===== -->
   <section id="uminokoe" class="only-customer">
     <h2 data-i18n="umi-h2">♪ 海の声</h2>
-    <p class="lead" data-i18n="umi-lead">海の歌をどうぞ。タップすると流れます。</p>
+    <p class="lead" data-i18n="umi-lead">海の歌をどうぞ。タップすると動画が出ます。</p>
     <div class="yt-box" id="yt-box">
       <button type="button" class="yt-facade" id="yt-facade" data-i18n-aria="umi-aria" aria-label="「海の声」の動画を再生する">
         <img src="https://i.ytimg.com/vi/-zQWavER7to/hqdefault.jpg" alt="「海の声」フルver. / 浦島太郎（桐谷健太）【公式】" loading="lazy" />
         <span class="yt-play" aria-hidden="true">▶</span>
       </button>
     </div>
-    <p class="note-small" style="text-align:center; margin-top:8px" data-i18n="umi-note">au公式の動画です。タップするとYouTubeで再生されます。</p>
+    <p class="note-small" style="text-align:center; margin-top:8px" data-i18n="umi-note">au公式の動画です。動画の中の再生ボタンを押すと、音が出ます。</p>
   </section>
 
   <!-- ===== How it works ===== -->
@@ -1456,12 +1556,14 @@
         <label class="f" for="m-note" data-i18n-html="m-note-label">一言備考 <span>（あれば1つだけ。登録すると毎回の注文にそのまま付きます）</span></label>
         <textarea id="m-note" placeholder="例：午前中希望／住所の変更はこちらへ" data-i18n-ph="m-note-ph"></textarea>
         <p class="err" id="member-err" role="alert">お名前を入れてください</p>
+        <p class="legal-links"><a href="legal.html#privacy" data-legal-link data-anchor="#privacy">プライバシーポリシー</a></p>
         <button type="button" class="cust-add-btn" id="member-btn" style="margin-top:16px" data-i18n="member-btn">会員登録する</button>
       </div>
       <div class="done" id="member-done" role="status">
         <h3 data-i18n="member-done-h3">会員登録できました</h3>
         <p id="member-done-text" style="font-weight:700; margin:0"></p>
         <p class="note-small" style="margin:6px 0 0" data-i18n="member-done-note">登録はこれで終わりです。この登録画面は、次からは出ません。下の注文欄では、お名前・連絡先の入力は要りません。そのまま注文できます。</p>
+        <p id="member-sync-status" class="sync-inline" role="status" hidden></p>
         <button type="button" class="cust-mini-btn" id="member-edit-btn" style="margin-top:10px; min-height:50px; border-radius:10px; padding:6px 16px" data-i18n="member-edit-btn">登録内容を直す</button>
       </div>
     </div>
@@ -1516,6 +1618,7 @@
         <h3 data-i18n="done-h3">注文を受け付けました</h3>
         <p class="ono"><span data-i18n="done-ono">注文番号：</span><span id="order-no"></span></p>
         <p id="done-cust-note" style="font-weight:700; margin:6px 0 0"></p>
+        <p id="done-sync-status" class="sync-inline" style="font-weight:700"></p>
         <p class="deliver-line" id="done-deliver-line" style="display:none"><span data-i18n="done-deliver-prefix">お届け予定：</span><b id="done-deliver"></b></p>
         <button type="button" class="send-btn" id="copy-btn" data-i18n="send-order-btn">この注文を送る（Messengerを開く）</button>
         <p class="note-small" id="copy-done" style="margin:0 0 10px"></p>
@@ -1537,6 +1640,11 @@
 
   <footer class="only-customer">
     <p data-i18n-html="footer-p">お楽しみ鮮魚便　お支払い・発送：ヤンゴン JAPAN SHOP</p>
+    <button type="button" id="feedback-open" class="feedback-open only-customer">✉ 不具合・ご意見を送る</button>
+    <nav class="legal-links" aria-label="販売者情報・プライバシーポリシー">
+      <a href="legal.html#seller" data-legal-link data-anchor="#seller">販売者情報・お取引条件</a>
+      <a href="legal.html#privacy" data-legal-link data-anchor="#privacy">プライバシーポリシー</a>
+    </nav>
     <img class="accent-ebisu" src="assets/inline-567db1672f.jpg" alt="" aria-hidden="true" />
   </footer>
 
@@ -1545,6 +1653,23 @@
     <img class="accent-ebisu" src="assets/inline-567db1672f.jpg" alt="" aria-hidden="true" />
   </div>
 </main>
+
+<div id="fb-dialog" class="fb-dialog" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden>
+  <div class="fb-box">
+    <h2 id="fb-title">不具合・ご意見を送る</h2>
+    <p id="fb-lead">困ったことや、こうしてほしいことを書いてください。アプリのバージョンと言語も一緒に送ります。</p>
+    <label for="fb-message" id="fb-message-label">内容（必須）</label>
+    <textarea id="fb-message" maxlength="2000"></textarea>
+    <label for="fb-contact" id="fb-contact-label">連絡先（任意）</label>
+    <input type="text" id="fb-contact" maxlength="200" autocomplete="off" />
+    <p id="fb-status" class="fb-status" role="status"></p>
+    <div class="fb-actions">
+      <button type="button" class="fb-cancel" id="fb-cancel">閉じる</button>
+      <button type="button" class="fb-send" id="fb-send">送る</button>
+    </div>
+  </div>
+</div>
+
 
 <!-- 注文・見送りの確認：どちらを押しても、必ず1回確認が出る -->
 <div class="confirm-overlay" id="order-confirm" hidden>
@@ -1616,6 +1741,24 @@
 </div>
 
 <script>
+/* ===== 設定（ここだけ書き換えれば変えられます） ===== */
+window.SENGYO_CONFIG = {
+  APP_NAME: 'お楽しみ鮮魚便',
+  APP_VERSION: '1.3.0',
+  /* Sentry の DSN。空のままなら Sentry は読み込まず、通信もしません */
+  SENTRY_DSN: 'https://e9e9c858a705023aa26d92094fb713f3@o4512659932971008.ingest.us.sentry.io/4512701548527616',
+  /* ご意見の送り先メール（Sentry の DSN が空のときに使います） */
+  FEEDBACK_EMAIL: 'info@nekopoke.jp'
+};
+/* 画面が止まるようなエラーを記録し、あとで「再読み込み」画面を出すために覚えておく */
+window.__sengyoErrors = [];
+window.addEventListener('error', function(ev){
+  if(ev && ev.error) window.__sengyoErrors.push(ev.error);
+  else if(ev && ev.message && ev.filename) window.__sengyoErrors.push(new Error(ev.message));
+});
+</script>
+<script src="i18n.js"></script>
+<script>
 (function(){
   /* ===== 本物化フェーズ1：サーバー保存（Supabase） =====
      SB_KEY が空の間はサーバー処理を全部スキップし、今まで通り localStorage だけで動く。
@@ -1637,62 +1780,289 @@
     if(extra){ for(var k in extra) h[k] = extra[k]; }
     return h;
   }
-  /* 会員をサーバーへ送る（失敗しても何もしない。成功したら sb_sent を立てる） */
+  /* ---- サーバー保存：未送信データを端末に残し、同じIDで再送する ---- */
+  var SB_QKEY = 'sengyo_pending_sync_v1';
+  var sbQueue = [];
+  var sbQueueUnsaved = false;
+  var sbQueueBusy = false;
+  var sbQueueFailed = false;
+  var sbLocalFailed = false;
+  var sbEditChanged = false;
+  var sbSettingsFailed = false;
+  var sbDeadlineUnknown = false;
+  var sbLastSaved = {};
+  var sbInflight = null;
+  try {
+    var initialQueue = JSON.parse(localStorage.getItem(SB_QKEY) || '[]');
+    if(Array.isArray(initialQueue)) sbQueue = initialQueue;
+  } catch(e){ sbQueue = []; }
+
+  function uiText(ja, en){
+    var lang = (typeof LANG !== 'undefined') ? LANG : 'ja';
+    if(document.body && document.body.getAttribute('data-view') === 'masa') lang = 'ja';
+    if(lang === 'ja') return ja;
+    if(lang === 'en') return en;
+    if(window.sengyoTrUi){ var tr = window.sengyoTrUi(lang, ja); if(tr != null) return tr; }
+    return en;
+  }
+  function sbReadQueue(){
+    if(!sbQueueUnsaved){
+      try {
+        var q = JSON.parse(localStorage.getItem(SB_QKEY) || '[]');
+        if(Array.isArray(q)) sbQueue = q;
+      } catch(e){}
+    }
+    return sbQueue;
+  }
+  function sbWriteQueue(q){
+    sbQueue = q;
+    try {
+      localStorage.setItem(SB_QKEY, JSON.stringify(q));
+      sbQueueUnsaved = false;
+    } catch(e){ sbQueueUnsaved = true; }
+  }
+  function sbEnqueue(table, body){
+    var q = sbReadQueue().slice();
+    q.push({ table:table, body:body });
+    sbWriteQueue(q);
+  }
+  function sbMemberBody(c){
+    return { id:c.sb_id, name:c.name || '', address:c.address || '', phone:c.phone || '',
+      facebook:c.facebook || '', note:c.note || '', memo:c.memo || '' };
+  }
+  function sbEnsureMember(c){
+    if(c.sb_sent && !sbReadQueue().some(function(x){ return x.table === 'sengyo_members' && x.body.id === c.sb_id; })) return;
+    if(!sbReadQueue().some(function(x){ return x.table === 'sengyo_members' && x.body.id === c.sb_id; })){
+      sbEnqueue('sengyo_members', sbMemberBody(c));
+    }
+  }
+  function sbMarkMember(id){
+    var changed = false;
+    try {
+      (CUSTOMERS || []).forEach(function(c){
+        if(String(c.sb_id) === String(id)){ c.sb_sent = true; changed = true; }
+      });
+      if(SB_SERVER_ACTIVE){
+        var local = JSON.parse(localStorage.getItem(CUST_KEY) || '[]');
+        local.forEach(function(c){ if(String(c.sb_id) === String(id)) c.sb_sent = true; });
+        localStorage.setItem(CUST_KEY, JSON.stringify(local));
+      } else if(changed){ saveCustomers(); }
+    } catch(e){}
+  }
+  function sbRequest(url, options){
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = null;
+    if(controller) options.signal = controller.signal;
+    return new Promise(function(resolve, reject){
+      var done = false;
+      timer = setTimeout(function(){
+        if(done) return;
+        done = true;
+        if(controller) controller.abort();
+        reject(new Error('timeout'));
+      }, 15000);
+      try {
+        fetch(url, options).then(function(res){
+          if(done) return;
+          if(res && res.status === 409){
+            return res.json().then(function(data){
+              return { ok:!!(data && data.code === '23505'), status:res.status };
+            }).catch(function(){ return {ok:false,status:409}; });
+          }
+          return res;
+        }).then(function(res){
+          if(done) return;
+          done = true; clearTimeout(timer); resolve(res);
+        }).catch(function(err){
+          if(done) return;
+          done = true; clearTimeout(timer); reject(err);
+        });
+      } catch(e){ done = true; clearTimeout(timer); reject(e); }
+    });
+  }
+  function sbRenderSync(){
+    var q = sbReadQueue();
+    var messages = [];
+    if(q.length){
+      if(sbQueueFailed){
+        messages.push(uiText(
+          'お店への保存を確認できませんでした（' + q.length + '件）。「もう一度送る」を押してください。注文の場合は、注文内容をMessengerでお店へ送ることもできます。',
+          'We could not confirm that the shop received your information (' + q.length + '). Please select "Retry sending". For an order, you can also send the order details to the shop via Messenger.'));
+      } else {
+        messages.push(uiText('お店へ送信しています。しばらくお待ちください…', 'Sending your information to the shop. Please wait…'));
+      }
+    }
+    if(sbLocalFailed || sbQueueUnsaved){
+      messages.push(uiText('この端末に情報を保存できませんでした。ページを閉じず、注文内容をコピーしてMessengerでお店へ送ってください。',
+        'Information could not be saved on this device. Keep this page open, copy your order details, and send them to the shop via Messenger.'));
+    }
+    if(sbEditChanged){
+      messages.push(uiText('登録内容の変更はこの端末に反映しましたが、お店に登録済みの情報は自動では変わりません。変更内容をMessengerでお店へお知らせください。',
+        'Your changes were saved on this device, but information already registered with the shop does not change automatically. Please tell the shop about the changes via Messenger.'));
+    }
+    if(sbDeadlineUnknown){
+      messages.push(uiText('お店の最新の案内と締切日を読み込めませんでした。通信を確認して、ページを開き直してください。',
+        'The latest shop information and order deadline could not be loaded. Check your connection and reopen the page.'));
+    }
+    var panel = document.getElementById('sync-panel');
+    if(panel){
+      panel.textContent = '';
+      panel.hidden = !messages.length;
+      if(messages.length){
+        messages.forEach(function(m){
+          var el = document.createElement('p'); el.textContent = m; panel.appendChild(el);
+        });
+        if(q.length && sbQueueFailed){
+          var b = document.createElement('button');
+          b.type = 'button'; b.id = 'sync-retry'; b.textContent = uiText('もう一度送る', 'Retry sending');
+          b.disabled = sbQueueBusy;
+          b.addEventListener('click', function(){ sbFlush(); });
+          panel.appendChild(b);
+        }
+        panel.classList.toggle('sync-error', !!(sbQueueFailed || sbLocalFailed || sbQueueUnsaved || sbEditChanged || sbDeadlineUnknown));
+      }
+    }
+    var ds = document.getElementById('done-sync-status');
+    if(ds){
+      var current = document.getElementById('order-no');
+      var no = current ? current.textContent : '';
+      var pending = q.some(function(x){ return x.table === 'sengyo_orders' && x.body.order_no === no; });
+      ds.textContent = '';
+      if(no && pending){
+        var msg = document.createElement('span');
+        msg.textContent = sbQueueFailed
+          ? uiText('お店への注文保存を確認できません。もう一度送るか、下のボタンで注文内容をMessengerに送ってください。',
+                   'We could not confirm that the shop received this order. Retry sending, or use the button below to send the order via Messenger.')
+          : uiText('お店へ注文を送信しています…', 'Sending your order to the shop…');
+        ds.appendChild(msg);
+        if(sbQueueFailed){
+          var rb = document.createElement('button');
+          rb.type = 'button'; rb.id = 'order-sync-retry'; rb.className = 'sync-retry-btn';
+          rb.textContent = uiText('もう一度送る', 'Retry sending');
+          rb.addEventListener('click', function(){ sbFlush(); });
+          ds.appendChild(rb);
+        }
+      } else if(no && sbLastSaved[no]){
+        ds.textContent = uiText('お店に注文を保存しました。', 'Your order has been saved with the shop.');
+      }
+    }
+    var ms = document.getElementById('member-sync-status');
+    if(ms){
+      ms.textContent = messages.join(' ');
+      ms.hidden = !messages.length;
+    }
+    var as = document.getElementById('admin-sync-status');
+    if(as){
+      as.textContent = '';
+      as.hidden = !sbSettingsFailed;
+      if(sbSettingsFailed){
+        var ap = document.createElement('p');
+        ap.textContent = 'お店の設定をサーバーに保存できませんでした。お客さんには前の設定が表示されている可能性があります。もう一度保存してください。解決しない場合は、ログアウトしてログインし直してください。';
+        as.appendChild(ap);
+        var ab = document.createElement('button');
+        ab.type = 'button'; ab.className = 'sync-retry-btn'; ab.textContent = '設定をもう一度保存する';
+        ab.addEventListener('click', function(){ sbSaveSettingsIfAdmin(); });
+        as.appendChild(ab);
+      }
+    }
+    document.querySelectorAll('[data-legal-link]').forEach(function(a){
+      a.href = 'legal.html?lang=' + encodeURIComponent(effLang()) + (a.getAttribute('data-anchor') || '');
+      a.textContent = a.getAttribute('data-anchor') === '#privacy'
+        ? uiText('プライバシーポリシー', 'Privacy Policy')
+        : a.getAttribute('data-anchor') === '#seller'
+          ? uiText('販売者情報・お取引条件', 'Seller Information & Terms')
+          : uiText('販売者情報・プライバシーポリシー', 'Seller Information & Privacy Policy');
+    });
+  }
+
+  function sbFlush(){
+    if(!SB_KEY || sbQueueBusy) return Promise.resolve();
+    if(!sbReadQueue().length){ sbQueueFailed = false; sbRenderSync(); return Promise.resolve(); }
+    sbQueueBusy = true;
+    sbRenderSync();
+    function processQueue(){
+      var failed = false;
+      function next(){
+        var q = sbReadQueue();
+        if(!q.length) return Promise.resolve();
+        var item = q[0];
+        sbInflight = item;
+        return sbRequest(SB_URL + '/rest/v1/' + item.table, {
+          method:'POST',
+          headers:sbHeaders(null, {'Prefer':'return=minimal'}),
+          body:JSON.stringify(item.body)
+        }).then(function(res){
+          sbInflight = null;
+          if(!res || !res.ok){ failed = true; return; }
+          var latest = sbReadQueue().slice();
+          var idx = latest.findIndex(function(x){ return x.table === item.table && x.body.id === item.body.id; });
+          if(idx >= 0) latest.splice(idx,1);
+          sbWriteQueue(latest);
+          if(item.table === 'sengyo_members') sbMarkMember(item.body.id);
+          if(item.table === 'sengyo_orders') sbLastSaved[item.body.order_no] = true;
+          return next();
+        }).catch(function(){ sbInflight = null; failed = true; });
+      }
+      return next().then(function(){ sbQueueFailed = failed; });
+    }
+    var work;
+    try {
+      if(navigator.locks && navigator.locks.request){
+        work = navigator.locks.request('sengyo-pending-sync', processQueue);
+      } else { work = processQueue(); }
+    } catch(e){ work = Promise.reject(e); }
+    return Promise.resolve(work).catch(function(){ sbQueueFailed = true; }).then(function(){
+      sbQueueBusy = false;
+      sbRenderSync();
+    });
+  }
   function sbSendMember(c){
     if(!SB_KEY || !c || !c.sb_id || c.sb_sent) return;
-    try {
-      fetch(SB_URL + '/rest/v1/sengyo_members', {
-        method: 'POST',
-        headers: sbHeaders(null, { 'Prefer': 'return=minimal' }),
-        body: JSON.stringify({ id: c.sb_id, name: c.name || '', address: c.address || '', phone: c.phone || '', facebook: c.facebook || '', note: c.note || '', memo: c.memo || '' })
-      }).then(function(res){
-        if(res && (res.ok || res.status === 409)){ c.sb_sent = true; try { saveCustomers(); } catch(e){} }
-      }).catch(function(){});
-    } catch(e){}
+    sbEnsureMember(c);
+    sbFlush();
   }
-  /* 注文をサーバーへ送る（会員が未送信なら先に会員を送る） */
   function sbAfterOrder(cust, info){
     if(!SB_KEY || !cust || !cust.sb_id) return;
-    try {
-      var sendOrder = function(){
-        try {
-          fetch(SB_URL + '/rest/v1/sengyo_orders', {
-            method: 'POST',
-            headers: sbHeaders(null, { 'Prefer': 'return=minimal' }),
-            body: JSON.stringify({
-              id: sbUuid(), member_id: cust.sb_id, member_name: cust.name || '',
-              order_no: info.no, sets: info.qty,
-              addons: (info.addons || []).map(function(it){ return { name: it.name, amount: it.addAmt || it.amt, kg: addonKg(it), usd: addonEstUSD(it) }; }),
-              total_usd: info.total, detail: info.detail, note: info.note || ''
-            })
-          }).catch(function(){});
-        } catch(e){}
-      };
-      if(!cust.sb_sent){
-        try {
-          fetch(SB_URL + '/rest/v1/sengyo_members', {
-            method: 'POST',
-            headers: sbHeaders(null, { 'Prefer': 'return=minimal' }),
-            body: JSON.stringify({ id: cust.sb_id, name: cust.name || '', address: cust.address || '', phone: cust.phone || '', facebook: cust.facebook || '', note: cust.note || '', memo: cust.memo || '' })
-          }).then(function(res){
-            if(res && (res.ok || res.status === 409)){ cust.sb_sent = true; try { saveCustomers(); } catch(e){} }
-            sendOrder();
-          }).catch(function(){ sendOrder(); });
-        } catch(e){ sendOrder(); }
-      } else { sendOrder(); }
-    } catch(e){}
+    sbEnsureMember(cust);
+    sbEnqueue('sengyo_orders', {
+      id:sbUuid(), member_id:cust.sb_id, member_name:cust.name || '',
+      order_no:info.no, sets:info.qty,
+      addons:(info.addons || []).map(function(it){ return { name:it.name, amount:it.addAmt || it.amt, kg:addonKg(it), usd:addonEstUSD(it) }; }),
+      total_usd:info.total, detail:info.detail, note:info.note || ''
+    });
+    sbFlush();
   }
-  /* 見送りをサーバーへ送る（409＝同じ月の重複は成功として扱う） */
   function sbSendSkip(me, monthKey){
     if(!SB_KEY || !me || !me.sb_id) return;
-    try {
-      fetch(SB_URL + '/rest/v1/sengyo_skips', {
-        method: 'POST',
-        headers: sbHeaders(null, { 'Prefer': 'return=minimal' }),
-        body: JSON.stringify({ id: sbUuid(), member_id: me.sb_id, member_name: me.name || '', month: monthKey })
-      }).then(function(){}).catch(function(){});
-    } catch(e){}
+    sbEnsureMember(me);
+    sbEnqueue('sengyo_skips', { id:sbUuid(), member_id:me.sb_id, member_name:me.name || '', month:monthKey });
+    sbFlush();
   }
+  function sbMemberEdited(c, previous){
+    if(!SB_KEY || !c || !c.sb_id) return;
+    var current = sbMemberBody(c);
+    if(JSON.stringify(current) === JSON.stringify(previous)) return;
+    var q = sbReadQueue().slice();
+    var idx = q.findIndex(function(x){ return x.table === 'sengyo_members' && x.body.id === c.sb_id; });
+    if(idx >= 0 && !(sbInflight && sbInflight.table === 'sengyo_members' && sbInflight.body.id === c.sb_id) && !c.sb_sent){
+      q[idx] = {table:'sengyo_members', body:current};
+      sbWriteQueue(q);
+      // 同じ会員の未送信注文・見送りも、まだ送っていなければ名前を更新する
+      for(var i=idx+1;i<q.length;i++){
+        if(q[i].body.member_id === c.sb_id){
+          q[i] = {table:q[i].table, body:Object.assign({},q[i].body,{member_name:c.name || ''})};
+        }
+      }
+      sbWriteQueue(q);
+      sbFlush();
+    } else if(!c.sb_sent && idx < 0){
+      sbSendMember(c);
+    } else {
+      sbEditChanged = true;
+      sbRenderSync();
+    }
+  }
+
   /* ===== 言語切り替え（お客さんの画面だけ） =====
      選んだ言語は localStorage（sengyo_lang_v1）に保存し、次回もその言語で出す。
      管理画面（まささんの画面）では常に日本語にするため、effLang() は
@@ -1701,11 +2071,108 @@
      日本語の文面は HTML の原文をそのまま捕まえて使うので、日本語表示は今まで通りになる。
      魚の名前や管理画面で入力された自由文は翻訳しない（対象外） */
   var LANG_KEY = 'sengyo_lang_v1';
+  /* 対応する言語（表示名はそれぞれの言語の書き方） */
+  var LANG_LIST = [
+    ['ja','日本語'], ['en','English'], ['zh-Hans','简体中文'], ['zh-Hant','繁體中文'], ['ko','한국어'],
+    ['vi','Tiếng Việt'], ['th','ไทย'], ['id','Bahasa Indonesia'], ['my','မြန်မာ'], ['ne','नेपाली'],
+    ['es','Español'], ['pt','Português'], ['fr','Français'], ['hi','हिन्दी']
+  ];
+  function isSupportedLang(l){
+    for(var i = 0; i < LANG_LIST.length; i++){ if(LANG_LIST[i][0] === l) return true; }
+    return false;
+  }
+  function langName(l){
+    for(var i = 0; i < LANG_LIST.length; i++){ if(LANG_LIST[i][0] === l) return LANG_LIST[i][1]; }
+    return l;
+  }
+  /* スマホ・ブラウザの言語設定から決める。日本語なら日本語、対応外なら英語 */
+  function detectLang(){
+    var list = [];
+    try {
+      if(navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages);
+      else if(navigator.language) list = [navigator.language];
+    } catch(e){}
+    for(var i = 0; i < list.length; i++){
+      var raw = String(list[i] || '').toLowerCase();
+      if(!raw) continue;
+      if(raw === 'zh' || raw.indexOf('zh-') === 0){
+        if(/hant/.test(raw) || /-(tw|hk|mo)\b/.test(raw)) return 'zh-Hant';
+        return 'zh-Hans';
+      }
+      var base = raw.split('-')[0];
+      if(base === 'in') base = 'id'; /* 古いコード */
+      if(base === 'fil' || base === 'tl') continue;
+      if(isSupportedLang(base)) return base;
+    }
+    return 'en';
+  }
   var LANG = 'ja';
-  try { var savedLang = localStorage.getItem(LANG_KEY); if(savedLang === 'en' || savedLang === 'ja') LANG = savedLang; } catch(e){}
+  try {
+    var savedLang = localStorage.getItem(LANG_KEY);
+    LANG = isSupportedLang(savedLang) ? savedLang : detectLang();
+  } catch(e){ LANG = detectLang(); }
   function effLang(){
     return (document.body && document.body.getAttribute('data-view') === 'masa') ? 'ja' : LANG;
   }
+  /* 多言語辞書（i18n.js）。キー → 訳文 */
+  var I18N = {};
+  (function(){
+    var D = window.SENGYO_I18N;
+    if(!D || !D.keys || !D.langs) return;
+    for(var code in D.langs){
+      var m = {};
+      for(var i = 0; i < D.keys.length; i++){ m[D.keys[i]] = D.langs[code][i]; }
+      I18N[code] = m;
+    }
+  })();
+  function tr(key){
+    var m = I18N[effLang()];
+    if(m && m[key] != null && m[key] !== '') return m[key];
+    return null;
+  }
+  function trLang(lang, key){
+    var m = I18N[lang];
+    if(m && m[key] != null && m[key] !== '') return m[key];
+    return null;
+  }
+  function fillVals(s, vals){
+    if(vals){ for(var k in vals){ s = s.split('{' + k + '}').join(String(vals[k])); } }
+    return s;
+  }
+  /* uiText 用：日本語の原文 → 辞書キー */
+  var UI_JA_KEYS = {
+    'お店へ送信しています。しばらくお待ちください…': 'ui:sending-info',
+    'この端末に情報を保存できませんでした。ページを閉じず、注文内容をコピーしてMessengerでお店へ送ってください。': 'ui:local-save-failed',
+    '登録内容の変更はこの端末に反映しましたが、お店に登録済みの情報は自動では変わりません。変更内容をMessengerでお店へお知らせください。': 'ui:edit-local-only',
+    'お店の最新の案内と締切日を読み込めませんでした。通信を確認して、ページを開き直してください。': 'ui:settings-load-failed',
+    'もう一度送る': 'ui:retry',
+    'お店への注文保存を確認できません。もう一度送るか、下のボタンで注文内容をMessengerに送ってください。': 'ui:order-save-failed',
+    'お店へ注文を送信しています…': 'ui:sending-order',
+    'お店に注文を保存しました。': 'ui:order-saved',
+    'プライバシーポリシー': 'ui:privacy',
+    '販売者情報・お取引条件': 'ui:seller',
+    '販売者情報・プライバシーポリシー': 'ui:seller-privacy',
+    '今月の注文受付は締切日を過ぎたため終了しました。Messengerでお店へお問い合わせください。': 'ui:deadline-passed-msg',
+    '（受付終了）': 'ui:closed',
+    '（ヤンゴン時間）': 'ui:yangon-time',
+    '今月の受付は終了しました': 'ui:orders-closed',
+    '今月分を注文する': 'ui:order-this-month'
+  };
+  var SAVE_FAIL_PREFIX = 'お店への保存を確認できませんでした（';
+  window.sengyoTrUi = function(lang, ja){
+    var key = UI_JA_KEYS[ja];
+    var n = null;
+    if(!key && ja.indexOf(SAVE_FAIL_PREFIX) === 0){
+      key = 'ui:save-failed-n';
+      var mm = ja.slice(SAVE_FAIL_PREFIX.length).match(/^(\d+)/);
+      n = mm ? mm[1] : '';
+    }
+    if(!key) return null;
+    var v = trLang(lang, key);
+    if(v == null) return null;
+    return n == null ? v : v.split('{n}').join(n);
+  };
+  window.sengyoCurrentLang = function(){ return LANG; };
   var T = {
     'cv-in-month': { ja:'今月入ります', en:'In this month\u2019s set' },
     'deliver-with-date': { ja:'お届け予定日：{d}', en:'Delivery date: {d}' },
@@ -1759,7 +2226,9 @@
   function t(key){
     var e = T[key];
     if(!e) return key;
-    return e[effLang()] || e.ja;
+    var l = effLang();
+    if(l !== 'ja' && l !== 'en'){ var v = tr('t:' + key); if(v != null) return v; l = 'en'; }
+    return e[l] || e.ja;
   }
   function tf(key, vals){
     var s = t(key);
@@ -1773,8 +2242,8 @@
   /* HTMLに書かれた固定文面の英語辞書（日本語は原文を捕まえて使う） */
   var EN_STATIC = {
     'umi-h2': '♪ Umi no Koe (Song of the Sea)',
-    'umi-lead': 'A song of the sea for you. Tap to play.',
-    'umi-note': 'Official au video. Tap to play on YouTube.',
+    'umi-lead': 'A song of the sea for you. Tap to show the video.',
+    'umi-note': 'Official au video. Press the play button in the video to hear the sound.',
     'umi-aria': 'Play the "Umi no Koe" video',
     'hero-tag': 'Delivered once a month',
     'hero-h1-1': 'Fresh Fish',
@@ -1931,28 +2400,38 @@
   }
   function applyStaticLang(){
     captureJaStatic();
-    var en = effLang() === 'en';
+    var L = effLang();
+    function pick(kind, k, jaVal){
+      if(L === 'ja') return jaVal;
+      if(L !== 'en'){ var v = tr('s:' + k); if(v != null) return v; }
+      return EN_STATIC[k] != null ? EN_STATIC[k] : jaVal;
+    }
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var k = el.getAttribute('data-i18n');
-      el.textContent = en ? (EN_STATIC[k] != null ? EN_STATIC[k] : JA_STATIC.text[k]) : JA_STATIC.text[k];
+      el.textContent = pick('text', k, JA_STATIC.text[k]);
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function(el){
       var k = el.getAttribute('data-i18n-html');
-      el.innerHTML = en ? (EN_STATIC[k] != null ? EN_STATIC[k] : JA_STATIC.html[k]) : JA_STATIC.html[k];
+      el.innerHTML = pick('html', k, JA_STATIC.html[k]);
     });
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
       var k = el.getAttribute('data-i18n-ph');
-      el.setAttribute('placeholder', en ? (EN_STATIC[k] != null ? EN_STATIC[k] : JA_STATIC.ph[k]) : JA_STATIC.ph[k]);
+      el.setAttribute('placeholder', pick('ph', k, JA_STATIC.ph[k]));
     });
     document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
       var k = el.getAttribute('data-i18n-aria');
-      el.setAttribute('aria-label', en ? (EN_STATIC[k] != null ? EN_STATIC[k] : JA_STATIC.aria[k]) : JA_STATIC.aria[k]);
+      el.setAttribute('aria-label', pick('aria', k, JA_STATIC.aria[k]));
     });
-    document.documentElement.lang = en ? 'en' : 'ja';
-    var jaBtn = document.getElementById('lang-ja');
-    var enBtn = document.getElementById('lang-en');
-    if(jaBtn) jaBtn.setAttribute('aria-pressed', LANG === 'ja' ? 'true' : 'false');
-    if(enBtn) enBtn.setAttribute('aria-pressed', LANG === 'en' ? 'true' : 'false');
+    document.documentElement.lang = L;
+    document.documentElement.dir = 'ltr';
+    var cur = document.getElementById('lang-open-current');
+    if(cur) cur.textContent = langName(LANG);
+    var openLabel = document.getElementById('lang-open-label');
+    if(openLabel) openLabel.textContent = LANG === 'ja' ? '言語' : (LANG === 'en' ? 'Language' : (trLang(LANG, 'x:lang-button') || 'Language'));
+    var list = document.getElementById('lang-list');
+    if(list) list.querySelectorAll('button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === LANG ? 'true' : 'false');
+    });
   }
 
   var CATALOG = [
@@ -2149,8 +2628,8 @@
     { img:"assets/masa-nori.jpg", name:"海苔", unitKg:1, unitPrice:12, unit:"パック（50枚入り）", amt:"1パック（50枚入り）単位", desc:"寿司のり50枚入りです。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック（50枚入り）", listed:true },
     { img:"assets/masa-asari.jpg", name:"あさりの佃煮", unitKg:1, unitPrice:5, unit:"パック", amt:"1パック単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", listed:true },
     { img:"assets/sakana-48.jpg", name:"味噌漬け", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
-    { img:"assets/net-saikyo.jpg", name:"西京漬け", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
-    { img:"assets/net-mirin.jpg", name:"味醂干し", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
+    { img:"assets/net-saikyo.jpg", name:"西京漬け", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"写真は参考用です。 加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
+    { img:"assets/net-mirin.jpg", name:"味醂干し", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"写真は参考用です。 加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
     { img:"assets/inline-8cd1909c9a.jpg", name:"アジの開き", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品（赤アジの干物）。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true }
   ];
   var USD_MMK = 5500, MIN_ORDER = 150;
@@ -2681,24 +3160,70 @@
   /* ---- 注文の締切日：まささんが管理画面で入れた日だけ、お客さんの注文欄の上に出す。
      未入力の時は、お客さん側に締切の表示は出さない ---- */
   var deadlineInput = document.getElementById('c-deadline');
+  var deadlineWasClosed = false;
+  var syncReady = false;
+  /* 締切日は、お店のあるヤンゴン時間のその日の終わりまで有効 */
+  function deadlinePassed(){
+    var v = deadlineInput ? String(deadlineInput.value || '').trim() : '';
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    var end = Date.parse(v + 'T00:00:00+06:30');
+    return isFinite(end) && Date.now() >= end + 24*60*60*1000;
+  }
+  function blockIfDeadlinePassed(){
+    if(!deadlinePassed()) return false;
+    var e = document.getElementById('form-err');
+    if(e){
+      e.textContent = uiText('今月の注文受付は締切日を過ぎたため終了しました。Messengerでお店へお問い合わせください。',
+        'Orders for this month are closed because the deadline has passed. Please contact the shop via Messenger.');
+      e.style.display = 'block';
+    }
+    renderDeadline();
+    return true;
+  }
   function renderDeadline(){
     var line = document.getElementById('deadline-line');
     var txt = document.getElementById('deadline-text');
     if(!line || !txt) return;
     var v = deadlineInput ? String(deadlineInput.value || '').trim() : '';
-    if(!v){ line.style.display = 'none'; txt.textContent = ''; return; }
+    if(!v){
+      line.style.display = 'none'; txt.textContent = '';
+      if(deadlineWasClosed){
+        deadlineWasClosed = false;
+        if(syncReady) renderOrderedState();
+      }
+      return;
+    }
     var parts = v.split('-');
     if(parts.length !== 3){ line.style.display = 'none'; txt.textContent = ''; return; }
     var dm = parseInt(parts[1], 10), dd = parseInt(parts[2], 10);
     if(!dm || !dd){ line.style.display = 'none'; txt.textContent = ''; return; }
-    if(effLang() === 'en'){
+    if(effLang() !== 'ja' && effLang() !== 'en'){
+      line.innerHTML = tr('x:deadline-line') || 'Please order by <b id="deadline-text"></b>';
+      var dEl = line.querySelector('#deadline-text');
+      if(dEl) dEl.textContent = fillVals(tr('x:deadline-date') || '{d} {month}', { month: EN_MONTHS[dm - 1], d: dd });
+    } else if(effLang() === 'en'){
       line.innerHTML = 'Please order by <b id="deadline-text"></b>';
       line.querySelector('#deadline-text').textContent = EN_MONTHS[dm - 1] + ' ' + dd;
     } else {
       line.innerHTML = '今月分の注文は <b id="deadline-text"></b> まで';
       line.querySelector('#deadline-text').textContent = dm + '月' + dd + '日';
     }
+    var deadlineNote = document.createElement('span');
+    deadlineNote.textContent = deadlinePassed()
+      ? uiText('（受付終了）', ' (closed)')
+      : uiText('（ヤンゴン時間）', ' (Yangon time)');
+    line.appendChild(deadlineNote);
     line.style.display = 'block';
+    var orderButton = document.getElementById('order-btn');
+    if(orderButton && deadlinePassed()){
+      orderButton.disabled = true;
+      orderButton.textContent = uiText('今月の受付は終了しました', 'Orders closed for this month');
+    } else if(orderButton && deadlineWasClosed){
+      orderButton.disabled = false;
+      orderButton.textContent = uiText('今月分を注文する', 'Order this month');
+      if(syncReady) renderOrderedState();
+    }
+    deadlineWasClosed = deadlinePassed();
   }
   if(deadlineInput){
     deadlineInput.addEventListener('input', renderDeadline);
@@ -2888,6 +3413,13 @@
   if(orderConfirmOverlay) orderConfirmOverlay.addEventListener('click', function(e){ if(e.target === orderConfirmOverlay) closeOrderConfirm(); });
 
   document.getElementById('skip-btn').addEventListener('click', function(){
+    if(!myMember()){
+      var skipMember = document.getElementById('member');
+      var memberError = document.getElementById('member-err');
+      if(memberError){ memberError.textContent = t('err-need-member'); memberError.style.display = 'block'; }
+      if(skipMember) skipMember.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
     askOrderConfirm('skip', t('confirm-skip-msg'), t('confirm-skip-ok'), function(){
       recordSkipToCustomer();
       document.getElementById('skip-msg').style.display = 'block';
@@ -2923,7 +3455,9 @@
   CUSTOMERS.forEach(function(c){ if(!Array.isArray(c.history)) c.history = []; if(!Array.isArray(c.skips)) c.skips = []; });
   function saveCustomers(){
     if(SB_SERVER_ACTIVE) return; /* サーバー表示中は端末内のデータを上書きしない */
-    try { localStorage.setItem(CUST_KEY, JSON.stringify(CUSTOMERS)); } catch(e){}
+    try { localStorage.setItem(CUST_KEY, JSON.stringify(CUSTOMERS)); sbLocalFailed = false; }
+    catch(e){ sbLocalFailed = true; }
+    if(typeof sbRenderSync === 'function') sbRenderSync();
   }
   saveCustomers();
   var selectedCustIds = {};
@@ -3216,7 +3750,10 @@
       memberDoneEl.style.display = 'block';
       var contact = me.phone || me.facebook || '';
       document.getElementById('member-done-text').textContent =
-        effLang() === 'en'
+        (effLang() !== 'ja' && effLang() !== 'en' && tr('x:member-done'))
+          ? fillVals(tr('x:member-done'), { name: me.name, contact: contact ? fillVals(tr('x:contact-paren') || ' ({c})', { c: contact }) : '' }) +
+            (me.note ? fillVals(tr('x:member-note') || '', { note: me.note }) : '')
+        : effLang() === 'en'
           ? 'You are signed up as ' + me.name + (contact ? ' (' + contact + ')' : '') + '.' +
             (me.note ? ' Your note \u201C' + me.note + '\u201D is also saved. It will be attached to every order.' : '')
           : me.name + 'さん' + (contact ? '（' + contact + '）' : '') + ' で登録されています。' +
@@ -3246,6 +3783,7 @@
     }
     err.style.display = 'none';
     var target = myMember();
+    var previousMember = target ? sbMemberBody(target) : null;
     if(!target){
       CUSTOMERS.forEach(function(c){
         if(target) return;
@@ -3259,12 +3797,13 @@
       CUSTOMERS.push(target);
       memberIsNew = true;
     } else {
+      previousMember = sbMemberBody(target);
       target.name = name; target.address = address; target.phone = phone; target.facebook = facebook; target.note = memberNote;
     }
     myMemberId = target.id;
     try { localStorage.setItem(MY_MEMBER_KEY, myMemberId); } catch(e){}
     saveCustomers(); renderCustomers(); renderMember(); renderOrderedState();
-    if(memberIsNew) sbSendMember(target); /* 新しい会員だけサーバーへ送る（編集時は送らない） */
+    if(memberIsNew) sbSendMember(target); else sbMemberEdited(target, previousMember);
     memberDoneEl.scrollIntoView({ behavior:'smooth', block:'center' });
   });
   var memberEditBtn = document.getElementById('member-edit-btn');
@@ -3298,8 +3837,10 @@
     if(box) box.style.display = ordered ? 'block' : 'none';
     var ob = document.getElementById('order-btn');
     if(ob){
-      ob.disabled = !!ordered;
-      ob.textContent = ordered ? t('ordered-btn') : t('order-btn-txt');
+      ob.disabled = !!ordered || deadlinePassed();
+      ob.textContent = ordered ? t('ordered-btn') : (deadlinePassed()
+        ? uiText('今月の受付は終了しました', 'Orders closed for this month')
+        : t('order-btn-txt'));
     }
     var cancelNote = document.getElementById('order-cancel-note');
     if(cancelNote){
@@ -3319,6 +3860,9 @@
     var contact = (order.contact || '').trim();
     if(!name) return null;
     var found = null;
+    CUSTOMERS.forEach(function(c){
+      if(!found && typeof myMemberId !== 'undefined' && myMemberId && c.id === myMemberId) found = c;
+    });
     CUSTOMERS.forEach(function(c){
       if(found) return;
       if((c.name || '').trim() === name && contact &&
@@ -3482,7 +4026,12 @@
   var doneBox = document.getElementById('done-box');
   var errEl = document.getElementById('form-err');
   var lastOrderText = '';
+  function showAlreadyOrdered(){
+    errEl.textContent = t('err-ordered');
+    errEl.style.display = 'block';
+  }
   document.getElementById('order-btn').addEventListener('click', function(){
+    if(blockIfDeadlinePassed()) return;
     if(hasOrderedThisMonth()){
       renderOrderedState();
       errEl.textContent = t('err-ordered');
@@ -3530,6 +4079,8 @@
   function doOrder(){
     var me = (typeof myMember === 'function') ? myMember() : null;
     if(!me) return;
+    if(blockIfDeadlinePassed()) return;
+    if(hasOrderedThisMonth()){ renderOrderedState(); showAlreadyOrdered(); return; }
     var name = (me.name || '').trim();
     var contact = (me.phone || me.facebook || '').trim();
     /* 一言備考は注文欄には置かない。会員登録で登録した備考をそのまま使う */
@@ -3552,7 +4103,7 @@
     }
     errEl.style.display = 'none';
     var now = new Date();
-    var no = 'SG-' + now.getFullYear() + ('0'+(now.getMonth()+1)).slice(-2) + ('0'+now.getDate()).slice(-2) + '-' + ('0'+now.getHours()).slice(-2) + ('0'+now.getMinutes()).slice(-2);
+    var no = 'SG-' + now.getFullYear() + ('0'+(now.getMonth()+1)).slice(-2) + ('0'+now.getDate()).slice(-2) + '-' + ('0'+now.getHours()).slice(-2) + ('0'+now.getMinutes()).slice(-2) + ('0'+now.getSeconds()).slice(-2) + '-' + sbUuid().replace(/-/g,'').slice(0,12).toUpperCase();
     document.getElementById('order-no').textContent = no;
     var deliver = shipped ? currentDeliver() : '';
     var dl = document.getElementById('done-deliver-line');
@@ -3594,7 +4145,9 @@
     var custNoteEl = document.getElementById('done-cust-note');
     if(custNoteEl){
       custNoteEl.textContent = recordedCust
-        ? (effLang() === 'en'
+        ? ((effLang() !== 'ja' && effLang() !== 'en' && tr('x:recorded'))
+            ? fillVals(tr('x:recorded'), { name: recordedCust.name, date: fillVals(tr('x:date') || '{d} {month} {y}', { month: EN_MONTHS[now.getMonth()], d: now.getDate(), y: now.getFullYear() }) })
+          : effLang() === 'en'
             ? 'Saved as ' + recordedCust.name + '\u2019s order (order date: ' + fmtDateEn(now) + ').'
             : recordedCust.name + 'さんの注文として記録しました（注文日：' + fmtDateLabel(now) + '）。')
         : '';
@@ -3638,7 +4191,9 @@
     if(ssr && !shipped) ssr.style.display = 'none';
     if(shipped){
       var d = currentDeliver();
-      shipStatusText.textContent = effLang() === 'en'
+      shipStatusText.textContent = (effLang() !== 'ja' && effLang() !== 'en' && tr('x:shipped'))
+        ? fillVals(tr('x:shipped'), { date: d ? fillVals(tr('x:shipped-date') || ' Delivery date: {d}.', { d: d }) : '' })
+        : effLang() === 'en'
         ? 'Masa-san has shipped your fish box.' + (d ? tf('ship-status-date', { d: d }) : '') + ' Please keep it frozen until it arrives.'
         : 'まささんが鮮魚便を発送しました。' + (d ? 'お届け予定は ' + d + ' です。' : '') + '到着まで冷凍のままお待ちください。';
       shipStatus.style.display = 'block';
@@ -3884,15 +4439,27 @@
       extras: EXTRA.map(function(it){ return { name: it.name, desc: it.desc || '', img: it.img || '', unitKg: unitKg(it), unitPrice: unitPrice(it), unit: unitLabel(it), group: it.group || '' }; })
     };
   }
+  var sbSettingsChain = Promise.resolve();
   function sbSaveSettingsIfAdmin(){
-    if(!SB_KEY || !adminSession) return;
-    try {
-      fetch(SB_URL + '/rest/v1/sengyo_settings', {
-        method: 'POST',
-        headers: sbHeaders(adminSession.access_token, { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-        body: JSON.stringify({ id: 1, payload: sbBuildSettingsPayload(), updated_at: new Date().toISOString() })
-      }).then(function(){}).catch(function(){});
-    } catch(e){}
+    if(!SB_KEY || !adminSession || !adminVerified) return;
+    var body = JSON.stringify({ id:1, payload:sbBuildSettingsPayload(), updated_at:new Date().toISOString() });
+    sbSettingsChain = sbSettingsChain.then(function(){
+      return sbAdminToken().then(function(token){
+        return sbRequest(SB_URL + '/rest/v1/sengyo_settings', {
+          method:'POST',
+          headers:sbHeaders(token, {'Prefer':'resolution=merge-duplicates,return=minimal'}),
+          body:body
+        });
+      }).then(function(res){
+        if(!res || !res.ok) throw new Error('settings save failed');
+        sbSettingsFailed = false;
+        sbRenderSync();
+        sbAdminStatus('お店の設定を保存しました');
+      }).catch(function(){
+        sbSettingsFailed = true;
+        sbRenderSync();
+      });
+    });
   }
   function sbPhotoOk(src){
     if(!src) return '';
@@ -3934,11 +4501,11 @@
     if(!SB_KEY) return;
     try {
       fetch(SB_URL + '/rest/v1/sengyo_settings?id=eq.1&select=payload', { headers: sbHeaders(null) })
-        .then(function(res){ return res && res.ok ? res.json() : null; })
+        .then(function(res){ if(!res || !res.ok) throw new Error('settings load failed'); return res.json(); })
         .then(function(rows){
           if(rows && rows.length && rows[0] && rows[0].payload) sbApplySettings(rows[0].payload);
-        }).catch(function(){});
-    } catch(e){}
+        }).catch(function(){ sbDeadlineUnknown = true; sbRenderSync(); });
+    } catch(e){ sbDeadlineUnknown = true; sbRenderSync(); }
   }
   /* ---- 管理者セッション ---- */
   var ADMIN_KEY = 'sengyo_admin_v1';
@@ -3982,7 +4549,7 @@
       if(passEl){ passEl.disabled = true; passEl.value = ''; }
       if(noteEl) noteEl.style.display = 'none';
     } else {
-      statusEl.textContent = 'ログインしていません。この端末のデータを表示しています。';
+      statusEl.textContent = '管理画面を使うには、管理者としてログインしてください。';
       if(loginBtn){ loginBtn.style.display = ''; loginBtn.disabled = false; }
       if(signupBtn){ signupBtn.style.display = ''; signupBtn.disabled = false; }
       if(logoutBtn) logoutBtn.style.display = 'none';
@@ -3996,23 +4563,64 @@
     if(st) st.textContent = msg;
   }
   /* ログインできたら、サーバーの会員・注文・見送りを CUSTOMERS と同じ形に組み立てて差し替える */
+  var adminVerified = false;
+  var adminLoadSeq = 0;
+  var adminRefreshPromise = null;
+  function setAdminVerified(v){
+    adminVerified = !!v;
+    document.body.setAttribute('data-admin', adminVerified ? 'verified' : 'locked');
+  }
+  function sbAdminToken(){
+    if(!adminSession) return Promise.reject(new Error('not logged in'));
+    if(adminSession.expires_at && adminSession.expires_at > Date.now()+60000) return Promise.resolve(adminSession.access_token);
+    if(adminRefreshPromise) return adminRefreshPromise;
+    if(!adminSession.refresh_token) return Promise.reject(new Error('session expired'));
+    var original = adminSession;
+    adminRefreshPromise = fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+      method:'POST', headers:sbHeaders(null), body:JSON.stringify({refresh_token:original.refresh_token})
+    }).then(function(res){
+      if(!res.ok) throw new Error('refresh failed');
+      return res.json();
+    }).then(function(data){
+      if(adminSession !== original || !data || !data.access_token) throw new Error('session changed');
+      sbSetSession(data);
+      return adminSession.access_token;
+    });
+    adminRefreshPromise = adminRefreshPromise.finally(function(){ adminRefreshPromise = null; });
+    return adminRefreshPromise;
+  }
   function sbLoadServerCustomers(){
     if(!SB_KEY || !adminSession) return;
-    var token = adminSession.access_token;
-    var getJson = function(url){
-      try {
-        return fetch(url, { headers: sbHeaders(token) })
-          .then(function(res){ return res && res.ok ? res.json() : []; })
-          .catch(function(){ return []; });
-      } catch(e){ return Promise.resolve([]); }
-    };
-    try {
-      Promise.all([
-        getJson(SB_URL + '/rest/v1/sengyo_members?select=*'),
-        getJson(SB_URL + '/rest/v1/sengyo_orders?select=*&order=ordered_at.desc'),
-        getJson(SB_URL + '/rest/v1/sengyo_skips?select=*')
-      ]).then(function(rs){
-        try {
+    var seq = ++adminLoadSeq;
+    var ownerEmail = adminSession.email;
+    setAdminVerified(false);
+    sbAdminStatus('管理者の確認と注文の読み込みをしています…');
+    sbAdminToken().then(function(token){
+      return fetch(SB_URL + '/rest/v1/rpc/sengyo_is_admin', {
+        method:'POST', headers:sbHeaders(token), body:'{}'
+      }).then(function(res){
+        if(!res.ok) throw new Error('admin check failed');
+        return res.json();
+      }).then(function(isAdmin){
+        if(isAdmin !== true){ var err = new Error('not admin'); err.notAdmin = true; throw err; }
+        if(seq !== adminLoadSeq || !adminSession) throw new Error('cancelled');
+        var getJson = function(url){
+          return fetch(url,{headers:sbHeaders(token)}).then(function(res){
+            if(!res || !res.ok) throw new Error('load failed');
+            return res.json();
+          }).then(function(data){
+            if(!Array.isArray(data)) throw new Error('invalid data');
+            return data;
+          });
+        };
+        return Promise.all([
+          getJson(SB_URL + '/rest/v1/sengyo_members?select=*'),
+          getJson(SB_URL + '/rest/v1/sengyo_orders?select=*&order=ordered_at.desc'),
+          getJson(SB_URL + '/rest/v1/sengyo_skips?select=*')
+        ]);
+      });
+    }).then(function(rs){
+      if(seq !== adminLoadSeq || !adminSession || adminSession.email !== ownerEmail) return;
           var members = Array.isArray(rs[0]) ? rs[0] : [];
           var orders = Array.isArray(rs[1]) ? rs[1] : [];
           var skips = Array.isArray(rs[2]) ? rs[2] : [];
@@ -4047,14 +4655,19 @@
               c.skips.push({ date: dstr, dateLabel: sbDateLabel(dstr) });
             }
           });
+          setAdminVerified(true);
           SB_SERVER_ACTIVE = true;
           CUSTOMERS = built;
           selectedCustIds = {};
           renderCustomers(); renderSendMemberList();
           sbAdminStatus('ログイン中：' + (adminSession.email || '') + '（サーバーのデータを表示しています）');
-        } catch(e){}
-      }).catch(function(){});
-    } catch(e){}
+    }).catch(function(err){
+      if(seq !== adminLoadSeq || !adminSession) return;
+      setAdminVerified(false);
+      sbAdminStatus(err && err.notAdmin
+        ? 'このアカウントには管理者権限がありません。ログアウトして、管理者アカウントでログインしてください。'
+        : '管理データを読み込めませんでした。注文が0件という意味ではありません。「もう一度読み込む」を押すか、ログインし直してください。');
+    });
   }
   function sbDoLogin(){
     var email = (document.getElementById('admin-email').value || '').trim();
@@ -4077,6 +4690,8 @@
     } catch(e){ sbAdminStatus('ログインできませんでした。'); }
   }
   function sbDoLogout(){
+    adminLoadSeq++;
+    setAdminVerified(false);
     adminSession = null;
     sbSaveSession();
     SB_SERVER_ACTIVE = false;
@@ -4126,6 +4741,10 @@
     }
     sbLoadSettings();
   })();
+  document.getElementById('admin-reload').addEventListener('click', function(){
+    if(adminSession) sbLoadServerCustomers();
+    else sbAdminStatus('管理者としてログインしてください。');
+  });
 
   /* ===== お客さんへ送る（数人ずつ送る窓） =====
      今回の送信は localStorage の sengyo_send_window_v1 に1回分まとめて保存し、
@@ -4406,6 +5025,7 @@
      動的に差し替わる文面の両方をその言語で出し直す ---- */
   function refreshLangUI(){
     applyStaticLang();
+    sbRenderSync();
     renderCustomerView();
     renderAddonCatalog();
     renderAddonSummary();
@@ -4418,7 +5038,7 @@
     queueFit();
   }
   function setLang(l){
-    if(l !== 'en' && l !== 'ja') return;
+    if(!isSupportedLang(l)) return;
     LANG = l;
     try { localStorage.setItem(LANG_KEY, l); } catch(e){}
     refreshLangUI();
@@ -4449,7 +5069,7 @@
      最小サイズ（10px）まで縮めても入らない行だけ .fit-wrap を付けて折り返し、
      切り捨てずに全文を見せる。隠れている画面の中の行は表示された時に合わせる */
   var FIT_SELECTOR = '.fish h3, .fish p, .cat h3, .cat p, .cat .addon-amt, .cat .badge, .addon-group-title, .kind h3, .kind p, figure.ph figcaption, .pick-card .pick-name, .pick-group-title, .pick .pick-in b';
-  var FIT_MIN = 10;
+  var FIT_MIN = 15;
   var fitting = false;
   function fitOneLine(el){
     var cs = window.getComputedStyle(el);
@@ -4585,7 +5205,7 @@
       if(!box) return;
       var ifr = document.createElement('iframe');
       ifr.className = 'yt-iframe';
-      ifr.src = 'https://www.youtube-nocookie.com/embed/-zQWavER7to?autoplay=1&rel=0&playsinline=1';
+      ifr.src = 'https://www.youtube.com/embed/-zQWavER7to?rel=0&playsinline=1';
       ifr.title = '「海の声」 フルver. / 浦島太郎（桐谷健太） 【公式】';
       ifr.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture; web-share');
       ifr.setAttribute('allowfullscreen', '');
@@ -4594,7 +5214,335 @@
     });
   }
 
+  syncReady = true;
   /* 初期表示：保存された言語（なければ日本語）で固定文面を出す */
+  refreshLangUI();
+
+  ['click','input','change','keydown'].forEach(function(type){
+    document.body.addEventListener(type, function(ev){
+      if(document.body.getAttribute('data-view') !== 'masa' || adminVerified) return;
+      var target = ev.target;
+      if(!target || !target.closest) return;
+      var protectedArea = target.closest('main > :not(#admin-login), #ship-confirm, #sw-confirm, #delete-confirm');
+      if(protectedArea){ ev.preventDefault(); ev.stopImmediatePropagation(); }
+    }, true);
+  });
+  window.addEventListener('online', function(){ sbFlush(); });
+  window.addEventListener('storage', function(ev){ if(ev.key === SB_QKEY) sbRenderSync(); });
+  setInterval(function(){
+    if(deadlinePassed() !== deadlineWasClosed){ renderDeadline(); renderOrderedState(); }
+  }, 30000);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){ renderDeadline(); renderOrderedState(); }
+  });
+  if(sbReadQueue().length) sbFlush();
+
+  /* ===== 多言語：言語を選ぶ画面・見本バナー・追加ボタンの文字 ===== */
+  function xText(key, ja, en){
+    var l = effLang();
+    if(l === 'ja') return ja;
+    if(l === 'en') return en;
+    var v = trLang(l, key);
+    return v != null ? v : en;
+  }
+  (function(){
+    var list = document.getElementById('lang-list');
+    var dlg = document.getElementById('lang-dialog');
+    var openBtn = document.getElementById('lang-open');
+    var closeBtn = document.getElementById('lang-close');
+    if(!list || !dlg || !openBtn) return;
+    LANG_LIST.forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-lang', pair[0]);
+      b.setAttribute('lang', pair[0]);
+      b.textContent = pair[1];
+      b.addEventListener('click', function(){ setLang(pair[0]); closeLang(); });
+      list.appendChild(b);
+    });
+    function openLang(){
+      dlg.hidden = false;
+      var t = document.getElementById('lang-dialog-title');
+      if(t) t.textContent = LANG === 'ja' ? '言語を選んでください' : (LANG === 'en' ? 'Choose your language' : (trLang(LANG, 'x:lang-title') || 'Choose your language'));
+      if(closeBtn) closeBtn.textContent = LANG === 'ja' ? '閉じる' : (LANG === 'en' ? 'Close' : (trLang(LANG, 'x:lang-close') || 'Close'));
+      var cur = list.querySelector('button[data-lang="' + LANG + '"]');
+      if(cur) cur.focus();
+    }
+    function closeLang(){ dlg.hidden = true; openBtn.focus(); }
+    openBtn.addEventListener('click', openLang);
+    if(closeBtn) closeBtn.addEventListener('click', closeLang);
+    dlg.addEventListener('click', function(e){ if(e.target === dlg) closeLang(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !dlg.hidden) closeLang(); });
+  })();
+
+  function refreshExtrasLang(){
+    var l = effLang();
+    var pb = document.getElementById('preview-banner-en');
+    if(pb){
+      if(l === 'ja'){ pb.style.display = 'none'; }
+      else {
+        pb.style.display = '';
+        pb.textContent = l === 'en' ? 'This is a preview. Orders will not be sent to the shop.' : (trLang(l, 'x:preview-banner') || 'This is a preview. Orders will not be sent to the shop.');
+        pb.setAttribute('lang', l);
+      }
+      var pj = document.getElementById('preview-banner-ja');
+      if(pj && l !== 'ja' && l !== 'en') pj.style.display = 'none';
+      else if(pj) pj.style.display = '';
+    }
+    var fo = document.getElementById('feedback-open');
+    if(fo) fo.textContent = '✉ ' + xText('x:fb-button', '不具合・ご意見を送る', 'Send a problem or feedback');
+    var set = function(id, key, ja, en){ var el = document.getElementById(id); if(el) el.textContent = xText(key, ja, en); };
+    set('fb-title', 'x:fb-title', '不具合・ご意見を送る', 'Send a problem or feedback');
+    set('fb-lead', 'x:fb-lead', '困ったことや、こうしてほしいことを書いてください。アプリのバージョンと言語も一緒に送ります。', 'Please write what happened or what you would like. We will also attach the app version and language.');
+    set('fb-message-label', 'x:fb-message', '内容（必須）', 'Your message (required)');
+    set('fb-contact-label', 'x:fb-contact', '連絡先（任意）', 'Your contact (optional)');
+    set('fb-cancel', 'x:fb-cancel', '閉じる', 'Close');
+    set('fb-send', 'x:fb-send', '送る', 'Send');
+    if(window.sengyoRelabelError) window.sengyoRelabelError();
+  }
+  var __refreshLangUI = refreshLangUI;
+  refreshLangUI = function(){ __refreshLangUI(); refreshExtrasLang(); };
+
+  /* ===== Sentry（DSN が入っているときだけ読み込む） ===== */
+  var SENGYO_CFG = window.SENGYO_CONFIG || {};
+  function stripUrl(u){
+    try { u = String(u || ''); var i = u.search(/[?#]/); return i >= 0 ? u.slice(0, i) : u; } catch(e){ return ''; }
+  }
+  /* 自動で届くエラー報告から個人情報を外す。
+     ・利用者情報、送信内容、Cookie、ヘッダー、URLの後ろ（?以降）は送らない
+     ・入力・コンソール・通信の記録（breadcrumbs）は中身を消す
+     ・追加データ（extra）と、ブラウザ・OS・端末・アプリ以外の contexts は送らない
+     ・エラーメッセージは短く切り、メールアドレスと電話番号らしき数字は伏せる
+     ・ご意見フォームの送信は、書いた本人が送ると決めた内容なので、そのまま送る */
+  var SCRUB_MAX = 200;
+  function scrubText(t){
+    if(typeof t !== 'string') return t;
+    t = t
+      .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]')
+      .replace(/\+?\d[\d\-\s()]{7,}\d/g, '[number]');
+    if(t.length > SCRUB_MAX) t = t.slice(0, SCRUB_MAX) + '…[truncated]';
+    return t;
+  }
+  function isFeedbackEvent(event){
+    try {
+      if(event.type === 'feedback') return true;
+      var ctx = event.contexts && event.contexts.feedback;
+      return !!ctx;
+    } catch(e){ return false; }
+  }
+  window.sengyoSentryBeforeSend = function(event){
+    try {
+      delete event.user;
+      if(event.request){
+        event.request = { url: stripUrl(event.request.url) };
+      }
+      if(isFeedbackEvent(event)){
+        /* ご意見：書いた内容はそのまま。それ以外の付加情報は外す */
+        delete event.extra;
+        if(event.contexts && event.contexts.feedback){
+          var fb = event.contexts.feedback;
+          delete fb.url;
+          if(!fb.contact_email) delete fb.contact_email;
+          if(!fb.name) delete fb.name;
+        }
+        delete event.breadcrumbs;
+        if(event.contexts){
+          var fbKeep = {};
+          ['feedback','browser','os','device','app'].forEach(function(k){ if(event.contexts[k]) fbKeep[k] = event.contexts[k]; });
+          event.contexts = fbKeep;
+        }
+        event.tags = { screen: currentScreenName(), lang: LANG };
+        return event;
+      }
+      if(event.breadcrumbs){
+        var list = Array.isArray(event.breadcrumbs) ? event.breadcrumbs : (event.breadcrumbs.values || []);
+        var kept = [];
+        list.forEach(function(b){
+          if(!b) return;
+          var cat = String(b.category || '');
+          if(cat !== 'navigation'){
+            return; /* 画面移動以外の記録（入力・コンソール・通信・クリック・直前のエラー文）は送らない */
+          }
+          var nb = { category: b.category, level: b.level, type: b.type, timestamp: b.timestamp };
+          if(b.message) nb.message = scrubText(String(b.message));
+          if(b.data){
+            nb.data = {};
+            ['from','to','url'].forEach(function(k){ if(b.data[k]) nb.data[k] = stripUrl(String(b.data[k])); });
+          }
+          kept.push(nb);
+        });
+        if(Array.isArray(event.breadcrumbs)) event.breadcrumbs = kept;
+        else event.breadcrumbs = { values: kept };
+      }
+      /* エラー文には名前・住所・注文内容などが混ざることがあるので、文そのものは送らず種類だけ残す */
+      if(event.exception && event.exception.values){
+        event.exception.values.forEach(function(v){ if(v && v.value) v.value = '[message removed]'; });
+      }
+      if(event.message) event.message = '[message removed]';
+      if(event.logentry) delete event.logentry;
+      delete event.extra;
+      if(event.contexts){
+        var keep = {};
+        ['browser','os','device','app'].forEach(function(k){ if(event.contexts[k]) keep[k] = event.contexts[k]; });
+        event.contexts = keep;
+      }
+      delete event.fingerprint;
+      var tags = event.tags || {};
+      event.tags = { screen: currentScreenName(), lang: LANG, preview: tags.preview || undefined };
+    } catch(e){ return null; }
+    return event;
+  };
+  function currentScreenName(){
+    try {
+      if(document.body.getAttribute('data-view') === 'masa') return 'admin';
+      var dlg = document.querySelector('.confirm-overlay:not([hidden])');
+      if(/legal\.html/.test(location.pathname)) return 'legal';
+      return document.body.getAttribute('data-cpage') === '2' ? 'customer-page2' : 'customer-page1';
+    } catch(e){ return 'unknown'; }
+  }
+  (function loadSentry(){
+    var dsn = String(SENGYO_CFG.SENTRY_DSN || '').trim();
+    if(!dsn) return; /* DSN が空：何もしない */
+    var sc = document.createElement('script');
+    sc.src = 'sentry-bundle.min.js';
+    sc.onload = function(){
+      try {
+        if(!window.Sentry || !Sentry.init) return;
+        Sentry.init({
+          dsn: dsn,
+          environment: 'production',
+          release: SENGYO_CFG.APP_VERSION || '0',
+          sendDefaultPii: false,
+          beforeSend: window.sengyoSentryBeforeSend,
+          integrations: function(defaults){
+            /* ご意見フォームの部品は使わない（自動で付くページURLに個人情報が入りうるため） */
+            return defaults.filter(function(i){ return !i || i.name !== 'Feedback'; }).concat([Sentry.feedbackIntegration ? Sentry.feedbackIntegration({ autoInject: false }) : null].filter(Boolean));
+          },
+          beforeBreadcrumb: function(b){
+            if(b && (b.category === 'ui.input')) return null;
+            if(b && b.category === 'console') return null;
+            return b;
+          }
+        });
+        try {
+          /* ご意見の送信は beforeSend を通らないので、送る直前にここで個人情報を外す */
+          var sclient = Sentry.getClient && Sentry.getClient();
+          if(sclient && sclient.on){
+            /* 利用状況の記録にも利用者IDやIPアドレスを入れない */
+            sclient.on('beforeSendSession', function(session){
+              try {
+                if(session){
+                  delete session.did;
+                  if(session.attrs) delete session.attrs.ip_address;
+                }
+              } catch(e){}
+            });
+            sclient.on('beforeSendEvent', function(ev){
+              try {
+                if(!ev || ev.type !== 'feedback') return;
+                delete ev.user;
+                delete ev.extra;
+                delete ev.breadcrumbs;
+                if(ev.request) ev.request = { url: stripUrl(ev.request.url) };
+                if(ev.contexts){
+                  var fk = {};
+                  ['feedback','browser','os','device','app'].forEach(function(k){ if(ev.contexts[k]) fk[k] = ev.contexts[k]; });
+                  if(fk.feedback){ delete fk.feedback.url; if(!fk.feedback.contact_email) delete fk.feedback.contact_email; if(!fk.feedback.name) delete fk.feedback.name; }
+                  ev.contexts = fk;
+                }
+                ev.tags = { screen: currentScreenName(), lang: LANG };
+              } catch(e){}
+            });
+          }
+        } catch(e){}
+        (window.__sengyoErrors || []).forEach(function(err){ try { Sentry.captureException(err); } catch(e){} });
+        window.addEventListener('error', function(ev){ if(ev && ev.error){ try { Sentry.captureException(ev.error); } catch(e){} } });
+      } catch(e){}
+    };
+    document.head.appendChild(sc);
+  })();
+
+  /* ===== エラー時の「再読み込み」案内 ===== */
+  (function(){
+    var shown = false;
+    function showFallback(){
+      if(shown) return;
+      shown = true;
+      var box = document.createElement('div');
+      box.id = 'sengyo-error-fallback';
+      box.setAttribute('role', 'alert');
+      box.innerHTML = '<h2></h2><p></p><button type="button"></button>';
+      document.body.appendChild(box);
+      box.querySelector('button').addEventListener('click', function(){ location.reload(); });
+      window.sengyoRelabelError = function(){
+        box.querySelector('h2').textContent = xText('x:err-title', '申し訳ありません。問題が起きました。', 'Sorry, something went wrong.');
+        box.querySelector('p').textContent = xText('x:err-text', 'ページをもう一度読み込んでください。保存した情報は残ります。', 'Please reload the page. Your saved information will stay.');
+        box.querySelector('button').textContent = xText('x:err-reload', 'もう一度読み込む', 'Reload');
+      };
+      window.sengyoRelabelError();
+    }
+    window.addEventListener('error', function(ev){
+      if(ev && (ev.error || (ev.message && ev.filename))) showFallback();
+    });
+    if((window.__sengyoErrors || []).length) showFallback();
+  })();
+
+  /* ===== 不具合・ご意見を送る ===== */
+  (function(){
+    var openBtn = document.getElementById('feedback-open');
+    var dlg = document.getElementById('fb-dialog');
+    if(!openBtn || !dlg) return;
+    var msg = document.getElementById('fb-message');
+    var contact = document.getElementById('fb-contact');
+    var status = document.getElementById('fb-status');
+    function open(){ dlg.hidden = false; status.textContent = ''; msg.focus(); }
+    function close(){ dlg.hidden = true; openBtn.focus(); }
+    openBtn.addEventListener('click', open);
+    document.getElementById('fb-cancel').addEventListener('click', close);
+    dlg.addEventListener('click', function(e){ if(e.target === dlg) close(); });
+    function diagnostics(){
+      return {
+        app: SENGYO_CFG.APP_NAME || 'お楽しみ鮮魚便',
+        version: SENGYO_CFG.APP_VERSION || '',
+        os: navigator.userAgent,
+        lang: LANG,
+        screen: currentScreenName(),
+        page: stripUrl(location.href.split('/').pop() || 'index.html')
+      };
+    }
+    document.getElementById('fb-send').addEventListener('click', function(){
+      var text = (msg.value || '').trim();
+      if(!text){ status.textContent = xText('x:fb-empty', '内容を書いてください。', 'Please write your message.'); return; }
+      var d = diagnostics();
+      var dsn = String(SENGYO_CFG.SENTRY_DSN || '').trim();
+      if(dsn && window.Sentry && Sentry.captureFeedback){
+        try {
+          var contactText = (contact.value || '').trim();
+          var fbMsg = text + '\n\n---\napp: ' + d.app + '\nversion: ' + d.version + '\nscreen: ' + d.screen + '\nlang: ' + d.lang + '\nos: ' + d.os;
+          if(contactText) fbMsg += '\ncontact: ' + contactText; /* 連絡先は書いたときだけ */
+          Sentry.captureFeedback({
+            message: fbMsg,
+            name: undefined
+          });
+          status.textContent = xText('x:fb-sent', 'ありがとうございました。送信しました。', 'Thank you. Your message was sent.');
+          msg.value = '';
+          return;
+        } catch(e){}
+      }
+      var body = text + '\n\n---\n' +
+        'アプリ / App: ' + d.app + '\n' +
+        'バージョン / Version: ' + d.version + '\n' +
+        '画面 / Screen: ' + d.screen + ' (' + d.page + ')\n' +
+        '言語 / Language: ' + d.lang + '\n' +
+        '端末 / OS: ' + d.os +
+        (((contact.value || '').trim()) ? '\n連絡先 / Contact: ' + (contact.value || '').trim() : '');
+      var subject = '【' + d.app + '】不具合・ご意見 / Feedback';
+      var href = 'mailto:' + (SENGYO_CFG.FEEDBACK_EMAIL || 'info@nekopoke.jp') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      status.textContent = xText('x:fb-mail-note', 'メールアプリが開きます。そちらで送信を押してください。', 'Your mail app will open. Please press send there.');
+      try { location.href = href; } catch(e){ window.open(href, '_self'); }
+    });
+  })();
+
   refreshLangUI();
 })();
 </script>
