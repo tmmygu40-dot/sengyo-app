@@ -12,6 +12,7 @@ main{max-width:800px;margin:auto;padding:16px}h1{font-size:28px;line-height:1.4}
 a{color:#0b3f80}nav{display:flex;gap:10px;flex-wrap:wrap}nav select{min-height:56px;font-size:21px;font-weight:800;padding:6px 12px;border:3px solid #0b2e59;border-radius:12px;background:#fff;color:#0b2e59;max-width:100%}button,.back{min-height:48px;padding:8px 18px;border:2px solid #0b2e59;border-radius:10px;background:#fff;color:#0b2e59;font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 button[aria-pressed=true]{background:#0b2e59;color:#fff}dt{font-weight:700;margin-top:18px}dd{margin:4px 0 0;background:#fff;padding:10px 12px;border-radius:8px}ul{padding-left:24px}li{margin:8px 0}.draft{background:#fff0cc;border:2px solid #8a5500;padding:12px;border-radius:10px}
 article[hidden]{display:none}h2{scroll-margin-top:12px}
+.operator-name,.privacy-operator{overflow-wrap:anywhere;word-break:normal;max-width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -23,7 +24,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">販売者情報・お取引条件</a> ／ <a href="#privacy">プライバシーポリシー</a></p>
 <section class="seller"><h2 class="seller-anchor">販売者情報・お取引条件</h2><dl>
 <dt>屋号</dt><dd>JAPAN SHOP（お楽しみ鮮魚便）</dd>
-<dt>販売者の正式名称</dt><dd class="has-placeholder">【未入力：販売者の正式名称】</dd>
+<dt>販売者の正式名称</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）</dd>
 <dt>運営責任者</dt><dd class="has-placeholder">【未入力：運営責任者】</dd>
 <dt>所在地</dt><dd class="has-placeholder">ミャンマー・ヤンゴン 【未入力：詳しい住所】</dd>
 <dt>お問い合わせ</dt><dd class="has-placeholder">お店のFacebookページ（Messenger） 【未入力：問い合わせ用電話番号またはメールアドレス】</dd>
@@ -36,6 +37,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>アレルギー・原産地</dt><dd class="has-placeholder">この商品は魚介類を含みます。【未入力：原産地・詳しいアレルギー情報】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">プライバシーポリシー</h2>
+<p class="privacy-operator"><strong>アプリ運営者</strong><br />一般社団法人みんなの街（猫ポケ工場）</p>
 <h3>保存する情報</h3><ul><li>会員情報：名前、住所、電話番号、Facebook / Messenger名、備考、お店が記録するメモ、識別番号、登録日時。</li><li>注文情報：注文番号、会員の識別番号と名前、セット数、単品の内容、合計金額、注文の詳細（選択した支払い方法を含む）、備考、注文日時、注文・発送の状態。</li><li>見送り情報：会員の識別番号と名前、対象の月、記録日時。</li><li>店舗設定：今月の魚、商品、写真、価格、為替レート、締切日、お届け予定日など。</li><li>このアプリではカード番号などの決済情報を入力しません。</li></ul>
 <h3>利用目的</h3><ul><li>会員登録、注文と見送りの管理、支払い方法の確認、お届け、毎月のお知らせ、お問い合わせへの対応に使用します。</li></ul>
 <h3>保存先と閲覧できる人</h3><ul><li>会員・注文・見送りの情報は、この端末のブラウザと、店舗が利用するSupabaseのデータベースに保存されます。このデータベースは、ほかのアプリと共用されていますが、鮮魚便のデータは鮮魚便用のテーブルに保存されます。データベース上の会員・注文・見送り情報を読めるのは、ログインした管理者（まささん・運営担当者）です。</li><li>【未入力：個人情報の管理責任者と、データベースの保存国に関する確認】</li></ul>
@@ -52,7 +54,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">Seller Information & Terms</a> ／ <a href="#privacy">Privacy Policy</a></p>
 <section class="seller"><h2 class="seller-anchor">Seller Information & Terms</h2><dl>
 <dt>Shop name</dt><dd>JAPAN SHOP (Otanoshimi Fresh Fish Delivery)</dd>
-<dt>Legal name of seller</dt><dd class="has-placeholder">[PLACEHOLDER: Legal name of seller]</dd>
+<dt>Legal name of seller</dt><dd class="operator-name">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</dd>
 <dt>Person responsible for operations</dt><dd class="has-placeholder">[PLACEHOLDER: Person responsible]</dd>
 <dt>Address</dt><dd class="has-placeholder">Yangon, Myanmar [PLACEHOLDER: Full address]</dd>
 <dt>Contact</dt><dd class="has-placeholder">Shop Facebook page (Messenger) [PLACEHOLDER: Contact phone number or email]</dd>
@@ -65,6 +67,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>Allergies and origin</dt><dd class="has-placeholder">These products include fish and seafood. [PLACEHOLDER: Country or place of origin and detailed allergen information]</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">Privacy Policy</h2>
+<p class="privacy-operator"><strong>App operator</strong><br />MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</p>
 <h3>Information stored</h3><ul><li>Member information: name, address, phone number, Facebook / Messenger name, notes, notes recorded by the shop, identifier, and registration date.</li><li>Order information: order number, member identifier and name, number of sets, individual items, total amount, order details (including the selected payment method), notes, order date, and order and shipping status.</li><li>Skip information: member identifier and name, month, and date recorded.</li><li>Shop settings: this month&#x27;s fish, products, photos, prices, exchange rate, order deadline, estimated delivery date, and other settings.</li><li>You do not enter card numbers or other payment details in this app.</li></ul>
 <h3>Purpose of use</h3><ul><li>We use this information to manage members, orders, and skipped months, check payment methods, deliver orders, send monthly announcements, and respond to inquiries.</li></ul>
 <h3>Where information is stored and who can access it</h3><ul><li>Member, order, and skip information is stored in the browser on this device and in the Supabase database used by the shop. This database is shared with other apps, but the fish delivery service stores its data in its own separate tables. Only signed-in administrators (Masa and the operator) can read member, order, and skip information in the database.</li><li>[PLACEHOLDER: Person responsible for personal information and confirmation of the database storage country]</li></ul>
@@ -81,7 +84,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">销售者信息・交易条件</a> ／ <a href="#privacy">隐私政策</a></p>
 <section class="seller"><h2 class="seller-anchor">销售者信息・交易条件</h2><dl>
 <dt>店铺名称</dt><dd>JAPAN SHOP（快乐鲜鱼便）</dd>
-<dt>销售者的正式名称</dt><dd class="has-placeholder">【未入力：销售者的正式名称】</dd>
+<dt>销售者的正式名称</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>运营负责人</dt><dd class="has-placeholder">【未入力：运营负责人】</dd>
 <dt>地址</dt><dd class="has-placeholder">缅甸・仰光 【未入力：详细地址】</dd>
 <dt>联系方式</dt><dd class="has-placeholder">店铺的Facebook页面（Messenger） 【未入力：联系用电话号码或电子邮箱】</dd>
@@ -94,6 +97,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>过敏・原产地</dt><dd class="has-placeholder">本商品含有鱼和海鲜。【未入力：原产地・详细的过敏信息】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">隐私政策</h2>
+<p class="privacy-operator"><strong>应用运营者</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>保存的信息</h3><ul><li>会员信息：姓名、地址、电话号码、Facebook / Messenger名字、备注、店铺记录的备忘、识别编号、注册日期和时间。</li><li>订单信息：订单编号、会员的识别编号和姓名、套餐数、单品内容、合计金额、订单详情（包括选择的付款方式）、备注、订单日期和时间、订单・发货状态。</li><li>跳过信息：会员的识别编号和姓名、对象月份、记录日期和时间。</li><li>店铺设置：本月的鱼、商品、照片、价格、汇率、截止日期、预计送达日等。</li><li>本应用不输入卡号等付款信息。</li></ul>
 <h3>使用目的</h3><ul><li>用于会员注册、订单和跳过的管理、付款方式的确认、配送、每月的通知以及回复咨询。</li></ul>
 <h3>保存地点和可以查看的人</h3><ul><li>会员、订单和跳过的信息保存在此设备的浏览器中，以及店铺使用的Supabase数据库中。该数据库与其他应用共用，但鲜鱼便的数据保存在鲜鱼便专用的表中。只有登录的管理员（Masa-san和运营负责人）可以读取数据库中的会员、订单和跳过信息。</li><li>【未入力：个人信息的管理负责人和数据库保存国家的确认】</li></ul>
@@ -109,7 +113,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">銷售者資訊・交易條件</a> ／ <a href="#privacy">隱私權政策</a></p>
 <section class="seller"><h2 class="seller-anchor">銷售者資訊・交易條件</h2><dl>
 <dt>店舖名稱</dt><dd>JAPAN SHOP（快樂鮮魚便）</dd>
-<dt>銷售者的正式名稱</dt><dd class="has-placeholder">【未入力：銷售者的正式名稱】</dd>
+<dt>銷售者的正式名稱</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>營運負責人</dt><dd class="has-placeholder">【未入力：營運負責人】</dd>
 <dt>地址</dt><dd class="has-placeholder">緬甸・仰光 【未入力：詳細地址】</dd>
 <dt>聯絡方式</dt><dd class="has-placeholder">店舖的Facebook頁面（Messenger） 【未入力：聯絡用電話號碼或電子郵件】</dd>
@@ -122,6 +126,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>過敏・原產地</dt><dd class="has-placeholder">本商品含有魚和海鮮。【未入力：原產地・詳細的過敏資訊】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">隱私權政策</h2>
+<p class="privacy-operator"><strong>應用程式營運者</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>保存的資訊</h3><ul><li>會員資訊：姓名、地址、電話號碼、Facebook / Messenger名字、備註、店舖記錄的備忘、識別編號、註冊日期和時間。</li><li>訂單資訊：訂單編號、會員的識別編號和姓名、套餐數、單品內容、合計金額、訂單詳情（包括選擇的付款方式）、備註、訂單日期和時間、訂單・出貨狀態。</li><li>跳過資訊：會員的識別編號和姓名、對象月份、記錄日期和時間。</li><li>店舖設定：本月的魚、商品、照片、價格、匯率、截止日期、預計送達日等。</li><li>本應用程式不輸入卡號等付款資訊。</li></ul>
 <h3>使用目的</h3><ul><li>用於會員註冊、訂單和跳過的管理、付款方式的確認、配送、每月的通知以及回覆諮詢。</li></ul>
 <h3>保存地點和可以查看的人</h3><ul><li>會員、訂單和跳過的資訊保存在此裝置的瀏覽器中，以及店舖使用的Supabase資料庫中。該資料庫與其他應用程式共用，但鮮魚便的資料保存在鮮魚便專用的資料表中。只有登入的管理員（Masa-san和營運負責人）可以讀取資料庫中的會員、訂單和跳過資訊。</li><li>【未入力：個人資訊的管理負責人和資料庫保存國家的確認】</li></ul>
@@ -137,7 +142,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">판매자 정보・거래 조건</a> ／ <a href="#privacy">개인정보 처리방침</a></p>
 <section class="seller"><h2 class="seller-anchor">판매자 정보・거래 조건</h2><dl>
 <dt>상호</dt><dd>JAPAN SHOP（즐거움 생선 배달）</dd>
-<dt>판매자의 정식 명칭</dt><dd class="has-placeholder">【未入力：판매자의 정식 명칭】</dd>
+<dt>판매자의 정식 명칭</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>운영 책임자</dt><dd class="has-placeholder">【未入力：운영 책임자】</dd>
 <dt>소재지</dt><dd class="has-placeholder">미얀마・양곤 【未入力：자세한 주소】</dd>
 <dt>문의</dt><dd class="has-placeholder">가게의 Facebook 페이지（Messenger） 【未入力：문의용 전화번호 또는 이메일 주소】</dd>
@@ -150,6 +155,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>알레르기・원산지</dt><dd class="has-placeholder">이 상품에는 생선과 해산물이 포함되어 있습니다.【未入力：원산지・자세한 알레르기 정보】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">개인정보 처리방침</h2>
+<p class="privacy-operator"><strong>앱 운영자</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>저장하는 정보</h3><ul><li>회원 정보: 이름, 주소, 전화번호, Facebook / Messenger 이름, 비고, 가게가 기록하는 메모, 식별 번호, 등록 일시.</li><li>주문 정보: 주문 번호, 회원의 식별 번호와 이름, 세트 수, 단품 내용, 합계 금액, 주문 상세(선택한 결제 방법 포함), 비고, 주문 일시, 주문・발송 상태.</li><li>쉬기 정보: 회원의 식별 번호와 이름, 대상 월, 기록 일시.</li><li>가게 설정: 이번 달 생선, 상품, 사진, 가격, 환율, 마감일, 배달 예정일 등.</li><li>이 앱에서는 카드 번호 등의 결제 정보를 입력하지 않습니다.</li></ul>
 <h3>이용 목적</h3><ul><li>회원 등록, 주문과 쉬기의 관리, 결제 방법 확인, 배달, 매달 안내, 문의 대응에 사용합니다.</li></ul>
 <h3>저장 장소와 볼 수 있는 사람</h3><ul><li>회원・주문・쉬기 정보는 이 기기의 브라우저와 가게가 이용하는 Supabase 데이터베이스에 저장됩니다. 이 데이터베이스는 다른 앱과 함께 쓰이지만, 생선 배달의 데이터는 생선 배달용 테이블에 저장됩니다. 데이터베이스의 회원・주문・쉬기 정보를 읽을 수 있는 것은 로그인한 관리자(Masa-san・운영 담당자)입니다.</li><li>【未入力：개인정보 관리 책임자와 데이터베이스 저장 국가에 관한 확인】</li></ul>
@@ -165,7 +171,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">Thông tin người bán &amp; điều kiện giao dịch</a> ／ <a href="#privacy">Chính sách quyền riêng tư</a></p>
 <section class="seller"><h2 class="seller-anchor">Thông tin người bán &amp; điều kiện giao dịch</h2><dl>
 <dt>Tên cửa hàng</dt><dd>JAPAN SHOP (Chuyến cá tươi vui vẻ)</dd>
-<dt>Tên chính thức của người bán</dt><dd class="has-placeholder">【未入力：Tên chính thức của người bán】</dd>
+<dt>Tên chính thức của người bán</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>Người chịu trách nhiệm vận hành</dt><dd class="has-placeholder">【未入力：Người chịu trách nhiệm vận hành】</dd>
 <dt>Địa chỉ</dt><dd class="has-placeholder">Yangon, Myanmar 【未入力：Địa chỉ đầy đủ】</dd>
 <dt>Liên hệ</dt><dd class="has-placeholder">Trang Facebook của cửa hàng (Messenger) 【未入力：Số điện thoại hoặc email liên hệ】</dd>
@@ -178,6 +184,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>Dị ứng &amp; nơi xuất xứ</dt><dd class="has-placeholder">Sản phẩm này có cá và hải sản.【未入力：Nơi xuất xứ và thông tin dị ứng chi tiết】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">Chính sách quyền riêng tư</h2>
+<p class="privacy-operator"><strong>Đơn vị vận hành ứng dụng</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>Thông tin được lưu</h3><ul><li>Thông tin thành viên: tên, địa chỉ, số điện thoại, tên Facebook / Messenger, ghi chú, ghi chú do cửa hàng ghi, mã nhận diện, ngày giờ đăng ký.</li><li>Thông tin đơn hàng: mã đơn hàng, mã nhận diện và tên của thành viên, số bộ, nội dung món lẻ, tổng tiền, chi tiết đơn hàng (bao gồm cách thanh toán đã chọn), ghi chú, ngày giờ đặt, tình trạng đơn hàng và gửi hàng.</li><li>Thông tin bỏ qua: mã nhận diện và tên của thành viên, tháng, ngày giờ ghi.</li><li>Cài đặt cửa hàng: cá tháng này, sản phẩm, ảnh, giá, tỷ giá, hạn đặt hàng, ngày giao dự kiến, v.v.</li><li>Ứng dụng này không yêu cầu nhập số thẻ hay thông tin thanh toán khác.</li></ul>
 <h3>Mục đích sử dụng</h3><ul><li>Dùng để đăng ký thành viên, quản lý đơn hàng và các tháng bỏ qua, xác nhận cách thanh toán, giao hàng, gửi thông báo hằng tháng và trả lời liên hệ.</li></ul>
 <h3>Nơi lưu và người có thể xem</h3><ul><li>Thông tin thành viên, đơn hàng và bỏ qua được lưu trong trình duyệt của thiết bị này và trong cơ sở dữ liệu Supabase mà cửa hàng sử dụng. Cơ sở dữ liệu này dùng chung với các ứng dụng khác, nhưng dữ liệu của dịch vụ cá được lưu trong các bảng riêng. Chỉ quản trị viên đã đăng nhập (Masa-san và người vận hành) mới đọc được thông tin thành viên, đơn hàng và bỏ qua trong cơ sở dữ liệu.</li><li>【未入力：Người chịu trách nhiệm quản lý thông tin cá nhân và xác nhận quốc gia lưu cơ sở dữ liệu】</li></ul>
@@ -193,7 +200,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">ข้อมูลผู้ขายและเงื่อนไขการซื้อขาย</a> ／ <a href="#privacy">นโยบายความเป็นส่วนตัว</a></p>
 <section class="seller"><h2 class="seller-anchor">ข้อมูลผู้ขายและเงื่อนไขการซื้อขาย</h2><dl>
 <dt>ชื่อร้าน</dt><dd>JAPAN SHOP (บริการส่งปลาสดแสนสนุก)</dd>
-<dt>ชื่อทางการของผู้ขาย</dt><dd class="has-placeholder">【未入力：ชื่อทางการของผู้ขาย】</dd>
+<dt>ชื่อทางการของผู้ขาย</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>ผู้รับผิดชอบการดำเนินงาน</dt><dd class="has-placeholder">【未入力：ผู้รับผิดชอบการดำเนินงาน】</dd>
 <dt>ที่อยู่</dt><dd class="has-placeholder">ย่างกุ้ง เมียนมา 【未入力：ที่อยู่โดยละเอียด】</dd>
 <dt>ติดต่อ</dt><dd class="has-placeholder">หน้า Facebook ของร้าน (Messenger) 【未入力：หมายเลขโทรศัพท์หรืออีเมลสำหรับติดต่อ】</dd>
@@ -206,6 +213,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>อาการแพ้และแหล่งที่มา</dt><dd class="has-placeholder">สินค้านี้มีปลาและอาหารทะเล【未入力：แหล่งที่มาและข้อมูลอาการแพ้โดยละเอียด】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">นโยบายความเป็นส่วนตัว</h2>
+<p class="privacy-operator"><strong>ผู้ดำเนินงานแอป</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>ข้อมูลที่จัดเก็บ</h3><ul><li>ข้อมูลสมาชิก: ชื่อ ที่อยู่ หมายเลขโทรศัพท์ ชื่อ Facebook / Messenger หมายเหตุ บันทึกที่ร้านจด หมายเลขระบุตัวตน วันเวลาที่ลงทะเบียน</li><li>ข้อมูลคำสั่งซื้อ: หมายเลขคำสั่งซื้อ หมายเลขระบุตัวตนและชื่อของสมาชิก จำนวนชุด รายการสินค้าเดี่ยว ยอดรวม รายละเอียดคำสั่งซื้อ (รวมวิธีชำระเงินที่เลือก) หมายเหตุ วันเวลาที่สั่ง สถานะคำสั่งซื้อและการจัดส่ง</li><li>ข้อมูลการข้ามเดือน: หมายเลขระบุตัวตนและชื่อของสมาชิก เดือน วันเวลาที่บันทึก</li><li>การตั้งค่าร้าน: ปลาของเดือนนี้ สินค้า รูปภาพ ราคา อัตราแลกเปลี่ยน วันปิดรับคำสั่งซื้อ วันที่คาดว่าจะได้รับ เป็นต้น</li><li>แอปนี้ไม่มีการกรอกหมายเลขบัตรหรือข้อมูลการชำระเงินอื่น ๆ</li></ul>
 <h3>วัตถุประสงค์การใช้</h3><ul><li>ใช้เพื่อลงทะเบียนสมาชิก จัดการคำสั่งซื้อและการข้ามเดือน ตรวจสอบวิธีชำระเงิน จัดส่ง แจ้งข่าวรายเดือน และตอบคำถาม</li></ul>
 <h3>ที่จัดเก็บและผู้ที่ดูได้</h3><ul><li>ข้อมูลสมาชิก คำสั่งซื้อ และการข้ามเดือน จัดเก็บในเบราว์เซอร์ของอุปกรณ์นี้ และในฐานข้อมูล Supabase ที่ร้านใช้ ฐานข้อมูลนี้ใช้ร่วมกับแอปอื่น แต่ข้อมูลของบริการส่งปลาจัดเก็บในตารางเฉพาะของบริการนี้ เฉพาะผู้ดูแลที่เข้าสู่ระบบ (Masa-san และผู้ดำเนินงาน) เท่านั้นที่อ่านข้อมูลสมาชิก คำสั่งซื้อ และการข้ามเดือนในฐานข้อมูลได้</li><li>【未入力：ผู้รับผิดชอบดูแลข้อมูลส่วนบุคคลและการยืนยันประเทศที่จัดเก็บฐานข้อมูล】</li></ul>
@@ -221,7 +229,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">Informasi Penjual &amp; Ketentuan</a> ／ <a href="#privacy">Kebijakan Privasi</a></p>
 <section class="seller"><h2 class="seller-anchor">Informasi Penjual &amp; Ketentuan</h2><dl>
 <dt>Nama toko</dt><dd>JAPAN SHOP (Pengiriman Ikan Segar Otanoshimi)</dd>
-<dt>Nama resmi penjual</dt><dd class="has-placeholder">【未入力：Nama resmi penjual】</dd>
+<dt>Nama resmi penjual</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>Penanggung jawab operasional</dt><dd class="has-placeholder">【未入力：Penanggung jawab operasional】</dd>
 <dt>Alamat</dt><dd class="has-placeholder">Yangon, Myanmar 【未入力：Alamat lengkap】</dd>
 <dt>Kontak</dt><dd class="has-placeholder">Halaman Facebook toko (Messenger) 【未入力：Nomor telepon atau email untuk kontak】</dd>
@@ -234,6 +242,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>Alergi &amp; asal produk</dt><dd class="has-placeholder">Produk ini mengandung ikan dan makanan laut.【未入力：Asal produk dan informasi alergen yang rinci】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">Kebijakan Privasi</h2>
+<p class="privacy-operator"><strong>Operator aplikasi</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>Informasi yang disimpan</h3><ul><li>Informasi anggota: nama, alamat, nomor telepon, nama Facebook / Messenger, catatan, catatan yang ditulis toko, nomor identifikasi, tanggal dan waktu pendaftaran.</li><li>Informasi pesanan: nomor pesanan, nomor identifikasi dan nama anggota, jumlah set, isi item satuan, jumlah total, rincian pesanan (termasuk cara pembayaran yang dipilih), catatan, tanggal dan waktu pesanan, status pesanan dan pengiriman.</li><li>Informasi lewati: nomor identifikasi dan nama anggota, bulan, tanggal dan waktu dicatat.</li><li>Pengaturan toko: ikan bulan ini, produk, foto, harga, kurs, batas waktu pesanan, perkiraan tanggal tiba, dan lainnya.</li><li>Aplikasi ini tidak meminta nomor kartu atau informasi pembayaran lainnya.</li></ul>
 <h3>Tujuan penggunaan</h3><ul><li>Digunakan untuk pendaftaran anggota, pengelolaan pesanan dan bulan yang dilewati, pengecekan cara pembayaran, pengiriman, pengumuman bulanan, dan menjawab pertanyaan.</li></ul>
 <h3>Tempat penyimpanan dan siapa yang dapat melihat</h3><ul><li>Informasi anggota, pesanan, dan lewati disimpan di browser perangkat ini dan di database Supabase yang digunakan toko. Database ini dipakai bersama aplikasi lain, tetapi data layanan ikan disimpan di tabel khusus layanan ini. Hanya admin yang masuk (Masa-san dan pengelola) yang dapat membaca informasi anggota, pesanan, dan lewati di database.</li><li>【未入力：Penanggung jawab pengelolaan data pribadi dan konfirmasi negara penyimpanan database】</li></ul>
@@ -249,7 +258,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">ရောင်းသူအချက်အလက်နှင့် အရောင်းအဝယ် စည်းကမ်း</a> ／ <a href="#privacy">ကိုယ်ရေးအချက်အလက် မူဝါဒ</a></p>
 <section class="seller"><h2 class="seller-anchor">ရောင်းသူအချက်အလက်နှင့် အရောင်းအဝယ် စည်းကမ်း</h2><dl>
 <dt>ဆိုင်အမည်</dt><dd>JAPAN SHOP (ပျော်ရွှင်ဖွယ် ငါးလတ်ဆတ်ပို့ဆောင်ရေး)</dd>
-<dt>ရောင်းသူ၏ တရားဝင်အမည်</dt><dd class="has-placeholder">【未入力：ရောင်းသူ၏ တရားဝင်အမည်】</dd>
+<dt>ရောင်းသူ၏ တရားဝင်အမည်</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>လုပ်ငန်းတာဝန်ခံ</dt><dd class="has-placeholder">【未入力：လုပ်ငန်းတာဝန်ခံ】</dd>
 <dt>လိပ်စာ</dt><dd class="has-placeholder">ရန်ကုန်၊ မြန်မာ 【未入力：အသေးစိတ်လိပ်စာ】</dd>
 <dt>ဆက်သွယ်ရန်</dt><dd class="has-placeholder">ဆိုင်၏ Facebook စာမျက်နှာ (Messenger) 【未入力：ဆက်သွယ်ရန် ဖုန်းနံပါတ် သို့မဟုတ် အီးမေးလ်】</dd>
@@ -262,6 +271,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>ဓာတ်မတည့်မှုနှင့် မူလနေရာ</dt><dd class="has-placeholder">ဤပစ္စည်းတွင် ငါးနှင့် ပင်လယ်စာ ပါဝင်သည်။【未入力：မူလနေရာနှင့် ဓာတ်မတည့်မှု အသေးစိတ်】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">ကိုယ်ရေးအချက်အလက် မူဝါဒ</h2>
+<p class="privacy-operator"><strong>အက်ပ်လည်ပတ်သူ</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>သိမ်းဆည်းသော အချက်အလက်</h3><ul><li>အဖွဲ့ဝင်အချက်အလက်: အမည်၊ လိပ်စာ၊ ဖုန်းနံပါတ်၊ Facebook / Messenger အမည်၊ မှတ်ချက်၊ ဆိုင်က မှတ်သားသော မှတ်စု၊ ခွဲခြားနံပါတ်၊ မှတ်ပုံတင်သည့် ရက်နှင့်အချိန်။</li><li>အော်ဒါအချက်အလက်: အော်ဒါနံပါတ်၊ အဖွဲ့ဝင်၏ ခွဲခြားနံပါတ်နှင့် အမည်၊ ဆက်အရေအတွက်၊ တစ်ခုချင်းပစ္စည်း၊ စုစုပေါင်းငွေ၊ အော်ဒါအသေးစိတ် (ရွေးထားသော ငွေပေးချေပုံ အပါအဝင်)၊ မှတ်ချက်၊ အော်ဒါရက်၊ အော်ဒါနှင့် ပို့ဆောင်မှုအခြေအနေ။</li><li>ကျော်သည့်လ အချက်အလက်: အဖွဲ့ဝင်၏ ခွဲခြားနံပါတ်နှင့် အမည်၊ လ၊ မှတ်တမ်းတင်သည့် ရက်နှင့်အချိန်။</li><li>ဆိုင်ဆက်တင်: ဤလ၏ ငါး၊ ပစ္စည်း၊ ဓာတ်ပုံ၊ ဈေးနှုန်း၊ ငွေလဲနှုန်း၊ နောက်ဆုံးရက်၊ ရောက်ရှိမည့်ရက် စသည်။</li><li>ဤအက်ပ်တွင် ကတ်နံပါတ် သို့မဟုတ် အခြားငွေပေးချေမှု အချက်အလက် မထည့်ပါ။</li></ul>
 <h3>အသုံးပြုရသည့် ရည်ရွယ်ချက်</h3><ul><li>အဖွဲ့ဝင်မှတ်ပုံတင်ခြင်း၊ အော်ဒါနှင့် ကျော်သည့်လ စီမံခြင်း၊ ငွေပေးချေပုံ စစ်ဆေးခြင်း၊ ပို့ဆောင်ခြင်း၊ လစဉ်အကြောင်းကြားခြင်းနှင့် မေးမြန်းမှု ဖြေကြားခြင်းအတွက် အသုံးပြုသည်။</li></ul>
 <h3>သိမ်းဆည်းသည့်နေရာနှင့် ကြည့်နိုင်သူ</h3><ul><li>အဖွဲ့ဝင်၊ အော်ဒါနှင့် ကျော်သည့်လ အချက်အလက်ကို ဤစက်၏ ဘရောက်ဇာနှင့် ဆိုင်က သုံးသော Supabase ဒေတာဘေ့စ်တွင် သိမ်းသည်။ ဤဒေတာဘေ့စ်ကို အခြားအက်ပ်များနှင့် မျှသုံးသော်လည်း ငါးပို့ဆောင်ရေး ဒေတာကို ၎င်း၏ သီးခြားဇယားတွင် သိမ်းသည်။ ဒေတာဘေ့စ်ရှိ ဤအချက်အလက်ကို ဝင်ရောက်ထားသော စီမံသူ (Masa-san နှင့် လုပ်ငန်းတာဝန်ခံ) သာ ဖတ်နိုင်သည်။</li><li>【未入力：ကိုယ်ရေးအချက်အလက် စီမံသူနှင့် ဒေတာဘေ့စ် သိမ်းဆည်းသည့်နိုင်ငံ အတည်ပြုချက်】</li></ul>
@@ -277,7 +287,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">विक्रेता जानकारी र सर्तहरू</a> ／ <a href="#privacy">गोपनीयता नीति</a></p>
 <section class="seller"><h2 class="seller-anchor">विक्रेता जानकारी र सर्तहरू</h2><dl>
 <dt>पसलको नाम</dt><dd>JAPAN SHOP (ओतानोशिमी ताजा माछा डेलिभरी)</dd>
-<dt>विक्रेताको कानुनी नाम</dt><dd class="has-placeholder">【未入力：विक्रेताको कानुनी नाम】</dd>
+<dt>विक्रेताको कानुनी नाम</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>सञ्चालन जिम्मेवार</dt><dd class="has-placeholder">【未入力：सञ्चालन जिम्मेवार】</dd>
 <dt>ठेगाना</dt><dd class="has-placeholder">यांगुन, म्यानमार 【未入力：पूरा ठेगाना】</dd>
 <dt>सम्पर्क</dt><dd class="has-placeholder">पसलको Facebook पृष्ठ (Messenger) 【未入力：सम्पर्क फोन नम्बर वा इमेल】</dd>
@@ -290,6 +300,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>एलर्जी र उत्पत्ति</dt><dd class="has-placeholder">यो वस्तुमा माछा र समुद्री खाना समावेश छ।【未入力：उत्पत्ति र एलर्जीको विस्तृत जानकारी】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">गोपनीयता नीति</h2>
+<p class="privacy-operator"><strong>एप सञ्चालक</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>राखिने जानकारी</h3><ul><li>सदस्य जानकारी: नाम, ठेगाना, फोन नम्बर, Facebook / Messenger नाम, नोट, पसलले लेखेको नोट, पहिचान नम्बर, दर्ता मिति र समय।</li><li>अर्डर जानकारी: अर्डर नम्बर, सदस्यको पहिचान नम्बर र नाम, सेट संख्या, एकल वस्तु, जम्मा रकम, अर्डर विवरण (छानिएको भुक्तानी तरिका सहित), नोट, अर्डर मिति र समय, अर्डर र पठाउने अवस्था।</li><li>छोडिएको महिनाको जानकारी: सदस्यको पहिचान नम्बर र नाम, महिना, रेकर्ड मिति र समय।</li><li>पसल सेटिङ: यस महिनाको माछा, वस्तु, फोटो, मूल्य, विनिमय दर, अन्तिम मिति, डेलिभरीको अनुमानित मिति आदि।</li><li>यो एपमा कार्ड नम्बर वा अन्य भुक्तानी जानकारी हालिँदैन।</li></ul>
 <h3>प्रयोगको उद्देश्य</h3><ul><li>सदस्य दर्ता, अर्डर र छोडिएका महिनाको व्यवस्थापन, भुक्तानी तरिका जाँच, डेलिभरी, मासिक सूचना र सोधपुछको जवाफका लागि प्रयोग गरिन्छ।</li></ul>
 <h3>कहाँ राखिन्छ र कसले हेर्न सक्छ</h3><ul><li>सदस्य, अर्डर र छोडिएको महिनाको जानकारी यो यन्त्रको ब्राउजरमा र पसलले प्रयोग गर्ने Supabase डाटाबेसमा राखिन्छ। यो डाटाबेस अन्य एपसँग साझा छ, तर माछा सेवाको डाटा यसको आफ्नै तालिकामा राखिन्छ। डाटाबेसमा यो जानकारी लगइन गरेका प्रशासक (Masa-san र सञ्चालक) ले मात्र पढ्न सक्छन्।</li><li>【未入力：व्यक्तिगत जानकारी व्यवस्थापनका जिम्मेवार र डाटाबेस कुन देशमा राखिएको छ भन्ने पुष्टि】</li></ul>
@@ -305,7 +316,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">Información del vendedor y condiciones</a> ／ <a href="#privacy">Política de privacidad</a></p>
 <section class="seller"><h2 class="seller-anchor">Información del vendedor y condiciones</h2><dl>
 <dt>Nombre de la tienda</dt><dd>JAPAN SHOP (Otanoshimi Fresh Fish Delivery)</dd>
-<dt>Nombre legal del vendedor</dt><dd class="has-placeholder">【未入力：Nombre legal del vendedor】</dd>
+<dt>Nombre legal del vendedor</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>Responsable de la operación</dt><dd class="has-placeholder">【未入力：Responsable de la operación】</dd>
 <dt>Dirección</dt><dd class="has-placeholder">Yangon, Myanmar 【未入力：Dirección completa】</dd>
 <dt>Contacto</dt><dd class="has-placeholder">Página de Facebook de la tienda (Messenger) 【未入力：Teléfono o correo de contacto】</dd>
@@ -318,6 +329,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>Alergias y origen</dt><dd class="has-placeholder">Estos productos incluyen pescado y mariscos.【未入力：Origen e información detallada de alérgenos】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">Política de privacidad</h2>
+<p class="privacy-operator"><strong>Operador de la aplicación</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>Información guardada</h3><ul><li>Información de miembro: nombre, dirección, teléfono, nombre de Facebook / Messenger, notas, notas registradas por la tienda, número de identificación y fecha de registro.</li><li>Información de pedido: número de pedido, número de identificación y nombre del miembro, número de sets, artículos individuales, importe total, detalles del pedido (incluida la forma de pago elegida), notas, fecha del pedido y estado del pedido y del envío.</li><li>Información de meses omitidos: número de identificación y nombre del miembro, mes y fecha de registro.</li><li>Ajustes de la tienda: pescado del mes, productos, fotos, precios, tipo de cambio, fecha límite y fecha estimada de entrega, entre otros.</li><li>En esta aplicación no se introducen números de tarjeta ni otros datos de pago.</li></ul>
 <h3>Finalidad de uso</h3><ul><li>Se usa para el registro de miembros, la gestión de pedidos y meses omitidos, la comprobación de la forma de pago, la entrega, los avisos mensuales y la atención de consultas.</li></ul>
 <h3>Dónde se guarda y quién puede verla</h3><ul><li>La información de miembros, pedidos y meses omitidos se guarda en el navegador de este dispositivo y en la base de datos Supabase que usa la tienda. Esta base de datos se comparte con otras aplicaciones, pero los datos del servicio de pescado se guardan en tablas propias. Solo los administradores que han iniciado sesión (Masa-san y el operador) pueden leer esa información en la base de datos.</li><li>【未入力：Responsable de los datos personales y confirmación del país donde se guarda la base de datos】</li></ul>
@@ -333,7 +345,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">Informações do vendedor e condições</a> ／ <a href="#privacy">Política de privacidade</a></p>
 <section class="seller"><h2 class="seller-anchor">Informações do vendedor e condições</h2><dl>
 <dt>Nome da loja</dt><dd>JAPAN SHOP (Otanoshimi Fresh Fish Delivery)</dd>
-<dt>Nome legal do vendedor</dt><dd class="has-placeholder">【未入力：Nome legal do vendedor】</dd>
+<dt>Nome legal do vendedor</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>Responsável pela operação</dt><dd class="has-placeholder">【未入力：Responsável pela operação】</dd>
 <dt>Endereço</dt><dd class="has-placeholder">Yangon, Myanmar 【未入力：Endereço completo】</dd>
 <dt>Contato</dt><dd class="has-placeholder">Página do Facebook da loja (Messenger) 【未入力：Telefone ou e-mail de contato】</dd>
@@ -346,6 +358,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>Alergias e origem</dt><dd class="has-placeholder">Estes produtos incluem peixe e frutos do mar.【未入力：Origem e informações detalhadas de alérgenos】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">Política de privacidade</h2>
+<p class="privacy-operator"><strong>Operador do aplicativo</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>Informações armazenadas</h3><ul><li>Informações de membro: nome, endereço, telefone, nome do Facebook / Messenger, observações, notas registradas pela loja, número de identificação e data de cadastro.</li><li>Informações de pedido: número do pedido, número de identificação e nome do membro, número de conjuntos, itens avulsos, valor total, detalhes do pedido (incluindo a forma de pagamento escolhida), observações, data do pedido e situação do pedido e do envio.</li><li>Informações de meses pulados: número de identificação e nome do membro, mês e data do registro.</li><li>Configurações da loja: peixe do mês, produtos, fotos, preços, taxa de câmbio, prazo do pedido, data prevista de entrega, entre outras.</li><li>Este aplicativo não pede número de cartão nem outros dados de pagamento.</li></ul>
 <h3>Finalidade de uso</h3><ul><li>Usamos essas informações para cadastro de membros, gestão de pedidos e meses pulados, conferência da forma de pagamento, entrega, avisos mensais e resposta a contatos.</li></ul>
 <h3>Onde fica guardado e quem pode ver</h3><ul><li>As informações de membros, pedidos e meses pulados ficam no navegador deste aparelho e no banco de dados Supabase usado pela loja. Esse banco é compartilhado com outros aplicativos, mas os dados do serviço de peixe ficam em tabelas próprias. Somente administradores conectados (Masa-san e o operador) podem ler essas informações no banco de dados.</li><li>【未入力：Responsável pelos dados pessoais e confirmação do país onde o banco de dados fica armazenado】</li></ul>
@@ -361,7 +374,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">Informations vendeur et conditions</a> ／ <a href="#privacy">Politique de confidentialité</a></p>
 <section class="seller"><h2 class="seller-anchor">Informations vendeur et conditions</h2><dl>
 <dt>Nom de la boutique</dt><dd>JAPAN SHOP (Otanoshimi Fresh Fish Delivery)</dd>
-<dt>Nom légal du vendeur</dt><dd class="has-placeholder">【未入力：Nom légal du vendeur】</dd>
+<dt>Nom légal du vendeur</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>Responsable de l’exploitation</dt><dd class="has-placeholder">【未入力：Responsable de l’exploitation】</dd>
 <dt>Adresse</dt><dd class="has-placeholder">Yangon, Myanmar 【未入力：Adresse complète】</dd>
 <dt>Contact</dt><dd class="has-placeholder">Page Facebook de la boutique (Messenger) 【未入力：Téléphone ou e-mail de contact】</dd>
@@ -374,6 +387,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>Allergies et origine</dt><dd class="has-placeholder">Ces produits contiennent du poisson et des fruits de mer.【未入力：Origine et informations détaillées sur les allergènes】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">Politique de confidentialité</h2>
+<p class="privacy-operator"><strong>Exploitant de l’application</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>Informations conservées</h3><ul><li>Informations de membre : nom, adresse, téléphone, nom Facebook / Messenger, remarques, notes enregistrées par la boutique, numéro d’identification et date d’inscription.</li><li>Informations de commande : numéro de commande, numéro d’identification et nom du membre, nombre de coffrets, articles à l’unité, montant total, détail de la commande (y compris le mode de paiement choisi), remarques, date de commande, état de la commande et de l’expédition.</li><li>Informations de mois passés : numéro d’identification et nom du membre, mois et date d’enregistrement.</li><li>Réglages de la boutique : poisson du mois, produits, photos, prix, taux de change, date limite, date de livraison prévue, etc.</li><li>Cette application ne demande pas de numéro de carte ni d’autres données de paiement.</li></ul>
 <h3>Finalité</h3><ul><li>Ces informations servent à l’inscription des membres, à la gestion des commandes et des mois passés, à la vérification du mode de paiement, à la livraison, aux annonces mensuelles et aux réponses aux demandes.</li></ul>
 <h3>Lieu de conservation et personnes pouvant consulter</h3><ul><li>Les informations de membres, commandes et mois passés sont conservées dans le navigateur de cet appareil et dans la base de données Supabase utilisée par la boutique. Cette base est partagée avec d’autres applications, mais les données du service de poisson sont conservées dans ses propres tables. Seuls les administrateurs connectés (Masa-san et l’exploitant) peuvent lire ces informations dans la base.</li><li>【未入力：Responsable des données personnelles et confirmation du pays de stockage de la base de données】</li></ul>
@@ -389,7 +403,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <p><a href="#seller">विक्रेता जानकारी और शर्तें</a> ／ <a href="#privacy">प्राइवेसी नीति</a></p>
 <section class="seller"><h2 class="seller-anchor">विक्रेता जानकारी और शर्तें</h2><dl>
 <dt>दुकान का नाम</dt><dd>JAPAN SHOP (ओतानोशिमी ताज़ी मछली डिलीवरी)</dd>
-<dt>विक्रेता का कानूनी नाम</dt><dd class="has-placeholder">【未入力：विक्रेता का कानूनी नाम】</dd>
+<dt>विक्रेता का कानूनी नाम</dt><dd class="operator-name">一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></dd>
 <dt>संचालन के ज़िम्मेदार</dt><dd class="has-placeholder">【未入力：संचालन के ज़िम्मेदार】</dd>
 <dt>पता</dt><dd class="has-placeholder">यांगून, म्यांमार 【未入力：पूरा पता】</dd>
 <dt>संपर्क</dt><dd class="has-placeholder">दुकान का Facebook पेज (Messenger) 【未入力：संपर्क के लिए फ़ोन नंबर या ईमेल】</dd>
@@ -402,6 +416,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <dt>एलर्जी और मूल स्थान</dt><dd class="has-placeholder">इस सामान में मछली और समुद्री भोजन शामिल है।【未入力：मूल स्थान और एलर्जी की पूरी जानकारी】</dd>
 </dl></section>
 <section class="privacy"><h2 class="privacy-anchor">प्राइवेसी नीति</h2>
+<p class="privacy-operator"><strong>ऐप संचालक</strong><br />一般社団法人みんなの街（猫ポケ工場）<br /><span class="operator-roman" lang="en">MINNANO MACHI, GENERAL INC. ASSOCIATION (Nekopoke Kojo)</span></p>
 <h3>सहेजी जाने वाली जानकारी</h3><ul><li>सदस्य जानकारी: नाम, पता, फ़ोन नंबर, Facebook / Messenger नाम, नोट, दुकान द्वारा लिखा नोट, पहचान नंबर, रजिस्टर की तारीख और समय।</li><li>ऑर्डर जानकारी: ऑर्डर नंबर, सदस्य का पहचान नंबर और नाम, सेट की संख्या, अलग-अलग सामान, कुल रकम, ऑर्डर का विवरण (चुना गया भुगतान तरीका सहित), नोट, ऑर्डर की तारीख और समय, ऑर्डर और भेजने की स्थिति।</li><li>छोड़े गए महीने की जानकारी: सदस्य का पहचान नंबर और नाम, महीना, दर्ज तारीख और समय।</li><li>दुकान की सेटिंग: इस महीने की मछली, सामान, तस्वीरें, कीमत, विनिमय दर, आखिरी तारीख, डिलीवरी की अनुमानित तारीख आदि।</li><li>इस ऐप में कार्ड नंबर या अन्य भुगतान जानकारी नहीं डाली जाती।</li></ul>
 <h3>उपयोग का उद्देश्य</h3><ul><li>सदस्य रजिस्टर, ऑर्डर और छोड़े गए महीनों का प्रबंधन, भुगतान तरीके की जाँच, डिलीवरी, हर महीने की सूचना और पूछताछ के जवाब के लिए उपयोग होती है।</li></ul>
 <h3>कहाँ सहेजा जाता है और कौन देख सकता है</h3><ul><li>सदस्य, ऑर्डर और छोड़े गए महीने की जानकारी इस डिवाइस के ब्राउज़र में और दुकान द्वारा उपयोग किए जाने वाले Supabase डेटाबेस में सहेजी जाती है। यह डेटाबेस दूसरे ऐप के साथ साझा है, लेकिन मछली सेवा का डेटा उसके अपने टेबल में सहेजा जाता है। डेटाबेस में यह जानकारी सिर्फ़ लॉगिन किए व्यवस्थापक (Masa-san और संचालक) पढ़ सकते हैं।</li><li>【未入力：निजी जानकारी के प्रबंधन के ज़िम्मेदार और डेटाबेस किस देश में सहेजा है इसकी पुष्टि】</li></ul>
