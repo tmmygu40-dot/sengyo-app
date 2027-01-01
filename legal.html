@@ -110,5 +110,24 @@ article[hidden]{display:none}h2{scroll-margin-top:110px}
  jump();
 })();
 </script>
+<script>
+(function(){
+ if(location.hostname !== 'htmlpreview.github.io') return;
+ var root='https://htmlpreview.github.io/?https://github.com/tmmygu40-dot/sengyo-app/blob/preview-20270101/';
+ document.addEventListener('click',function(e){
+  var a=e.target.closest ? e.target.closest('a[href]') : null;
+  if(!a) return;
+  var h=a.getAttribute('href') || '';
+  var u=new URL(h,document.baseURI);
+  var prefixes=['https://raw.githubusercontent.com/tmmygu40-dot/sengyo-app/preview-20270101/','https://github.com/tmmygu40-dot/sengyo-app/blob/preview-20270101/'];
+  var rest=null;
+  prefixes.forEach(function(prefix){if(u.href.indexOf(prefix)===0) rest=u.href.slice(prefix.length);});
+  if(rest===null || !/^(index|light|golden|legal)\.html(?:[?#]|$)/.test(rest)) return;
+  if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  location.href=root+rest;
+ });
+})();
+</script>
 </body>
 </html>
