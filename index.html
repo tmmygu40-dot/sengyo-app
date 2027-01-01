@@ -3,12 +3,27 @@
 <head>
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'" />
+<meta http-equiv="Content-Security-Policy" content="connect-src https://*.ingest.us.sentry.io; form-action 'none'; object-src 'none'; base-uri 'self'" />
 <script>
-/* 見本版：Supabaseへの通信は読み取りも含めてすべて停止 */
+/* 見本版：Supabaseへの通信は読み取りも含めてすべて停止。
+   不具合報告（Sentry の US 受信先）への POST だけを許可する */
 (function(){
   function denied(){ return new Error('Preview: network communication disabled'); }
-  window.fetch=function(){return Promise.reject(denied());};
+  var nativeFetch=window.fetch ? window.fetch.bind(window) : null;
+  window.fetch=function(input, init){
+    try {
+      var isReq = typeof Request !== 'undefined' && input instanceof Request;
+      var raw = isReq ? input.url : String(input || '');
+      var method = String((init && init.method) || (isReq ? input.method : 'GET')).toUpperCase();
+      var u = new URL(raw, location.href);
+      if(nativeFetch && method === 'POST' && u.protocol === 'https:' && !u.username && !u.password && !u.port
+         && /^[a-z0-9-]+\.ingest\.us\.sentry\.io$/i.test(u.hostname)){
+        var opts = Object.assign({}, init || {}, { credentials:'omit', redirect:'error', referrerPolicy:'no-referrer' });
+        return nativeFetch(input, opts);
+      }
+    } catch(e){}
+    return Promise.reject(denied());
+  };
   XMLHttpRequest.prototype.open=function(){throw denied();};
   XMLHttpRequest.prototype.send=function(){throw denied();};
   if(navigator.sendBeacon) navigator.sendBeacon=function(){return false;};
@@ -1771,9 +1786,9 @@
 /* ===== 設定（ここだけ書き換えれば変えられます） ===== */
 window.SENGYO_CONFIG = {
   APP_NAME: 'お楽しみ鮮魚便',
-  APP_VERSION: '1.1.0',
+  APP_VERSION: '1.2.0',
   /* Sentry の DSN。空のままなら Sentry は読み込まず、通信もしません */
-  SENTRY_DSN: '',
+  SENTRY_DSN: 'https://e9e9c858a705023aa26d92094fb713f3@o4512659932971008.ingest.us.sentry.io/4512701548527616',
   /* ご意見の送り先メール（Sentry の DSN が空のときに使います） */
   FEEDBACK_EMAIL: 'info@nekopoke.jp'
 };
@@ -5440,7 +5455,7 @@ window.addEventListener('error', function(ev){
       }
       /* エラー文には名前・住所・注文内容などが混ざることがあるので、文そのものは送らず種類だけ残す */
       if(event.exception && event.exception.values){
-        event.exception.values.forEach(function(v){ if(v && v.value) v.value = '[message removed]'; });
+        event.exception.values.forEach(function(v){ if(v && v.value) v.value = (v.value === 'sengyo preview test event') ? 'sengyo preview test event' : '[message removed]'; });
       }
       if(event.message) event.message = '[message removed]';
       if(event.logentry) delete event.logentry;
@@ -5474,7 +5489,8 @@ window.addEventListener('error', function(ev){
         if(!window.Sentry || !Sentry.init) return;
         Sentry.init({
           dsn: dsn,
-          release: 'sengyo@' + (SENGYO_CFG.APP_VERSION || '0'),
+          environment: 'preview-test',
+          release: SENGYO_CFG.APP_VERSION || '0',
           sendDefaultPii: false,
           beforeSend: window.sengyoSentryBeforeSend,
           integrations: function(defaults){
@@ -5491,6 +5507,15 @@ window.addEventListener('error', function(ev){
           /* ご意見の送信は beforeSend を通らないので、送る直前にここで個人情報を外す */
           var sclient = Sentry.getClient && Sentry.getClient();
           if(sclient && sclient.on){
+            /* 利用状況の記録にも利用者IDやIPアドレスを入れない */
+            sclient.on('beforeSendSession', function(session){
+              try {
+                if(session){
+                  delete session.did;
+                  if(session.attrs) delete session.attrs.ip_address;
+                }
+              } catch(e){}
+            });
             sclient.on('beforeSendEvent', function(ev){
               try {
                 if(!ev || ev.type !== 'feedback') return;
