@@ -2,16 +2,28 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'" />
+<script>
+/* 見本版：Supabaseへの通信は読み取りも含めてすべて停止 */
+(function(){
+  function denied(){ return new Error('Preview: network communication disabled'); }
+  window.fetch=function(){return Promise.reject(denied());};
+  XMLHttpRequest.prototype.open=function(){throw denied();};
+  XMLHttpRequest.prototype.send=function(){throw denied();};
+  if(navigator.sendBeacon) navigator.sendBeacon=function(){return false;};
+  window.WebSocket=function(){throw denied();};
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="description" content="ヤンゴンのJAPAN SHOPが届ける、月1回の冷凍魚おまかせセットと単品注文。Monthly surprise frozen fish delivery in Yangon." />
 <meta name="theme-color" content="#0b2e59" />
-<link rel="canonical" href="https://tmmygu40-dot.github.io/sengyo-app/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="お楽しみ鮮魚便｜ヤンゴン JAPAN SHOP" />
+<meta property="og:title" content="【見本】お楽しみ鮮魚便｜注文はお店に届きません" />
 <meta property="og:description" content="月1回150ドルのおまかせ冷凍魚セット。単品注文もできます。日本語・English対応。" />
-<meta property="og:url" content="https://tmmygu40-dot.github.io/sengyo-app/" />
-<meta property="og:image" content="https://tmmygu40-dot.github.io/sengyo-app/assets/og-image.jpg" />
+<meta property="og:image" content="https://raw.githack.com/tmmygu40-dot/sengyo-app/preview-20270101/assets/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ja_JP" />
@@ -19,7 +31,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/icon-192.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-<title>お楽しみ鮮魚便 注文アプリ</title>
+<title>【見本】お楽しみ鮮魚便 注文アプリ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -1070,9 +1082,25 @@
     .view-switch button{font-size:16px;padding:6px 2px;white-space:nowrap}
     .view-switch button small{white-space:normal;font-size:15px}
   }
+
+  #preview-banner{position:fixed;top:0;left:0;right:0;z-index:10000;background:#8f1010;color:#fff;text-align:center;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;box-sizing:border-box;border-bottom:3px solid #ffd84d;line-height:1.35;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  #preview-banner-ja{font-size:21px;font-weight:900}
+  #preview-banner-en{font-size:15px;font-weight:600;margin-top:3px}
+  body{padding-top:var(--preview-banner-height,92px)}
+  .view-switch{top:var(--preview-banner-height,92px)}
+  html{scroll-padding-top:calc(var(--preview-banner-height,92px) + 100px)}
+  main section[id]{scroll-margin-top:calc(var(--preview-banner-height,92px) + 100px)}
+  .confirm-overlay{padding-top:calc(var(--preview-banner-height,92px) + 8px)!important}
+  .confirm-overlay{position:fixed;top:var(--preview-banner-height,92px);padding:10px!important;box-sizing:border-box;overflow-y:auto!important;align-items:flex-start!important;justify-content:center!important}
+  .confirm-box{max-height:100%;overflow-y:auto;box-sizing:border-box}
 </style>
 </head>
 <body data-view="customer" data-cpage="1">
+<div id="preview-banner" role="note" aria-label="見本のお知らせ">
+  <div id="preview-banner-ja" lang="ja">これは見本です。注文しても、お店には届きません。</div>
+  <div id="preview-banner-en" lang="en">This is a preview. Orders will not be sent to the shop.</div>
+</div>
+
 
 <!-- ===== View switch ===== -->
 <div class="view-switch" role="group" aria-label="見る画面の切り替え">
@@ -1174,8 +1202,10 @@
 
   <!-- ===== 管理者ログイン（まささん・兄貴だけ） ===== -->
   <section id="admin-login" class="only-masa">
-    <h2>管理者ログイン</h2>
-    <div class="admin-box">
+    <h2>管理画面（見本）</h2>
+    <button type="button" id="preview-admin-open" style="width:100%;min-height:54px;font-size:20px;font-weight:700;border:2px solid #0b2e59;border-radius:12px;background:#0b2e59;color:#fff;padding:10px">パスワードなしで管理画面の見本を見る</button>
+    <p class="note-small" style="margin-top:10px">本番では、管理者のログインが必要です。</p>
+    <div class="admin-box" style="display:none">
       <label class="f" style="margin-top:0" for="admin-email">メールアドレス</label>
       <input type="email" id="admin-email" autocomplete="email" placeholder="例：masa@example.com" />
       <label class="f" for="admin-pass">パスワード</label>
@@ -1672,8 +1702,9 @@
   /* ===== 本物化フェーズ1：サーバー保存（Supabase） =====
      SB_KEY が空の間はサーバー処理を全部スキップし、今まで通り localStorage だけで動く。
      サーバーへの fetch は必ず try/catch で囲み、失敗しても既存の流れを止めない */
-  var SB_URL = 'https://ydeohqaqzqbpzlapfmvt.supabase.co';
-  var SB_KEY = 'sb_publishable_7iOil2HmNFPZDn8cFJtjLg_evJAK3_H';
+  var PREVIEW = true; /* 見本専用。このブランチは本番に統合しない */
+  var SB_URL = '';
+  var SB_KEY = 'preview-only';
   var SB_SERVER_ACTIVE = false; /* 管理者ログイン中（サーバーのデータを表示中）は true。saveCustomers を止める */
   var adminSession = null;      /* {access_token, refresh_token, email, expires_at} */
   function sbUuid(){
@@ -1690,7 +1721,7 @@
     return h;
   }
   /* ---- サーバー保存：未送信データを端末に残し、同じIDで再送する ---- */
-  var SB_QKEY = 'sengyo_pending_sync_v1';
+  var SB_QKEY = 'preview_20270101_sengyo_pending_sync_v1';
   var sbQueue = [];
   var sbQueueUnsaved = false;
   var sbQueueBusy = false;
@@ -1756,6 +1787,7 @@
     } catch(e){}
   }
   function sbRequest(url, options){
+    return Promise.reject(new Error('Preview: server communication disabled'));
     var controller = window.AbortController ? new AbortController() : null;
     var timer = null;
     if(controller) options.signal = controller.signal;
@@ -1849,7 +1881,7 @@
           ds.appendChild(rb);
         }
       } else if(no && sbLastSaved[no]){
-        ds.textContent = uiText('お店に注文を保存しました。', 'Your order has been saved with the shop.');
+        ds.textContent = uiText('見本です。この端末だけで注文を確認しました。お店には届いていません。', 'Preview only. This order was recorded on this device and was not sent to the shop.');
       }
     }
     var ms = document.getElementById('member-sync-status');
@@ -1882,6 +1914,16 @@
   }
 
   function sbFlush(){
+    if(PREVIEW){
+      sbReadQueue().forEach(function(item){
+        if(item.table === 'sengyo_members') sbMarkMember(item.body.id);
+        if(item.table === 'sengyo_orders') sbLastSaved[item.body.order_no] = true;
+      });
+      sbWriteQueue([]);
+      sbQueueFailed = false;
+      sbRenderSync();
+      return Promise.resolve();
+    }
     if(!SB_KEY || sbQueueBusy) return Promise.resolve();
     if(!sbReadQueue().length){ sbQueueFailed = false; sbRenderSync(); return Promise.resolve(); }
     sbQueueBusy = true;
@@ -1945,6 +1987,7 @@
     sbFlush();
   }
   function sbMemberEdited(c, previous){
+    if(PREVIEW){ sbRenderSync(); return; }
     if(!SB_KEY || !c || !c.sb_id) return;
     var current = sbMemberBody(c);
     if(JSON.stringify(current) === JSON.stringify(previous)) return;
@@ -1976,7 +2019,7 @@
      HTMLに書かれた固定文面は data-i18n 系の属性＋ EN_STATIC 辞書で切り替える。
      日本語の文面は HTML の原文をそのまま捕まえて使うので、日本語表示は今まで通りになる。
      魚の名前や管理画面で入力された自由文は翻訳しない（対象外） */
-  var LANG_KEY = 'sengyo_lang_v1';
+  var LANG_KEY = 'preview_20270101_sengyo_lang_v1';
   var LANG = 'ja';
   try { var savedLang = localStorage.getItem(LANG_KEY); if(savedLang === 'en' || savedLang === 'ja') LANG = savedLang; } catch(e){}
   function effLang(){
@@ -2325,7 +2368,7 @@
   /* ---- 撮って追加した写真：ブラウザ内に保存して、開き直しても残す ----
      保存先はこの端末のブラウザ（localStorage）。写真は長辺1000pxのJPEGに縮めてから保存し、
      保管庫と「写真を変える」のリストの両方に入る。サーバーには送らない */
-  var CUSTOM_KEY = 'sengyo_custom_photos_v1';
+  var CUSTOM_KEY = 'preview_20270101_sengyo_custom_photos_v1';
   var CUSTOM_PHOTOS = [];
   try {
     var savedCustom = localStorage.getItem(CUSTOM_KEY);
@@ -3103,6 +3146,10 @@
      クリックハンドラの中からのみ呼ぶこと（生成直後の自動呼び出しは
      アプリ内ブラウザでブロックされ無反応になる）。 */
   function openMessengerSend(text, done){
+    if(PREVIEW){
+      alert(uiText('これは見本です。メッセージは送信されません。','This is a preview. Messages are not sent.'));
+      return;
+    }
     if(!text){ if(done) done.textContent = t('ms-need-first'); return; }
     if(navigator.share){
       navigator.share({ title:'お楽しみ鮮魚便', text:text }).then(function(){
@@ -3225,7 +3272,7 @@
      「お客さんの画面」の会員登録から行い、内容がそのまま管理画面に反映される。
      その後の注文は名前＋連絡先が合う人の記録へ自動で追加される。登録が無い人が
      注文した時は、注文の名前・連絡先から自動で新しいお客さんとして登録して、履歴をため始める */
-  var CUST_KEY = 'sengyo_customers_v1';
+  var CUST_KEY = 'preview_20270101_sengyo_customers_v1';
   var CUSTOMERS = null;
   try {
     var savedCust = localStorage.getItem(CUST_KEY);
@@ -3524,7 +3571,7 @@
   /* 会員登録（お客さん自身が「お客さんの画面」から登録する）。
      登録した内容は、そのまま管理画面のお客さん一覧に自動で出る。
      この端末で登録した人のIDを覚えておき、開き直しても「登録済み」が出るようにする */
-  var MY_MEMBER_KEY = 'sengyo_my_member_v1';
+  var MY_MEMBER_KEY = 'preview_20270101_sengyo_my_member_v1';
   var myMemberId = null;
   try { myMemberId = localStorage.getItem(MY_MEMBER_KEY); } catch(e){}
   function myMember(){
@@ -4227,6 +4274,10 @@
   }
   var sbSettingsChain = Promise.resolve();
   function sbSaveSettingsIfAdmin(){
+    if(PREVIEW){
+      if(adminVerified) sbAdminStatus('見本です。設定はお店のサーバーには保存されません。');
+      return;
+    }
     if(!SB_KEY || !adminSession || !adminVerified) return;
     var body = JSON.stringify({ id:1, payload:sbBuildSettingsPayload(), updated_at:new Date().toISOString() });
     sbSettingsChain = sbSettingsChain.then(function(){
@@ -4284,6 +4335,7 @@
     } catch(e){}
   }
   function sbLoadSettings(){
+    if(PREVIEW) return;
     if(!SB_KEY) return;
     try {
       fetch(SB_URL + '/rest/v1/sengyo_settings?id=eq.1&select=payload', { headers: sbHeaders(null) })
@@ -4294,7 +4346,7 @@
     } catch(e){ sbDeadlineUnknown = true; sbRenderSync(); }
   }
   /* ---- 管理者セッション ---- */
-  var ADMIN_KEY = 'sengyo_admin_v1';
+  var ADMIN_KEY = 'preview_20270101_sengyo_admin_v1';
   function sbSaveSession(){
     try {
       if(adminSession) localStorage.setItem(ADMIN_KEY, JSON.stringify(adminSession));
@@ -4357,6 +4409,7 @@
     document.body.setAttribute('data-admin', adminVerified ? 'verified' : 'locked');
   }
   function sbAdminToken(){
+    if(PREVIEW) return Promise.reject(new Error('Preview: server communication disabled'));
     if(!adminSession) return Promise.reject(new Error('not logged in'));
     if(adminSession.expires_at && adminSession.expires_at > Date.now()+60000) return Promise.resolve(adminSession.access_token);
     if(adminRefreshPromise) return adminRefreshPromise;
@@ -4376,11 +4429,19 @@
     return adminRefreshPromise;
   }
   function sbLoadServerCustomers(){
+    if(PREVIEW){
+      if(adminSession){
+        setAdminVerified(true);
+        renderCustomers(); renderSendMemberList();
+        sbAdminStatus('見本の管理画面です。この端末の見本データだけを表示しています。');
+      }
+      return;
+    }
     if(!SB_KEY || !adminSession) return;
     var seq = ++adminLoadSeq;
     var ownerEmail = adminSession.email;
     setAdminVerified(false);
-    sbAdminStatus('管理者の確認と注文の読み込みをしています…');
+    sbAdminStatus('見本の管理画面を表示しています…');
     sbAdminToken().then(function(token){
       return fetch(SB_URL + '/rest/v1/rpc/sengyo_is_admin', {
         method:'POST', headers:sbHeaders(token), body:'{}'
@@ -4456,6 +4517,12 @@
     });
   }
   function sbDoLogin(){
+    if(PREVIEW){
+      adminSession = {access_token:'preview-only',refresh_token:'',email:'見本',expires_at:Date.now()+3600000};
+      renderAdminLogin();
+      sbLoadServerCustomers();
+      return;
+    }
     var email = (document.getElementById('admin-email').value || '').trim();
     var pass = document.getElementById('admin-pass').value || '';
     if(!email || !pass){ sbAdminStatus('メールアドレスとパスワードを入れてください。'); return; }
@@ -4535,7 +4602,7 @@
   /* ===== お客さんへ送る（数人ずつ送る窓） =====
      今回の送信は localStorage の sengyo_send_window_v1 に1回分まとめて保存し、
      閉じて開き直しても送信済みの状態から続きを送れるようにする */
-  var SW_KEY = 'sengyo_send_window_v1';
+  var SW_KEY = 'preview_20270101_sengyo_send_window_v1';
   var swStore = { job: null, extras: [] };
   try {
     var savedSw = localStorage.getItem(SW_KEY);
@@ -4665,7 +4732,7 @@
           var openBtn = document.createElement('button');
           openBtn.type = 'button'; openBtn.className = 'sw-open-btn'; openBtn.textContent = 'メッセンジャーを開く';
           openBtn.addEventListener('click', function(){
-            try { window.open('https://www.messenger.com/', '_blank'); } catch(e){}
+            alert('これは見本です。メッセージは送信されません。');
           });
           var sentBtn = document.createElement('button');
           sentBtn.type = 'button'; sentBtn.className = 'sw-sent-btn'; sentBtn.textContent = '送った';
@@ -5022,6 +5089,25 @@
     if(!document.hidden){ renderDeadline(); renderOrderedState(); }
   });
   if(sbReadQueue().length) sbFlush();
+  (function(){
+    var banner=document.getElementById('preview-banner');
+    function size(){
+      var h=Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--preview-banner-height',h+'px');
+    }
+    size();
+    window.addEventListener('resize',size);
+    window.addEventListener('load',size);
+    if(window.ResizeObserver)new ResizeObserver(size).observe(banner);
+    var open=document.getElementById('preview-admin-open');
+    open.addEventListener('click',function(){
+      sbDoLogin();
+      open.hidden=true;
+    });
+    document.getElementById('admin-logout-btn').addEventListener('click',function(){
+      open.hidden=false;
+    });
+  })();
 })();
 </script>
 </body>

@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>お楽しみ鮮魚便｜販売者情報・プライバシーポリシー</title>
@@ -11,10 +12,11 @@
 main{max-width:800px;margin:auto;padding:16px}h1{font-size:28px;line-height:1.4}h2{font-size:24px;margin-top:32px;border-bottom:2px solid #0b2e59;padding-bottom:8px}h3{font-size:20px;margin-top:24px}
 a{color:#0b3f80}nav{display:flex;gap:10px}button,.back{min-height:48px;padding:8px 18px;border:2px solid #0b2e59;border-radius:10px;background:#fff;color:#0b2e59;font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 button[aria-pressed=true]{background:#0b2e59;color:#fff}dt{font-weight:700;margin-top:18px}dd{margin:4px 0 0;background:#fff;padding:10px 12px;border-radius:8px}ul{padding-left:24px}li{margin:8px 0}.draft{background:#fff0cc;border:2px solid #8a5500;padding:12px;border-radius:10px}
-article[hidden]{display:none}h2{scroll-margin-top:12px}
+article[hidden]{display:none}h2{scroll-margin-top:110px}
 </style>
 </head>
 <body>
+<div id="preview-banner" role="note" style="position:sticky;top:0;z-index:10000;background:#8f1010;color:white;text-align:center;padding:8px 12px;border-bottom:3px solid #ffd84d;line-height:1.35"><strong style="display:block;font-size:21px">これは見本です。注文しても、お店には届きません。</strong><span style="display:block;font-size:15px;margin-top:3px" lang="en">This is a preview. Orders will not be sent to the shop.</span></div>
 <main>
 <nav aria-label="Language / 言語"><button type="button" id="ja-btn" aria-pressed="true">日本語</button><button type="button" id="en-btn" aria-pressed="false">English</button></nav>
 <article id="ja" lang="ja" class="lang-content">
@@ -79,7 +81,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
 <script>
 (function(){
  var lang='ja';
- try{lang=localStorage.getItem('sengyo_lang_v1')||'ja';}catch(e){}
+ try{lang=localStorage.getItem('preview_20270101_sengyo_lang_v1')||'ja';}catch(e){}
  var q=new URLSearchParams(location.search).get('lang');
  if(q==='ja'||q==='en')lang=q;
  function set(l,save){
@@ -93,7 +95,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
    document.querySelectorAll('.'+k+'-anchor').forEach(function(h){h.removeAttribute('id');});
    document.querySelector('#'+l+' .'+k+'-anchor').id=k;
   });
-  if(save){try{localStorage.setItem('sengyo_lang_v1',l);}catch(e){}}
+  if(save){try{localStorage.setItem('preview_20270101_sengyo_lang_v1',l);}catch(e){}}
  }
  function jump(){
   if(location.hash==='#seller'||location.hash==='#privacy'){
@@ -103,7 +105,7 @@ article[hidden]{display:none}h2{scroll-margin-top:12px}
  set(lang,false);
  document.getElementById('ja-btn').addEventListener('click',function(){set('ja',true);jump();});
  document.getElementById('en-btn').addEventListener('click',function(){set('en',true);jump();});
- document.querySelectorAll('.back').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('sengyo_lang_v1',lang);}catch(e){}});});
+ document.querySelectorAll('.back').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('preview_20270101_sengyo_lang_v1',lang);}catch(e){}});});
  window.addEventListener('hashchange',jump);
  jump();
 })();
