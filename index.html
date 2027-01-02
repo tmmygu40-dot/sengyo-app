@@ -1479,9 +1479,8 @@
     <p class="lead">写真は全部ここに置いてあります。見ているだけでは消えません。<b>「写真を変える」から撮って追加した写真もここに入り、このブラウザに保存されるので、画面を開き直しても残ります。</b>消す時は、必ず「本当に消しますか」の確認が出ます。</p>
     <div class="pick-tabs" role="group" aria-label="写真の種類の切り替え">
       <button type="button" data-pick-filter="all" aria-pressed="true">全部</button>
-      <button type="button" data-pick-filter="sakana" aria-pressed="false">魚（49枚）</button>
+      <button type="button" data-pick-filter="sakana" aria-pressed="false">魚（48枚）</button>
       <button type="button" data-pick-filter="yasai" aria-pressed="false">野菜（30枚）</button>
-      <button type="button" data-pick-filter="tokubetsu" aria-pressed="false">追加（8枚）</button>
       <button type="button" data-pick-filter="custom" aria-pressed="false">追加した写真</button>
     </div>
     <div id="pick-groups"></div>
@@ -4267,21 +4266,21 @@ window.addEventListener('error', function(ev){
   document.getElementById('c-deliver').addEventListener('input', function(){ renderShip(); });
   renderShip();
 
-  /* ---- 写真えらび：全88枚の一覧 ----
+  /* ---- 写真えらび：全78枚の一覧 ----
      差し替え方法：assets フォルダの同じ名前の写真ファイル（例 assets/sakana-01.jpg）を
      新しい写真で上書きするだけです。名前を変えたい時は、下の名前リストを直してください。
      対応は ~/workspace/sengyo-photos/番号対応表.md を参照。 */
   var PICK_SAKANA = [
-    "ハタ","鯛（フエダイ）","インドマグロ","車海老・コバンアジ","サワラ",
-    null,"アサリ","アサリ","ブリ","カツオ（マグロ）",
-    "とれた鮮魚","お刺身にした鮮魚","サワラ・石持・ひらめ","芝海老","お刺身にした鮮魚",
+    "ハタ","鯛（フエダイ）","インドマグロ","コバンアジ","サワラ",
+    null,"アサリ","アサリ",null,"カツオ（マグロ）",
+    "獲れた鮮魚（1）","獲れた鮮魚（2）","獲れた鮮魚（3）","芝海老","お刺身にした鮮魚",
     "車海老","太刀魚","大タコ","イカ","今日の鮮魚",
     "キス","マグロ","マグロ・太刀魚","今日の鮮魚","今日の鮮魚",
-    "今日の鮮魚","今日の鮮魚","今日の鮮魚","本日の鮮魚","今日の鮮魚",
-    "マグロ柵・切り落とし","今日の鮮魚","今日の鮮魚","今日の鮮魚","今日の鮮魚",
-    "生き〆イカ","今日の鮮魚","今日の鮮魚","今日の鮮魚","今日の鮮魚",
-    "今日の鮮魚","今日の鮮魚","今日の鮮魚","カニ","カツオ（真空パック）","イカ",
-    "カツオ（マグロ）","お刺身にした鮮魚","カツオ（スマ）","スズキ・太刀魚"
+    "タコ","鯛","イカ","獲れた鮮魚（5）","獲れた鮮魚（6）",
+    "マグロ柵・切り落とし","獲れた鮮魚（7）","パックエビ","獲れた鮮魚（8）","獲れた鮮魚（9）",
+    "生き〆イカ","獲れた鮮魚（10）","獲れた鮮魚（11）","獲れた鮮魚（12）","エビ",
+    "エビ","獲れた鮮魚（13）","獲れた鮮魚（14）","カニ","カツオ（真空パック）","イカ",
+    "カツオ（マグロ）","お魚加工品","獲れた鮮魚（15）","獲れた鮮魚（16）"
   ];
   var PICK_YASAI = [
     "大根・人参・里芋","ミツバ・京茄子・パパイヤ","ミツバ・ネギ・アスパラ","日本きゅうり","ごぼう・山山葵・胡瓜",
@@ -4291,13 +4290,9 @@ window.addEventListener('error', function(ev){
     "茄子・ごぼう・ワサビ・紫蘇","畑から取った今日の野菜","人参","山芋みたいな奴","空芯菜",
     "日本里芋（大量）","大根","オカブ","ツルムラサキ","ミツバ（魚のお客様へサービス）"
   ];
-  var PICK_TOKUBETSU = [
-    "ミツバ卵焼","茗荷","茗荷（芽）","さくらんぼ（アセロラ）","さくらんぼ（アセロラ）","さくらんぼ（アセロラ）","ラズベリー","アジの開き（赤アジの干物）"
-  ];
   var PICK_GROUPS = [
-    { key:"sakana", title:"魚の写真（49枚）", prefix:"魚", file:"sakana", names:PICK_SAKANA },
-    { key:"yasai", title:"野菜の写真（30枚）", prefix:"野菜", file:"yasai", names:PICK_YASAI },
-    { key:"tokubetsu", title:"追加の写真（8枚）", prefix:"追加", file:"tokubetsu", names:PICK_TOKUBETSU }
+    { key:"sakana", title:"魚の写真（48枚）", prefix:"魚", file:"sakana", names:PICK_SAKANA },
+    { key:"yasai", title:"野菜の写真（30枚）", prefix:"野菜", file:"yasai", names:PICK_YASAI }
   ];
   var pickGroupsEl = document.getElementById('pick-groups');
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
@@ -4351,7 +4346,7 @@ window.addEventListener('error', function(ev){
       }
       if(filter === 'custom') return;
     }
-    /* 通し番号は、表示されている写真に上から順に振る：魚（1〜49）→野菜（50〜79）→追加（80〜87）。
+    /* 通し番号は、表示されている写真に上から順に振る：魚（1〜48）→野菜（49〜78）。
        削除ずみ（null）の枠は番号を数えないので欠番は出ない（絞り込み表示でも番号は変わらない）。
        写真ファイル名（例：sakana-07）は読み込み専用で、番号とは別にそのまま使う */
     var runNo = 0;
