@@ -109,6 +109,7 @@
   var updatedEl = document.getElementById('updated');
   var snapshot = null;
   var monthSel = '';
+  var viewKey = '';
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
@@ -213,6 +214,7 @@
       html += '</div>';
       html += '<p class="line">' + esc(fmtWhen(o)) + (o.no ? '　注文番号：' + esc(o.no) : '') + '</p>';
       if(o.detail) html += '<p class="line">' + esc(o.detail) + '</p>';
+      if(o.contact) html += '<p class="line">連絡先：' + esc(o.contact) + '</p>';
       html += '<p class="line"><span class="total">$' + (Number(o.total) || 0) + '</span>' +
         (o.pay ? '　支払い：' + esc(o.pay) : '') +
         (o.campaign ? '<br />営業：' + esc(o.campaign) : '') + '</p>';
@@ -223,7 +225,9 @@
       box.addEventListener('change', function(){ toggleShipped(o, box); });
       listEl.appendChild(card);
     });
-    if(snapshot && snapshot.updatedAt){
+    if(snapshot && snapshot.live){
+      updatedEl.textContent = 'いま読み込んだ、いちばん新しい状態です。';
+    } else if(snapshot && snapshot.updatedAt){
       var u = new Date(snapshot.updatedAt);
       if(!isNaN(u.getTime())){
         updatedEl.textContent = 'この一覧は ' + u.getFullYear() + '年' + (u.getMonth() + 1) + '月' + u.getDate() + '日 ' +
@@ -253,7 +257,15 @@
       local[o.no] = { s: checked, t: Date.now() };
       writeLocal(local);
       if(box) box.disabled = false;
-      render();
+      if(snapshot && snapshot.live){
+        /* 最新表示の時は、サーバーの状態を取り直して出す */
+        loadLive(viewKey).then(function(arr){
+          if(arr){ snapshot.orders = arr; snapshot.updatedAt = new Date().toISOString(); }
+          render();
+        });
+      } else {
+        render();
+      }
     }).catch(function(){
       if(box){ box.checked = !checked; box.disabled = false; }
       statusEl.className = 'msg err';
@@ -368,12 +380,40 @@
       if(panel) panel.classList.remove('open');
     });
   })();
+  /* 最新の注文を直接読む（Supabase の関数 sengyo_masa_orders）。
+     関数がまだ入っていない・合言葉が違う時は null を返し、写しの読み込みに切り替える */
+  function loadLive(key){
+    if(!key) return Promise.resolve(null);
+    return fetch(SB_URL + '/rest/v1/rpc/sengyo_masa_orders', {
+      method: 'POST',
+      headers: headers(null),
+      body: JSON.stringify({ p_key: key })
+    }).then(function(res){
+      if(!res || !res.ok) throw new Error('rpc failed');
+      return res.json();
+    }).then(function(data){
+      return Array.isArray(data) ? data : null;
+    }).catch(function(){ return null; });
+  }
   function load(){
     var key = new URLSearchParams(location.search).get('k') || '';
+    viewKey = key;
     statusEl.className = 'msg';
     statusEl.textContent = '注文を読み込んでいます…';
     statusEl.style.display = 'block';
     boardEl.style.display = 'none';
+    loadLive(key).then(function(liveOrders){
+      if(liveOrders){
+        snapshot = { viewKey: key, updatedAt: new Date().toISOString(), orders: liveOrders, live: true };
+        statusEl.style.display = 'none';
+        boardEl.style.display = 'block';
+        render();
+        return;
+      }
+      loadSnapshot(key);
+    });
+  }
+  function loadSnapshot(key){
     fetch(SB_URL + '/rest/v1/sengyo_settings?id=eq.2&select=payload', { headers: headers(null) })
       .then(function(res){ if(!res || !res.ok) throw new Error('load failed'); return res.json(); })
       .then(function(rows){

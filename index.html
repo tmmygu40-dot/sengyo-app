@@ -756,6 +756,9 @@
   .masa-link-row{display:flex; gap:8px; margin-top:10px}
   .masa-link-row input{flex:1 1 auto; padding:11px 12px; font-size:14.5px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:50px}
   .masa-link-row button{flex:0 0 auto; min-height:50px; padding:8px 18px; border:none; border-radius:10px; background:var(--sea); color:#fff; font-size:16px; font-weight:900}
+  .notify-box{margin-top:16px; border-top:1.5px dashed var(--line); padding-top:12px}
+  .notify-box label{display:block; font-weight:900; font-size:16px; margin:10px 0 4px}
+  .notify-box input{width:100%; padding:11px 12px; font-size:16px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:50px}
   .ship-targets{background:var(--surface2); border-radius:12px; padding:12px 14px; font-size:17.5px; font-weight:700; margin:14px 0 0; overflow-wrap:break-word}
   .ship-targets b{color:var(--accent)}
   #c-deliver{font-size:20px; font-weight:900; min-height:60px}
@@ -1424,6 +1427,14 @@
           <button type="button" id="masa-link-copy">コピー</button>
         </div>
         <p class="note-small" id="masa-link-note" style="margin-top:8px">リンクは、管理画面にログインして注文を読み込んだ時に作られます。</p>
+        <div class="notify-box">
+          <h3>新しい注文の知らせ（メール）</h3>
+          <p>新しい注文が入ったら、下のアドレスへメールで知らせます。まささんの分は、アドレスが分かったら入れてください（空らんのままだと送りません）。入れた内容は、お店の設定を保存した時に一緒に保存されます。</p>
+          <label for="notify-owner">兄貴のメールアドレス</label>
+          <input type="text" id="notify-owner" value="tmmygu40@gmail.com" autocomplete="off" />
+          <label for="notify-masa">まささんのメールアドレス</label>
+          <input type="text" id="notify-masa" value="" placeholder="分かったら、ここに入れてください" autocomplete="off" />
+        </div>
       </div>
     </div>
   </section>
@@ -4750,6 +4761,14 @@ window.addEventListener('error', function(ev){
         m[mk] = document.getElementById('c-month').value.trim() || '今月はこれです';
         return m;
       })(),
+      notify: (function(){
+        var oEl = document.getElementById('notify-owner');
+        var mEl = document.getElementById('notify-masa');
+        return {
+          owner: oEl ? oEl.value.trim() : 'tmmygu40@gmail.com',
+          masa: mEl ? mEl.value.trim() : ''
+        };
+      })(),
       stock: STOCK.map(function(f){ return { name: f.name, note: f.note || '', img: f.img || '' }; }),
       extras: EXTRA.map(function(it){ return { name: it.name, desc: it.desc || '', img: it.img || '', unitKg: unitKg(it), unitPrice: unitPrice(it), unit: unitLabel(it), group: it.group || '' }; })
     };
@@ -4792,6 +4811,12 @@ window.addEventListener('error', function(ev){
       if(typeof payload.deliver === 'string'){ var dEl = document.getElementById('c-deliver'); if(dEl) dEl.value = payload.deliver; }
       if(typeof payload.deadline === 'string' && deadlineInput) deadlineInput.value = payload.deadline;
       if(payload.campaigns && typeof payload.campaigns === 'object'){ try { CAMPAIGNS = payload.campaigns; } catch(e){} }
+      if(payload.notify && typeof payload.notify === 'object'){
+        var noEl = document.getElementById('notify-owner');
+        var nmEl = document.getElementById('notify-masa');
+        if(noEl && typeof payload.notify.owner === 'string' && payload.notify.owner) noEl.value = payload.notify.owner;
+        if(nmEl && typeof payload.notify.masa === 'string') nmEl.value = payload.notify.masa;
+      }
       var rate = parseInt(payload.rate, 10);
       if(rate && rate > 0){ USD_MMK = rate; if(rateInput) rateInput.value = String(rate); }
       if(Array.isArray(payload.stock)){
@@ -5083,8 +5108,10 @@ window.addEventListener('error', function(ev){
 
   /* ===== 注文の一覧（管理画面の先頭）・注文を足す・まささん用の写し =====
      営業（その時の「今月の内容」）は、注文が入った時点の月＋見出しで記録する。
-     まささん用の写しは、公開読み取りできる設定の置き場（sengyo_settings の id=2）に
-     管理者のログイン時に書き出す。まささんの「発送済み」の印は、注文テーブルへ
+     まささん用の画面（masa-orders.html）は、Supabase の関数 sengyo_masa_orders が
+     入っていれば、開くたびに最新の注文を直接読む。その関数がまだ無い間は、
+     公開読み取りできる設定の置き場（sengyo_settings の id=2）に管理者のログイン時に
+     書き出す「写し」で動く（予備）。まささんの「発送済み」の印は、注文テーブルへ
      末尾 -SHIP / -UNSHIP の「印の行」を追加する形で保存し、管理側の読み込みで取り出す */
   var CAMPAIGNS = {};        /* 'YYYY-MM' -> その月の今月の内容の名前 */
   var shipMarkers = {};      /* 注文番号 -> true/false（まささんの発送済みの印・サーバー読み込み時） */
@@ -5313,7 +5340,7 @@ window.addEventListener('error', function(ev){
     var snap = (typeof masaSnapshot !== 'undefined' && masaSnapshot) ? masaSnapshot : null;
     if(snap && snap.viewKey){
       input.value = masaPageUrl() + '?k=' + snap.viewKey;
-      if(note) note.textContent = 'このリンクをまささんに送ってください。注文の写しは、管理画面を開くたびに新しい状態に更新されます。';
+      if(note) note.textContent = 'このリンクをまささんに送ってください。まささんの画面は、開くたびにいちばん新しい注文が出ます。';
     } else {
       input.value = '';
       if(note) note.textContent = 'リンクは、管理画面にログインして注文を読み込んだ時に作られます。';
