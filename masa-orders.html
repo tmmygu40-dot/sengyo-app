@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>注文リスト（まささん用）｜お楽しみ鮮魚便</title>
+<style>
+  :root{ --sea:#0b5fa5; --ink:#12303f; --ink2:#47626f; --line:#c9d9e0; --bg:#eef6fa; --surface:#ffffff; --surface2:#e8f1f5; --ok:#178a4c; --accent:#c22f1d; --radius:16px; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); padding:16px 12px 40px; }
+  main{ max-width:640px; margin:0 auto; }
+  h1{ font-size:24px; font-weight:900; margin:4px 0 6px; line-height:1.35; }
+  .lead{ font-size:16.5px; color:var(--ink2); line-height:1.6; margin:0 0 14px; }
+  .box{ background:var(--surface); border:3px solid var(--sea); border-top:10px solid #d92323; border-radius:var(--radius); padding:18px 16px; }
+  .month-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+  .month-row label{ font-weight:900; font-size:17px; }
+  .month-row select{ flex:1 1 220px; padding:11px 12px; font-size:17px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); min-height:50px; }
+  .summary{ margin:10px 0 0; font-size:18px; font-weight:900; }
+  .summary b{ color:var(--sea); font-size:20px; }
+  .unshipped{ margin:0 0 12px; font-size:20px; font-weight:900; background:#fdf3d7; border:2px solid #d9a400; border-radius:12px; padding:12px 14px; line-height:1.5; }
+  .unshipped b{ color:var(--accent); font-size:23px; }
+  .unshipped.done{ background:#e3f4ea; border-color:var(--ok); }
+  .unshipped.done b{ color:var(--ok); }
+  .list{ display:grid; gap:10px; margin-top:12px; }
+  .card{ background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .card .head{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+  .card .name{ font-size:20px; font-weight:900; }
+  .badge{ display:inline-block; font-size:15px; font-weight:900; padding:3px 12px; border-radius:999px; }
+  .badge.shipped{ background:#e3f4ea; color:var(--ok); }
+  .badge.waiting{ background:var(--surface2); color:var(--ink2); }
+  .badge.manual{ background:#fdf3d7; color:#7a5b00; }
+  .card .line{ margin:4px 0 0; font-size:16.5px; color:var(--ink2); overflow-wrap:break-word; line-height:1.55; }
+  .card .line b{ color:var(--sea); }
+  .card .total{ font-size:19px; font-weight:900; color:var(--ink); }
+  .ship-row{ margin-top:10px; border-top:1.5px dashed var(--line); padding-top:10px; }
+  .ship-check{ display:flex; align-items:center; gap:12px; font-size:18px; font-weight:900; cursor:pointer; min-height:54px; }
+  .ship-check input{ width:30px; height:30px; transform:scale(1.15); accent-color:var(--ok); flex:0 0 auto; }
+  .ship-note{ margin:4px 0 0; font-size:14.5px; color:var(--ink2); }
+  .msg{ font-size:17px; font-weight:900; line-height:1.6; }
+  .msg.err{ color:var(--accent); }
+  .reload-btn{ width:100%; margin-top:16px; min-height:54px; border:2px solid var(--sea); border-radius:12px; background:var(--surface); color:var(--sea); font-size:17px; font-weight:900; }
+  .send-note{ display:none; margin:12px 0 0; font-size:16px; font-weight:900; color:var(--ok); line-height:1.55; }
+  .send-panel{ display:none; margin-top:14px; background:var(--surface2); border-radius:12px; padding:14px; }
+  .send-panel.open{ display:block; }
+  .send-panel h3{ margin:0 0 6px; font-size:18px; font-weight:900; }
+  .send-panel pre{ white-space:pre-wrap; overflow-wrap:break-word; font-family:inherit; font-size:16px; line-height:1.6; background:var(--surface); border:1.5px solid var(--line); border-radius:10px; padding:12px; margin:0 0 10px; }
+  .send-panel button{ width:100%; min-height:54px; border-radius:12px; font-size:16.5px; font-weight:900; padding:10px; }
+  .send-panel .go{ border:none; background:var(--sea); color:#fff; }
+  .send-panel .cp{ margin-top:8px; border:2px solid var(--sea); background:var(--surface); color:var(--sea); }
+  .send-panel .cl{ margin-top:8px; border:2px solid var(--line); background:var(--surface); color:var(--ink2); }
+  .confirm-overlay{ position:fixed; inset:0; z-index:80; background:rgba(10,30,40,.62); display:flex; align-items:flex-start; justify-content:center; padding:18px; overflow-y:auto; }
+  .confirm-overlay[hidden]{ display:none !important; }
+  .confirm-box{ background:var(--surface); color:var(--ink); border-radius:18px; padding:18px 16px; width:100%; max-width:440px; margin:auto 0; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+  .confirm-box h3{ margin:0 0 8px; font-size:22px; font-weight:900; line-height:1.35; }
+  .confirm-box p{ margin:0; font-size:17px; line-height:1.65; color:var(--ink2); overflow-wrap:break-word; }
+  .confirm-ok{ width:100%; margin-top:16px; min-height:62px; border-radius:14px; border:none; background:var(--ok); color:#fff; font-size:18px; font-weight:900; }
+  .confirm-cancel{ width:100%; margin-top:10px; min-height:56px; border-radius:14px; border:2px solid var(--sea); background:var(--surface); color:var(--sea); font-size:17px; font-weight:900; }
+  .updated{ margin:10px 0 0; font-size:14.5px; color:var(--ink2); text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>お楽しみ鮮魚便　注文リスト</h1>
+  <p class="lead">まささん用の画面です。注文の一覧を見るだけの画面で、内容の変更や削除はできません。<b>発送したら、その注文の「発送済み」にチェックを付けてください。</b>チェックを付けると確認が出て、OKすると<b>お客さんへの「発送しました」の連絡を送る画面</b>が開きます（お店の人が間に入らなくて大丈夫です）。</p>
+  <div class="box">
+    <p class="msg" id="status">注文を読み込んでいます…</p>
+    <div id="board" style="display:none">
+      <p class="unshipped" id="unshipped">まだ発送していない注文：0件</p>
+      <div class="month-row">
+        <label for="month">営業（月）を選ぶ</label>
+        <select id="month"></select>
+      </div>
+      <p class="summary" id="summary"></p>
+      <div class="list" id="list"></div>
+      <p class="lead" id="empty" style="display:none; margin-top:12px">この営業の注文はまだありません。</p>
+      <button type="button" class="reload-btn" id="reload">最新の状態に更新する</button>
+      <p class="updated" id="updated"></p>
+      <p class="send-note" id="send-note" role="status"></p>
+      <div class="send-panel" id="ship-send-panel">
+        <h3>発送の連絡（送る文面）</h3>
+        <pre id="ship-send-text"></pre>
+        <button type="button" class="go" id="ship-send-go">この文を送る（送る画面を開く）</button>
+        <button type="button" class="cp" id="ship-send-copy">文面をコピーする</button>
+        <button type="button" class="cl" id="ship-send-close">閉じる</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="confirm-overlay" id="ship-confirm" hidden>
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="ship-confirm-title">
+    <h3 id="ship-confirm-title">発送の連絡を送りますか</h3>
+    <p id="ship-confirm-msg"></p>
+    <button type="button" class="confirm-ok" id="ship-confirm-ok">送る</button>
+    <button type="button" class="confirm-cancel" id="ship-confirm-cancel">やめる</button>
+  </div>
+</div>
+<script>
+(function(){
+  var SB_URL = 'https://ydeohqaqzqbpzlapfmvt.supabase.co';
+  var SB_KEY = 'sb_publishable_7iOil2HmNFPZDn8cFJtjLg_evJAK3_H';
+  var LOCAL_KEY = 'masa_ship_local_v1';
+  var statusEl = document.getElementById('status');
+  var boardEl = document.getElementById('board');
+  var listEl = document.getElementById('list');
+  var selEl = document.getElementById('month');
+  var summaryEl = document.getElementById('summary');
+  var emptyEl = document.getElementById('empty');
+  var updatedEl = document.getElementById('updated');
+  var snapshot = null;
+  var monthSel = '';
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
+    });
+  }
+  function uuid(){
+    if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){
+      var r = Math.random() * 16 | 0;
+      return (ch === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+  function headers(extra){
+    var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+    if(extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+    return h;
+  }
+  function readLocal(){
+    try { var v = JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; }
+    catch(e){ return {}; }
+  }
+  function writeLocal(map){
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(map)); } catch(e){}
+  }
+  /* 発送済みの状態：写しの状態を基本に、この端末で付けた新しいチェックを重ねる */
+  function shippedOf(o){
+    var local = readLocal();
+    var rec = local[o.no];
+    var snapTime = snapshot && snapshot.updatedAt ? Date.parse(snapshot.updatedAt) : 0;
+    if(rec && rec.t && (!snapTime || rec.t > snapTime)) return !!rec.s;
+    return !!o.shipped;
+  }
+  function fmtWhen(o){
+    var d = o.dt ? new Date(o.dt) : null;
+    if(d && !isNaN(d.getTime())){
+      return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' +
+        ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    }
+    if(o.date){
+      var p = String(o.date).split('-');
+      if(p.length === 3) return (parseInt(p[0], 10) || 0) + '年' + (parseInt(p[1], 10) || 0) + '月' + (parseInt(p[2], 10) || 0) + '日';
+      return String(o.date);
+    }
+    return '';
+  }
+  function render(){
+    var orders = (snapshot && Array.isArray(snapshot.orders)) ? snapshot.orders.slice() : [];
+    orders.sort(function(a, b){
+      var ka = a.dt || a.date || '', kb = b.dt || b.date || '';
+      return ka < kb ? 1 : (ka > kb ? -1 : 0);
+    });
+    var months = [];
+    var campByMonth = {};
+    orders.forEach(function(o){
+      var mk = o.month || String(o.date || '').slice(0, 7);
+      if(mk && months.indexOf(mk) < 0) months.push(mk);
+      if(mk && !campByMonth[mk] && o.campaign) campByMonth[mk] = o.campaign;
+    });
+    months.sort(); months.reverse();
+    if(!months.length){
+      var now = new Date();
+      months = [now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2)];
+    }
+    if(months.indexOf(monthSel) < 0) monthSel = months[0];
+    selEl.innerHTML = '';
+    months.forEach(function(mk){
+      var opt = document.createElement('option');
+      opt.value = mk;
+      var p = mk.split('-');
+      var label = (campByMonth[mk]) || ((parseInt(p[0], 10) || 0) + '年' + (parseInt(p[1], 10) || 0) + '月');
+      opt.textContent = label;
+      selEl.appendChild(opt);
+    });
+    selEl.value = monthSel;
+    var unEl = document.getElementById('unshipped');
+    if(unEl){
+      var unAll = orders.filter(function(o){ return !shippedOf(o) && o.status !== 'お届け済み'; }).length;
+      unEl.className = 'unshipped' + (unAll ? '' : ' done');
+      unEl.innerHTML = unAll
+        ? 'まだ発送していない注文：<b>' + unAll + '件</b>（全部の月）'
+        : '発送していない注文はありません';
+    }
+    var mine = orders.filter(function(o){ return (o.month || String(o.date || '').slice(0, 7)) === monthSel; });
+    var sum = mine.reduce(function(s, o){ return s + (Number(o.total) || 0); }, 0);
+    var unMine = mine.filter(function(o){ return !shippedOf(o) && o.status !== 'お届け済み'; }).length;
+    summaryEl.innerHTML = mine.length
+      ? 'この営業の注文は <b>' + mine.length + '件</b>　／　合計 <b>$' + sum + '</b>　／　まだ発送していない <b>' + unMine + '件</b>'
+      : 'まだ注文がありません。';
+    emptyEl.style.display = mine.length ? 'none' : 'block';
+    listEl.innerHTML = '';
+    mine.forEach(function(o){
+      var shipped = shippedOf(o);
+      var card = document.createElement('article');
+      card.className = 'card';
+      var statusText = o.status === 'お届け済み' ? 'お届け済み' : (shipped ? '発送済み' : (o.status || '注文を受けた'));
+      var html = '<div class="head"><span class="name">' + esc(o.name || '名前なし') + '</span>' +
+        '<span class="badge ' + ((statusText === '発送済み' || statusText === 'お届け済み') ? 'shipped' : 'waiting') + '">' + esc(statusText) + '</span>';
+      if(String(o.detail || '').indexOf('メッセンジャーで受けた注文') >= 0){
+        html += '<span class="badge manual">メッセンジャー注文</span>';
+      }
+      html += '</div>';
+      html += '<p class="line">' + esc(fmtWhen(o)) + (o.no ? '　注文番号：' + esc(o.no) : '') + '</p>';
+      if(o.detail) html += '<p class="line">' + esc(o.detail) + '</p>';
+      html += '<p class="line"><span class="total">$' + (Number(o.total) || 0) + '</span>' +
+        (o.pay ? '　支払い：' + esc(o.pay) : '') +
+        (o.campaign ? '<br />営業：' + esc(o.campaign) : '') + '</p>';
+      html += '<div class="ship-row"><label class="ship-check"><input type="checkbox" ' + (shipped ? 'checked' : '') + ' /> 発送済み</label>' +
+        '<p class="ship-note">発送したらチェックを付けてください。確認が出て、OKするとお客さんへの発送連絡を送る画面が開きます。</p></div>';
+      card.innerHTML = html;
+      var box = card.querySelector('.ship-check input');
+      box.addEventListener('change', function(){ toggleShipped(o, box); });
+      listEl.appendChild(card);
+    });
+    if(snapshot && snapshot.updatedAt){
+      var u = new Date(snapshot.updatedAt);
+      if(!isNaN(u.getTime())){
+        updatedEl.textContent = 'この一覧は ' + u.getFullYear() + '年' + (u.getMonth() + 1) + '月' + u.getDate() + '日 ' +
+          ('0' + u.getHours()).slice(-2) + ':' + ('0' + u.getMinutes()).slice(-2) + ' 時点の状態です。';
+      }
+    }
+  }
+  function saveShipMarker(o, checked, box){
+    var body = {
+      id: uuid(),
+      member_name: o.name || '',
+      order_no: o.no + (checked ? '-SHIP' : '-UNSHIP'),
+      sets: 0,
+      addons: [],
+      total_usd: 0,
+      detail: checked ? '発送済みの印（まささん用画面から）' : '発送済みを取り消した印（まささん用画面から）',
+      note: ''
+    };
+    if(o.member_id) body.member_id = o.member_id;
+    return fetch(SB_URL + '/rest/v1/sengyo_orders', {
+      method: 'POST',
+      headers: headers({ 'Prefer': 'return=minimal' }),
+      body: JSON.stringify(body)
+    }).then(function(res){
+      if(!res || !res.ok) throw new Error('save failed');
+      var local = readLocal();
+      local[o.no] = { s: checked, t: Date.now() };
+      writeLocal(local);
+      if(box) box.disabled = false;
+      render();
+    }).catch(function(){
+      if(box){ box.checked = !checked; box.disabled = false; }
+      statusEl.className = 'msg err';
+      statusEl.textContent = 'チェックを保存できませんでした。通信の状態を確認して、もう一度押してください。';
+      statusEl.style.display = 'block';
+    });
+  }
+  /* 発送の連絡：送る文を作り、送る画面（共有）を開く。共有が使えない時は
+     文面をコピーして Messenger を開く（本体アプリの「送る」と同じやり方） */
+  var currentSendText = '';
+  function shipMessageText(o){
+    return '【お楽しみ鮮魚便】\n' +
+      (o.name || '') + 'さん、ご注文の品を発送しました。\n' +
+      '注文番号：' + o.no + '\n' +
+      (o.detail ? '内容：' + o.detail + '\n' : '') +
+      '合計：$' + (Number(o.total) || 0) + '\n' +
+      'お届けまで、しばらくお待ちください。';
+  }
+  function setSendNote(t){
+    var note = document.getElementById('send-note');
+    if(note){ note.textContent = t; note.style.display = t ? 'block' : 'none'; }
+  }
+  function copyTextFallback(text, done){
+    function ok(){ if(done) done(true); }
+    function fb(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var res = false;
+      try { res = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      if(done) done(res);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, fb);
+    } else { fb(); }
+  }
+  function openSendScreen(text){
+    if(navigator.share){
+      navigator.share({ title: 'お楽しみ鮮魚便', text: text }).then(function(){
+        setSendNote('送る画面を開きました。お客さんを選んで送ってください。');
+      }, function(err){
+        if(err && err.name === 'AbortError'){ setSendNote(''); return; }
+        copyAndOpenMessenger(text);
+      });
+      return;
+    }
+    copyAndOpenMessenger(text);
+  }
+  function copyAndOpenMessenger(text){
+    copyTextFallback(text, function(copied){
+      try { window.open('https://www.messenger.com/', '_blank'); } catch(e){}
+      setSendNote(copied
+        ? '文面をコピーしました。開いたMessengerでお客さんを選んで、貼って送ってください。'
+        : '文面は下のパネルに出ています。コピーしてMessengerで送ってください。');
+    });
+  }
+  /* 「発送済み」にチェック → 確認を出して、OKなら印の保存＋発送連絡の送信へ */
+  var pendingShip = null;
+  function toggleShipped(o, box){
+    if(!box.checked){
+      box.disabled = true;
+      saveShipMarker(o, false, box);
+      return;
+    }
+    pendingShip = { order: o, box: box };
+    var msg = document.getElementById('ship-confirm-msg');
+    if(msg){
+      msg.textContent = (o.name || '名前なし') + 'さんへ『発送しました』と送っていいですか。' +
+        'OKすると、発送済みの印が付き、そのままお客さんへ送る画面が開きます。' +
+        '（注文番号：' + o.no + '／合計 $' + (Number(o.total) || 0) + '）';
+    }
+    var overlay = document.getElementById('ship-confirm');
+    if(overlay) overlay.hidden = false;
+  }
+  (function initShipConfirm(){
+    var overlay = document.getElementById('ship-confirm');
+    var okBtn = document.getElementById('ship-confirm-ok');
+    var cancelBtn = document.getElementById('ship-confirm-cancel');
+    if(cancelBtn) cancelBtn.addEventListener('click', function(){
+      if(overlay) overlay.hidden = true;
+      if(pendingShip && pendingShip.box) pendingShip.box.checked = false;
+      pendingShip = null;
+    });
+    if(okBtn) okBtn.addEventListener('click', function(){
+      if(overlay) overlay.hidden = true;
+      if(!pendingShip) return;
+      var o = pendingShip.order, box = pendingShip.box;
+      pendingShip = null;
+      if(box) box.disabled = true;
+      /* 送る文をパネルに出し（予備）、そのまま送る画面を開く。印の保存も並行して行う */
+      currentSendText = shipMessageText(o);
+      var panel = document.getElementById('ship-send-panel');
+      var pre = document.getElementById('ship-send-text');
+      if(pre) pre.textContent = currentSendText;
+      if(panel) panel.classList.add('open');
+      openSendScreen(currentSendText);
+      saveShipMarker(o, true, box);
+    });
+    var goBtn = document.getElementById('ship-send-go');
+    if(goBtn) goBtn.addEventListener('click', function(){ if(currentSendText) openSendScreen(currentSendText); });
+    var cpBtn = document.getElementById('ship-send-copy');
+    if(cpBtn) cpBtn.addEventListener('click', function(){
+      if(!currentSendText) return;
+      copyTextFallback(currentSendText, function(copied){
+        setSendNote(copied ? '文面をコピーしました。Messengerでお客さんに貼って送ってください。' : 'コピーできませんでした。文面を長押ししてコピーしてください。');
+      });
+    });
+    var clBtn = document.getElementById('ship-send-close');
+    if(clBtn) clBtn.addEventListener('click', function(){
+      var panel = document.getElementById('ship-send-panel');
+      if(panel) panel.classList.remove('open');
+    });
+  })();
+  function load(){
+    var key = new URLSearchParams(location.search).get('k') || '';
+    statusEl.className = 'msg';
+    statusEl.textContent = '注文を読み込んでいます…';
+    statusEl.style.display = 'block';
+    boardEl.style.display = 'none';
+    fetch(SB_URL + '/rest/v1/sengyo_settings?id=eq.2&select=payload', { headers: headers(null) })
+      .then(function(res){ if(!res || !res.ok) throw new Error('load failed'); return res.json(); })
+      .then(function(rows){
+        var payload = (rows && rows.length && rows[0]) ? rows[0].payload : null;
+        if(!payload || !payload.viewKey){
+          statusEl.className = 'msg err';
+          statusEl.textContent = '注文リストはまだ用意できていません。お店の管理画面で準備ができたら、このリンクで見られます。';
+          return;
+        }
+        if(!key || key !== payload.viewKey){
+          statusEl.className = 'msg err';
+          statusEl.textContent = 'このリンクでは開けません。お店から送られたリンクを、そのまま開いてください。';
+          return;
+        }
+        snapshot = payload;
+        statusEl.style.display = 'none';
+        boardEl.style.display = 'block';
+        render();
+      })
+      .catch(function(){
+        statusEl.className = 'msg err';
+        statusEl.textContent = '注文を読み込めませんでした。通信の状態を確認して、開き直してください。';
+      });
+  }
+  selEl.addEventListener('change', function(){ monthSel = selEl.value; render(); });
+  document.getElementById('reload').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

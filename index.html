@@ -712,6 +712,50 @@
   .orderer-card .o-badge.no{background:var(--surface2); color:var(--ink2)}
   .orderer-card .o-detail{margin:4px 0 0; font-size:16.5px; color:var(--ink2); overflow-wrap:break-word}
   .orderer-card .o-detail b{color:var(--sea)}
+  /* ---------- 注文の一覧（管理画面を開いてすぐ見る場所＋注文を足す＋まささん用リンク） ---------- */
+  .orders-box{background:var(--surface); border:3px solid var(--sea); border-top:10px solid #d92323; border-radius:var(--radius); padding:20px; min-width:0; overflow:hidden}
+  @media (max-width:520px){ .orders-box{padding:16px 12px} }
+  .ob-month-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:6px}
+  .ob-month-row label{font-weight:900; font-size:17px}
+  .ob-month-row select{flex:1 1 220px; padding:11px 12px; font-size:17px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); min-height:50px}
+  .ob-summary{margin:10px 0 0; font-size:18px; font-weight:900}
+  .ob-summary b{color:var(--sea); font-size:20px}
+  .ob-unshipped{margin:0 0 12px; font-size:20px; font-weight:900; background:#fdf3d7; border:2px solid var(--gold); border-radius:12px; padding:12px 14px; line-height:1.5}
+  .ob-unshipped b{color:var(--accent); font-size:23px}
+  .ob-unshipped.done{background:#e3f4ea; border-color:var(--ok)}
+  .ob-unshipped.done b{color:var(--ok)}
+  .ob-new{display:none; margin:0 0 12px; background:#fdeceb; border:2.5px solid var(--accent); border-radius:12px; padding:12px 14px}
+  .ob-new.show{display:block}
+  .ob-new p{margin:0; font-size:19px; font-weight:900; line-height:1.5}
+  .ob-new p b{color:var(--accent)}
+  .ob-new button{margin-top:10px; width:100%; min-height:50px; border:none; border-radius:10px; background:var(--accent); color:#fff; font-size:16.5px; font-weight:900}
+  .ob-list{display:grid; gap:10px; margin-top:12px}
+  .ob-card{background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px}
+  .ob-card .ob-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+  .ob-card .ob-name{font-size:20px; font-weight:900}
+  .ob-badge{display:inline-block; font-size:15px; font-weight:900; padding:3px 12px; border-radius:999px}
+  .ob-badge.shipped{background:#e3f4ea; color:var(--ok)}
+  .ob-badge.waiting{background:var(--surface2); color:var(--ink2)}
+  .ob-badge.manual{background:#fdf3d7; color:#7a5b00}
+  .ob-card .ob-line{margin:4px 0 0; font-size:16.5px; color:var(--ink2); overflow-wrap:break-word; line-height:1.55}
+  .ob-card .ob-line b{color:var(--sea)}
+  .ob-card .ob-total{font-size:19px; font-weight:900; color:var(--ink)}
+  .ob-form{display:none; margin-top:14px; background:var(--surface); border:1.5px solid var(--gold); border-radius:12px; padding:14px}
+  .ob-form.open{display:block}
+  .ob-form label{display:block; font-weight:900; font-size:16px; margin-top:12px}
+  .ob-form label:first-child{margin-top:0}
+  .ob-form input,.ob-form select,.ob-form textarea{width:100%; margin-top:4px; padding:11px 12px; font-size:16.5px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); min-height:50px}
+  .ob-form textarea{min-height:76px; resize:vertical}
+  .ob-register{width:100%; margin-top:14px; min-height:58px; border:none; border-radius:12px; background:var(--accent); color:#fff; font-size:17.5px; font-weight:900; padding:10px}
+  .ob-cancel{width:100%; margin-top:8px; min-height:50px; border:2px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink2); font-size:16px; font-weight:900}
+  .ob-msg{font-size:16px; color:var(--ok); font-weight:900; margin-top:10px; display:none}
+  .ob-err{font-size:16px; color:#c22f1d; font-weight:900; margin-top:10px; display:none}
+  .masa-link-box{margin-top:18px; background:var(--surface2); border-radius:12px; padding:14px}
+  .masa-link-box h3{margin:0 0 4px; font-size:19px; font-weight:900}
+  .masa-link-box p{margin:0; font-size:15.5px; color:var(--ink2); line-height:1.55}
+  .masa-link-row{display:flex; gap:8px; margin-top:10px}
+  .masa-link-row input{flex:1 1 auto; padding:11px 12px; font-size:14.5px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:50px}
+  .masa-link-row button{flex:0 0 auto; min-height:50px; padding:8px 18px; border:none; border-radius:10px; background:var(--sea); color:#fff; font-size:16px; font-weight:900}
   .ship-targets{background:var(--surface2); border-radius:12px; padding:12px 14px; font-size:17.5px; font-weight:700; margin:14px 0 0; overflow-wrap:break-word}
   .ship-targets b{color:var(--accent)}
   #c-deliver{font-size:20px; font-weight:900; min-height:60px}
@@ -1322,6 +1366,66 @@
     <p class="note-small" id="admin-note" style="margin-top:8px">管理画面は、登録された管理者だけが使えます。</p>
     <button type="button" class="admin-sub-btn" id="admin-reload" style="margin-top:10px;min-height:47px;padding:8px 16px;font-size:17px">もう一度読み込む</button>
     <div id="admin-sync-status" class="sync-inline" role="alert" hidden></div>
+  </section>
+
+  <!-- ===== 注文の一覧（管理画面を開いてすぐ見る場所） ===== -->
+  <section id="orders-board" class="only-masa">
+    <h2>注文の一覧（管理画面）</h2>
+    <p class="lead">注文が入ると、ここに新しい順に出ます。<b>管理画面を開いたら、まずここを見てください。</b>営業（月）ごとに切り替えて見られます。メッセンジャーで直接来た注文は、下のボタンから足せます。</p>
+    <div class="orders-box">
+      <div class="ob-new" id="ob-new">
+        <p id="ob-new-text"></p>
+        <button type="button" id="ob-new-ack">見た（この知らせを消す）</button>
+      </div>
+      <p class="ob-unshipped" id="ob-unshipped">まだ発送していない注文：0件</p>
+      <div class="ob-month-row">
+        <label for="ob-month">営業（月）を選ぶ</label>
+        <select id="ob-month"></select>
+      </div>
+      <p class="ob-summary" id="ob-summary">まだ注文がありません。</p>
+      <div class="ob-list" id="ob-list"></div>
+      <p class="cust-empty" id="ob-empty" style="display:none">この営業の注文はまだありません。</p>
+
+      <button type="button" class="add-btn" id="ob-add-btn" style="margin-top:16px">＋ 注文を足す（メッセンジャーで来た注文）</button>
+      <div class="ob-form" id="ob-form">
+        <label for="ob-name">お客さんの名前 <span style="color:#c22f1d">（必ず入れてください）</span></label>
+        <input type="text" id="ob-name" placeholder="例：Aung Aung" />
+        <label for="ob-contact">連絡先 <span>（電話番号かFacebook名）</span></label>
+        <input type="text" id="ob-contact" placeholder="例：09-123-456-789" />
+        <label for="ob-detail">注文の内容 <span style="color:#c22f1d">（必ず入れてください）</span></label>
+        <textarea id="ob-detail" placeholder="例：150ドルセット × 1セット／イカ 2kg"></textarea>
+        <label for="ob-total">合計金額（ドル）</label>
+        <input type="text" inputmode="decimal" id="ob-total" placeholder="例：150" />
+        <label for="ob-pay">支払い方法</label>
+        <select id="ob-pay">
+          <option value="cod">着払い（届いた時に払う）</option>
+          <option value="shop">JAPAN SHOPで直接払い</option>
+          <option value="kbzpay">KBZPay</option>
+          <option value="bank">日本の口座へ振り込み</option>
+          <option value="cash">現金（チャット／ドル／円）</option>
+        </select>
+        <label for="ob-status">状態</label>
+        <select id="ob-status">
+          <option value="注文を受けた">注文を受けた</option>
+          <option value="発送済み">発送済み</option>
+          <option value="お届け済み">お届け済み</option>
+        </select>
+        <button type="button" class="ob-register" id="ob-register">この注文を登録する</button>
+        <button type="button" class="ob-cancel" id="ob-cancel">やめる</button>
+        <p class="ob-msg" id="ob-msg" role="status"></p>
+        <p class="ob-err" id="ob-err" role="alert"></p>
+      </div>
+
+      <div class="masa-link-box">
+        <h3>まささん用の画面（注文を見るだけ＋発送済みの印）</h3>
+        <p>下のリンクをまささんに送ると、まささんは注文の一覧を見ることができて、発送した注文に「発送済み」のチェックを付けられます。内容の変更や削除はできません。パスワードも要りません（リンクを知っている人だけが見られます）。</p>
+        <div class="masa-link-row">
+          <input type="text" id="masa-link" readonly value="" placeholder="管理者でログインすると、ここにリンクが出ます" />
+          <button type="button" id="masa-link-copy">コピー</button>
+        </div>
+        <p class="note-small" id="masa-link-note" style="margin-top:8px">リンクは、管理画面にログインして注文を読み込んだ時に作られます。</p>
+      </div>
+    </div>
   </section>
 
   <!-- ===== お客さんの画面を確認（管理画面から言語を選んで切り替え） ===== -->
@@ -3927,6 +4031,7 @@ window.addEventListener('error', function(ev){
       if(recEmptyEl) recEmptyEl.style.display = CUSTOMERS.length ? 'none' : 'block';
     }
     updateCustSelCount();
+    if(typeof renderOrdersBoard === 'function') renderOrdersBoard();
   }
   renderCustomers();
 
@@ -4095,9 +4200,11 @@ window.addEventListener('error', function(ev){
     found.history.push({
       date:fmtDateISO(order.when),
       dateLabel:fmtDateLabel(order.when),
+      dt:(order.when instanceof Date) ? order.when.toISOString() : '',
       no:order.no,
       total:order.total,
-      detail:order.detail
+      detail:order.detail,
+      campaign:order.campaign || ''
     });
     saveCustomers(); renderCustomers();
     return found;
@@ -4339,9 +4446,12 @@ window.addEventListener('error', function(ev){
       (qty > 0 ? '150ドルセット × ' + qty + 'セット' + (monthContentsText ? '（' + monthContentsText + '）' : '') : '単品だけの注文') +
       (tqty > 0 ? '／たこ焼きセット × ' + tqty + 'セット' : '') +
       (addons.length ? '／単品：' + addons.map(function(it){ return it.name + ' ' + (it.addAmt || it.amt); }).join('、') : '') + '／支払い：' + payLabel;
+    /* どの営業（その時の今月の内容）の注文か、記録に一緒に残す */
+    var campLabel = campaignLabel(fmtDateISO(now).slice(0, 7), currentSettingsTitle());
+    orderDetail = orderDetail + '／営業：' + campLabel;
     var recordedCust = recordOrderToCustomer({
       name:name, contact:contact, note:note, when:now, no:no,
-      total:grandTotal(), detail:orderDetail
+      total:grandTotal(), detail:orderDetail, campaign:campLabel
     });
     sbAfterOrder(recordedCust, { no:no, qty:qty, addons:addons, detail:orderDetail, note:note, total:grandTotal() });
     var custNoteEl = document.getElementById('done-cust-note');
@@ -4633,6 +4743,13 @@ window.addEventListener('error', function(ev){
       deliver: currentDeliver(),
       deadline: deadlineInput ? String(deadlineInput.value || '') : '',
       rate: USD_MMK,
+      campaigns: (function(){
+        var m = {};
+        try { Object.keys(CAMPAIGNS).forEach(function(k){ m[k] = CAMPAIGNS[k]; }); } catch(e){}
+        var mk = fmtDateISO(new Date()).slice(0, 7);
+        m[mk] = document.getElementById('c-month').value.trim() || '今月はこれです';
+        return m;
+      })(),
       stock: STOCK.map(function(f){ return { name: f.name, note: f.note || '', img: f.img || '' }; }),
       extras: EXTRA.map(function(it){ return { name: it.name, desc: it.desc || '', img: it.img || '', unitKg: unitKg(it), unitPrice: unitPrice(it), unit: unitLabel(it), group: it.group || '' }; })
     };
@@ -4653,6 +4770,7 @@ window.addEventListener('error', function(ev){
         sbSettingsFailed = false;
         sbRenderSync();
         sbAdminStatus('お店の設定を保存しました');
+        if(typeof publishMasaSnapshot === 'function') publishMasaSnapshot();
       }).catch(function(){
         sbSettingsFailed = true;
         sbRenderSync();
@@ -4673,6 +4791,7 @@ window.addEventListener('error', function(ev){
       if(typeof payload.bonus === 'string'){ var bEl = document.getElementById('c-bonus'); if(bEl) bEl.value = payload.bonus; }
       if(typeof payload.deliver === 'string'){ var dEl = document.getElementById('c-deliver'); if(dEl) dEl.value = payload.deliver; }
       if(typeof payload.deadline === 'string' && deadlineInput) deadlineInput.value = payload.deadline;
+      if(payload.campaigns && typeof payload.campaigns === 'object'){ try { CAMPAIGNS = payload.campaigns; } catch(e){} }
       var rate = parseInt(payload.rate, 10);
       if(rate && rate > 0){ USD_MMK = rate; if(rateInput) rateInput.value = String(rate); }
       if(Array.isArray(payload.stock)){
@@ -4838,11 +4957,28 @@ window.addEventListener('error', function(ev){
             }
             return null;
           };
+          /* まささん用画面からの「発送済み」の印（注文番号の末尾が -SHIP / -UNSHIP の行）は、
+             注文そのものではなく印として取り出す。同じ注文に複数あれば、新しい方が正 */
+          try {
+            var marks = {};
+            orders.forEach(function(o){
+              var ono = String(o.order_no || '');
+              var isShip = /-SHIP$/.test(ono), isUnship = /-UNSHIP$/.test(ono);
+              if(!isShip && !isUnship) return;
+              var base = ono.replace(/-(SHIP|UNSHIP)$/, '');
+              var ts = String(o.ordered_at || o.created_at || '');
+              if(!marks[base] || ts >= marks[base].ts) marks[base] = { shipped: isShip, ts: ts };
+            });
+            var newShip = {};
+            Object.keys(marks).forEach(function(k){ newShip[k] = marks[k].shipped; });
+            shipMarkers = newShip;
+          } catch(e){}
           orders.slice().reverse().forEach(function(o){
+            if(/-(SHIP|UNSHIP)$/.test(String(o.order_no || ''))) return; /* 印の行は注文として数えない */
             var c = findCust(o.member_id, o.member_name);
             if(!c) return;
             var dstr = String(o.ordered_at || o.created_at || '').slice(0, 10);
-            c.history.push({ date: dstr, dateLabel: sbDateLabel(dstr), no: o.order_no || '', total: Number(o.total_usd) || 0, detail: o.detail || '' });
+            c.history.push({ date: dstr, dateLabel: sbDateLabel(dstr), dt: String(o.ordered_at || o.created_at || ''), no: o.order_no || '', total: Number(o.total_usd) || 0, detail: o.detail || '', campaign: '' });
           });
           built.forEach(function(c){ c.history.sort(function(a, b){ return (a.date || '') < (b.date || '') ? -1 : 1; }); });
           skips.forEach(function(sk){
@@ -4858,6 +4994,7 @@ window.addEventListener('error', function(ev){
           CUSTOMERS = built;
           selectedCustIds = {};
           renderCustomers(); renderSendMemberList();
+          if(typeof publishMasaSnapshot === 'function') publishMasaSnapshot();
           sbAdminStatus('ログイン中：' + (adminSession.email || '') + '（サーバーのデータを表示しています）');
     }).catch(function(err){
       if(seq !== adminLoadSeq || !adminSession) return;
@@ -4943,6 +5080,397 @@ window.addEventListener('error', function(ev){
     if(adminSession) sbLoadServerCustomers();
     else sbAdminStatus('管理者としてログインしてください。');
   });
+
+  /* ===== 注文の一覧（管理画面の先頭）・注文を足す・まささん用の写し =====
+     営業（その時の「今月の内容」）は、注文が入った時点の月＋見出しで記録する。
+     まささん用の写しは、公開読み取りできる設定の置き場（sengyo_settings の id=2）に
+     管理者のログイン時に書き出す。まささんの「発送済み」の印は、注文テーブルへ
+     末尾 -SHIP / -UNSHIP の「印の行」を追加する形で保存し、管理側の読み込みで取り出す */
+  var CAMPAIGNS = {};        /* 'YYYY-MM' -> その月の今月の内容の名前 */
+  var shipMarkers = {};      /* 注文番号 -> true/false（まささんの発送済みの印・サーバー読み込み時） */
+  var masaSnapshot = null;   /* まささん用の写し（id=2 の payload） */
+  var obMonthSel = '';       /* 注文の一覧で選んでいる営業（月キー） */
+  var masaPubChain = Promise.resolve();
+
+  function monthKeyOf(dateStr){ return String(dateStr || '').slice(0, 7); }
+  function monthLabelOf(mk){
+    var p = String(mk || '').split('-');
+    if(p.length < 2) return String(mk || '');
+    return (parseInt(p[0], 10) || 0) + '年' + (parseInt(p[1], 10) || 0) + '月';
+  }
+  function currentSettingsTitle(){
+    var el = document.getElementById('c-month');
+    return el ? el.value.trim() : '';
+  }
+  function campaignLabel(mk, title){
+    var known = (typeof CAMPAIGNS !== 'undefined' && CAMPAIGNS) ? (CAMPAIGNS[mk] || '') : '';
+    var t = title || known || '';
+    return monthLabelOf(mk) + (t ? '：' + t : '');
+  }
+  /* detail の「／支払い：○○」「／状態：○○」「／営業：○○」を取り出す */
+  function parseDetailField(detail, field){
+    if(!detail) return '';
+    var parts = String(detail).split('／');
+    for(var i = 0; i < parts.length; i++){
+      var idx = parts[i].indexOf(field + '：');
+      if(idx >= 0) return parts[i].slice(idx + field.length + 1).trim();
+    }
+    return '';
+  }
+  function campaignOfEntry(h){
+    if(h.campaign) return h.campaign;
+    var fromDetail = parseDetailField(h.detail, '営業');
+    if(fromDetail) return fromDetail;
+    return campaignLabel(monthKeyOf(h.date));
+  }
+  function fmtDateTime(dtStr, fallbackLabel){
+    var d = new Date(dtStr);
+    if(!dtStr || isNaN(d.getTime())) return fallbackLabel || '';
+    return fmtDateLabel(d) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function masaShippedMap(){
+    var map = {};
+    var snap = (typeof masaSnapshot !== 'undefined' && masaSnapshot) ? masaSnapshot : null;
+    if(snap && Array.isArray(snap.orders)){
+      snap.orders.forEach(function(o){ if(o && o.no) map[o.no] = !!o.shipped; });
+    }
+    return map;
+  }
+  function resolveShipped(e){
+    var marks = (typeof shipMarkers !== 'undefined' && shipMarkers) ? shipMarkers : {};
+    if(e.no && typeof marks[e.no] === 'boolean') return marks[e.no];
+    if(e.status === '発送済み' || e.status === 'お届け済み') return true;
+    var sm = masaShippedMap();
+    if(e.no && typeof sm[e.no] === 'boolean') return sm[e.no];
+    return !!e.shippedRaw;
+  }
+  function collectBoardEntries(){
+    var out = [];
+    if(!Array.isArray(CUSTOMERS)) return out;
+    CUSTOMERS.forEach(function(c){
+      (c.history || []).forEach(function(h){
+        out.push({
+          name: c.name || '名前なし', sample: !!c.sample,
+          memberId: c.sb_id || '', contact: c.phone || c.facebook || '',
+          date: h.date || '', dateLabel: h.dateLabel || '', dt: h.dt || '',
+          no: h.no || '', total: Number(h.total) || 0, detail: h.detail || '',
+          campaign: campaignOfEntry(h),
+          pay: h.pay || parseDetailField(h.detail, '支払い') || '',
+          status: h.status || parseDetailField(h.detail, '状態') || '注文を受けた',
+          shippedRaw: h.shipped
+        });
+      });
+    });
+    out.forEach(function(e){ e.month = monthKeyOf(e.date); e.shipped = resolveShipped(e); });
+    out.sort(function(a, b){
+      var ka = a.dt || a.date, kb = b.dt || b.date;
+      return ka < kb ? 1 : (ka > kb ? -1 : 0);
+    });
+    return out;
+  }
+  /* 新しい注文の見逃し防止：この端末で「見た」注文番号を覚えておき、
+     まだ見ていない注文があれば、注文の一覧の一番上に大きく知らせる */
+  var SEEN_ORDERS_KEY = 'sengyo_seen_orders_v1';
+  function readSeenOrders(){
+    try {
+      var v = JSON.parse(localStorage.getItem(SEEN_ORDERS_KEY) || 'null');
+      if(v && Array.isArray(v.nos)) return { init: true, nos: v.nos };
+    } catch(e){}
+    return { init: false, nos: [] };
+  }
+  function saveSeenOrders(nos){
+    try { localStorage.setItem(SEEN_ORDERS_KEY, JSON.stringify({ nos: nos.slice(-1000) })); } catch(e){}
+  }
+  function markOrdersSeen(nosToAdd){
+    var seen = readSeenOrders();
+    var set = {};
+    seen.nos.forEach(function(n){ set[n] = true; });
+    (nosToAdd || []).forEach(function(n){ if(n) set[n] = true; });
+    saveSeenOrders(Object.keys(set));
+  }
+  function checkNewOrders(entries){
+    var banner = document.getElementById('ob-new');
+    var textEl = document.getElementById('ob-new-text');
+    if(!banner || !textEl) return;
+    var real = (entries || []).filter(function(e){ return e.no && !e.sample; });
+    var seen = readSeenOrders();
+    if(!seen.init){
+      /* 初回は今ある注文を「見た」ことにして、昔の注文で知らせない */
+      saveSeenOrders(real.map(function(e){ return e.no; }));
+      banner.classList.remove('show');
+      return;
+    }
+    var set = {};
+    seen.nos.forEach(function(n){ set[n] = true; });
+    var fresh = real.filter(function(e){ return !set[e.no]; });
+    if(fresh.length){
+      var names = fresh.slice(0, 3).map(function(e){ return e.name; }).join('・');
+      textEl.innerHTML = '新しい注文が <b>' + fresh.length + '件</b> 入っています（' + esc(names) + (fresh.length > 3 ? ' ほか' : '') + '）';
+      banner.classList.add('show');
+    } else {
+      banner.classList.remove('show');
+    }
+  }
+  function renderOrdersBoard(){
+    var listEl = document.getElementById('ob-list');
+    var selEl = document.getElementById('ob-month');
+    if(!listEl || !selEl) return;
+    var entries = collectBoardEntries();
+    var months = [];
+    entries.forEach(function(e){ if(e.month && months.indexOf(e.month) < 0) months.push(e.month); });
+    months.sort(); months.reverse();
+    if(!months.length){ months = [fmtDateISO(new Date()).slice(0, 7)]; }
+    if(months.indexOf(obMonthSel) < 0) obMonthSel = months[0];
+    /* 営業の選択肢を作り直す（選んでいる月は保つ） */
+    var campByMonth = {};
+    entries.forEach(function(e){ if(e.month && !campByMonth[e.month]) campByMonth[e.month] = e.campaign; });
+    selEl.innerHTML = '';
+    months.forEach(function(mk){
+      var opt = document.createElement('option');
+      opt.value = mk;
+      opt.textContent = campByMonth[mk] || campaignLabel(mk);
+      selEl.appendChild(opt);
+    });
+    selEl.value = obMonthSel;
+    var mine = entries.filter(function(e){ return e.month === obMonthSel; });
+    /* まだ発送していない注文件数（一番上に出す） */
+    var unEl = document.getElementById('ob-unshipped');
+    if(unEl){
+      var unAll = entries.filter(function(e){ return !e.shipped && e.status !== 'お届け済み'; }).length;
+      unEl.className = 'ob-unshipped' + (unAll ? '' : ' done');
+      unEl.innerHTML = unAll
+        ? 'まだ発送していない注文：<b>' + unAll + '件</b>（全部の月）'
+        : '発送していない注文はありません';
+    }
+    checkNewOrders(entries);
+    var sumEl = document.getElementById('ob-summary');
+    if(sumEl){
+      var sum = mine.reduce(function(s, e){ return s + e.total; }, 0);
+      var unMine = mine.filter(function(e){ return !e.shipped && e.status !== 'お届け済み'; }).length;
+      sumEl.innerHTML = mine.length
+        ? 'この営業の注文は <b>' + mine.length + '件</b>　／　合計 <b>$' + sum + '</b>　／　まだ発送していない <b>' + unMine + '件</b>'
+        : 'まだ注文がありません。';
+    }
+    var emptyEl = document.getElementById('ob-empty');
+    if(emptyEl) emptyEl.style.display = mine.length ? 'none' : 'block';
+    listEl.innerHTML = '';
+    mine.forEach(function(e){
+      var card = document.createElement('article');
+      card.className = 'ob-card';
+      var head = document.createElement('div');
+      head.className = 'ob-head';
+      var nm = document.createElement('span');
+      nm.className = 'ob-name';
+      nm.textContent = e.name;
+      head.appendChild(nm);
+      if(e.sample){
+        var st = document.createElement('span');
+        st.className = 'sample-tag'; st.textContent = '見本';
+        head.appendChild(st);
+      }
+      var badge = document.createElement('span');
+      var badgeText = e.status === 'お届け済み' ? 'お届け済み' : (e.shipped ? '発送済み' : (e.status || '注文を受けた'));
+      badge.className = 'ob-badge ' + ((badgeText === '発送済み' || badgeText === 'お届け済み') ? 'shipped' : 'waiting');
+      badge.textContent = badgeText;
+      head.appendChild(badge);
+      if(e.detail.indexOf('メッセンジャーで受けた注文') >= 0){
+        var mt = document.createElement('span');
+        mt.className = 'ob-badge manual'; mt.textContent = 'メッセンジャー注文';
+        head.appendChild(mt);
+      }
+      card.appendChild(head);
+      var when = e.dt ? fmtDateTime(e.dt, e.dateLabel) : (e.dateLabel || e.date || '');
+      var l1 = document.createElement('p');
+      l1.className = 'ob-line';
+      l1.innerHTML = esc(when) + (e.no ? '　注文番号：' + esc(e.no) : '');
+      card.appendChild(l1);
+      if(e.detail){
+        var l2 = document.createElement('p');
+        l2.className = 'ob-line';
+        l2.textContent = e.detail;
+        card.appendChild(l2);
+      }
+      var l3 = document.createElement('p');
+      l3.className = 'ob-line';
+      l3.innerHTML = '<span class="ob-total">$' + e.total + '</span>' +
+        (e.pay ? '　支払い：' + esc(e.pay) : '') +
+        (e.contact ? '<br />連絡先：' + esc(e.contact) : '') +
+        '<br />営業：' + esc(e.campaign);
+      card.appendChild(l3);
+      listEl.appendChild(card);
+    });
+    renderMasaLink();
+  }
+  function masaPageUrl(){
+    var base = location.href.split('#')[0].split('?')[0];
+    base = base.replace(/[^/]*$/, '');
+    return base + 'masa-orders.html';
+  }
+  function renderMasaLink(){
+    var input = document.getElementById('masa-link');
+    var note = document.getElementById('masa-link-note');
+    if(!input) return;
+    var snap = (typeof masaSnapshot !== 'undefined' && masaSnapshot) ? masaSnapshot : null;
+    if(snap && snap.viewKey){
+      input.value = masaPageUrl() + '?k=' + snap.viewKey;
+      if(note) note.textContent = 'このリンクをまささんに送ってください。注文の写しは、管理画面を開くたびに新しい状態に更新されます。';
+    } else {
+      input.value = '';
+      if(note) note.textContent = 'リンクは、管理画面にログインして注文を読み込んだ時に作られます。';
+    }
+  }
+  /* まささん用の写し（sengyo_settings の id=2）を読む */
+  function loadMasaSnapshot(){
+    if(!SB_KEY) return;
+    try {
+      fetch(SB_URL + '/rest/v1/sengyo_settings?id=eq.2&select=payload', { headers: sbHeaders(null) })
+        .then(function(res){ if(!res || !res.ok) throw new Error('load failed'); return res.json(); })
+        .then(function(rows){
+          if(rows && rows.length && rows[0] && rows[0].payload) masaSnapshot = rows[0].payload;
+          renderOrdersBoard();
+        }).catch(function(){});
+    } catch(e){}
+  }
+  /* まささん用の写しを書き出す（管理者ログイン中だけ）。
+     リンクの合言葉（viewKey）は既存のものを保ち、無ければ作る。
+     発送済みの印は、サーバーの印・既存の写しと合わせて保つ */
+  function publishMasaSnapshot(){
+    if(!SB_KEY || !adminSession || !adminVerified) return;
+    masaPubChain = masaPubChain.then(function(){
+      return fetch(SB_URL + '/rest/v1/sengyo_settings?id=eq.2&select=payload', { headers: sbHeaders(null) })
+        .then(function(res){ return (res && res.ok) ? res.json() : null; })
+        .catch(function(){ return null; })
+        .then(function(rows){
+          var existing = (rows && rows.length && rows[0] && rows[0].payload) ? rows[0].payload : null;
+          if(existing) masaSnapshot = existing;
+          var key = (existing && existing.viewKey) ? existing.viewKey : ('k' + sbUuid().replace(/-/g, '').slice(0, 16));
+          var orders = collectBoardEntries().slice(0, 500).map(function(e){
+            return {
+              no: e.no, member_id: e.memberId || '', name: e.name,
+              date: e.date, dt: e.dt || '', month: e.month, campaign: e.campaign,
+              detail: e.detail, total: e.total, pay: e.pay, status: e.status, shipped: e.shipped
+            };
+          });
+          var payload = { viewKey: key, updatedAt: new Date().toISOString(), orders: orders };
+          return sbAdminToken().then(function(token){
+            return sbRequest(SB_URL + '/rest/v1/sengyo_settings', {
+              method: 'POST',
+              headers: sbHeaders(token, { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+              body: JSON.stringify({ id: 2, payload: payload, updated_at: new Date().toISOString() })
+            });
+          }).then(function(res){
+            if(res && res.ok){ masaSnapshot = payload; renderOrdersBoard(); }
+          });
+        });
+    }).catch(function(){});
+    return masaPubChain;
+  }
+  /* 注文を足す：メッセンジャーで来た注文を、アプリの注文と同じ置き場へ登録する */
+  function obFindOrCreateCustomer(name, contact){
+    var found = null;
+    CUSTOMERS.forEach(function(c){
+      if(found) return;
+      if((c.name || '').trim() === name && contact &&
+         ((c.phone || '').trim() === contact || (c.facebook || '').trim() === contact)) found = c;
+    });
+    if(!found){
+      CUSTOMERS.forEach(function(c){ if(!found && (c.name || '').trim() === name) found = c; });
+    }
+    if(!found){
+      var looksPhone = /^[0-9+\-\s]+$/.test(contact || '');
+      found = {
+        id: 'cust-' + Date.now(), sb_id: sbUuid(), name: name, address: '',
+        phone: looksPhone ? contact : '', facebook: looksPhone ? '' : (contact || ''),
+        note: '', memo: '', history: [], skips: []
+      };
+      CUSTOMERS.push(found);
+    } else {
+      if(!found.phone && contact && /^[0-9+\-\s]+$/.test(contact)) found.phone = contact;
+      if(!found.facebook && contact && !/^[0-9+\-\s]+$/.test(contact)) found.facebook = contact;
+      if(!found.sb_id) found.sb_id = sbUuid();
+    }
+    return found;
+  }
+  function obRegisterManual(){
+    var errEl = document.getElementById('ob-err');
+    var msgEl = document.getElementById('ob-msg');
+    function showErr(t){ if(errEl){ errEl.textContent = t; errEl.style.display = 'block'; } if(msgEl) msgEl.style.display = 'none'; }
+    function showMsg(t){ if(msgEl){ msgEl.textContent = t; msgEl.style.display = 'block'; } if(errEl) errEl.style.display = 'none'; }
+    var name = (document.getElementById('ob-name').value || '').trim();
+    var contact = (document.getElementById('ob-contact').value || '').trim();
+    var content = (document.getElementById('ob-detail').value || '').trim();
+    var totalRaw = (document.getElementById('ob-total').value || '').trim();
+    var total = totalRaw === '' ? 0 : parseFloat(totalRaw);
+    var paySel = document.getElementById('ob-pay');
+    var payLabel = paySel && paySel.selectedIndex >= 0 ? paySel.options[paySel.selectedIndex].text : '';
+    var status = document.getElementById('ob-status').value || '注文を受けた';
+    if(!name){ showErr('お客さんの名前を入れてください。'); return; }
+    if(!content){ showErr('注文の内容を入れてください。'); return; }
+    if(isNaN(total) || total < 0){ showErr('合計金額は、ドルで数字を入れてください。'); return; }
+    var now = new Date();
+    var no = 'SG-' + now.getFullYear() + ('0' + (now.getMonth() + 1)).slice(-2) + ('0' + now.getDate()).slice(-2) + '-' + ('0' + now.getHours()).slice(-2) + ('0' + now.getMinutes()).slice(-2) + ('0' + now.getSeconds()).slice(-2) + '-' + sbUuid().replace(/-/g, '').slice(0, 12).toUpperCase();
+    var campLabel = campaignLabel(fmtDateISO(now).slice(0, 7), currentSettingsTitle());
+    var detail = content + '／支払い：' + payLabel + '／状態：' + status + '／営業：' + campLabel + '（メッセンジャーで受けた注文）';
+    var cust = obFindOrCreateCustomer(name, contact);
+    cust.history.push({
+      date: fmtDateISO(now), dateLabel: fmtDateLabel(now), dt: now.toISOString(),
+      no: no, total: total, detail: detail, campaign: campLabel
+    });
+    saveCustomers(); renderCustomers();
+    markOrdersSeen([no]); /* 自分で足した注文は「新しい注文」として知らせない */
+    sbAfterOrder(cust, { no: no, qty: 0, addons: [], detail: detail, note: '', total: total });
+    if(status === '発送済み' || status === 'お届け済み'){
+      sbEnqueue('sengyo_orders', {
+        id: sbUuid(), member_id: cust.sb_id, member_name: cust.name || '',
+        order_no: no + '-SHIP', sets: 0, addons: [], total_usd: 0,
+        detail: '発送済みの印', note: ''
+      });
+    }
+    sbFlush().then(function(){
+      publishMasaSnapshot();
+      if(SB_SERVER_ACTIVE) sbLoadServerCustomers();
+    });
+    showMsg('登録しました：' + name + 'さんの注文（注文番号 ' + no + '）');
+    document.getElementById('ob-name').value = '';
+    document.getElementById('ob-contact').value = '';
+    document.getElementById('ob-detail').value = '';
+    document.getElementById('ob-total').value = '';
+    document.getElementById('ob-status').value = '注文を受けた';
+    var form = document.getElementById('ob-form');
+    if(form) form.classList.remove('open');
+    var listTop = document.getElementById('orders-board');
+    if(listTop) listTop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  (function initOrdersBoard(){
+    var sel = document.getElementById('ob-month');
+    if(sel) sel.addEventListener('change', function(){ obMonthSel = sel.value; renderOrdersBoard(); });
+    var addBtn = document.getElementById('ob-add-btn');
+    var form = document.getElementById('ob-form');
+    if(addBtn && form) addBtn.addEventListener('click', function(){ form.classList.toggle('open'); });
+    var regBtn = document.getElementById('ob-register');
+    if(regBtn) regBtn.addEventListener('click', obRegisterManual);
+    var ackBtn = document.getElementById('ob-new-ack');
+    if(ackBtn) ackBtn.addEventListener('click', function(){
+      markOrdersSeen(collectBoardEntries().map(function(e){ return e.no; }));
+      var banner = document.getElementById('ob-new');
+      if(banner) banner.classList.remove('show');
+    });
+    var cancelBtn = document.getElementById('ob-cancel');
+    if(cancelBtn && form) cancelBtn.addEventListener('click', function(){ form.classList.remove('open'); });
+    var copyBtn = document.getElementById('masa-link-copy');
+    if(copyBtn) copyBtn.addEventListener('click', function(){
+      var input = document.getElementById('masa-link');
+      var note = document.getElementById('masa-link-note');
+      if(!input || !input.value){ if(note) note.textContent = 'リンクはまだ作られていません。管理者でログインして、注文を読み込んでください。'; return; }
+      function done(){ if(note) note.textContent = 'コピーしました。このリンクをまささんに送ってください。'; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(input.value).then(done).catch(function(){ input.select(); try { document.execCommand('copy'); } catch(e){} done(); });
+      } else {
+        input.select(); try { document.execCommand('copy'); } catch(e){} done();
+      }
+    });
+    loadMasaSnapshot();
+  })();
 
   /* ===== お客さんへ送る（数人ずつ送る窓） =====
      今回の送信は localStorage の sengyo_send_window_v1 に1回分まとめて保存し、
