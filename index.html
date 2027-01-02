@@ -34,12 +34,14 @@
   }
   /* 配色は端末のダークモード設定に左右されず、常に海の色（濃い海の青＋薄い青）で統一する
      （2027-01-02 兄貴の指示「ボタンの色が全体的に暗い。海の色にしてほしい。濃い青と薄い青を使って」で変更） */
+  /* 余白と大きさは黄金比（1:1.618）を目安にそろえ、全体の余白は少しだけ詰めてある
+     （2027-01-02 兄貴の指示「黄金比を入れられる所にはどんどん入れる」「文章の間や空白を少し詰めて」で変更。文字の大きさとボタンの押しやすさは変えていない） */
   *{box-sizing:border-box}
   html{scroll-behavior:smooth; overflow-x:clip}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans KR","Noto Sans Thai","Noto Sans Myanmar","Noto Sans Devanagari","Padauk",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
-    font-size:17px; line-height:1.6;
+    font-size:17px; line-height:1.618;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
     overflow-x:clip; max-width:100%;
   }
@@ -90,7 +92,7 @@
   .cpage-nav button[aria-pressed="true"]{background:var(--sea); color:#fff}
   .cpage-nav button small{display:block; font-size:15px; font-weight:700; opacity:.85; margin-top:2px}
   .to-page2-box{
-    background:var(--surface); border:3px solid var(--sea); border-top:10px solid var(--gold); border-radius:var(--radius); padding:20px;
+    background:var(--surface); border:3px solid var(--sea); border-top:10px solid var(--gold); border-radius:var(--radius); padding:16px;
   }
   .to-page2-box h3{margin:0 0 6px; font-size:27.5px; font-weight:900}
   .to-page2-box p{margin:0; color:var(--ink2); font-size:15px}
@@ -165,7 +167,7 @@
   .hero{position:relative; overflow:hidden; background:var(--surface2); border-bottom:6px solid var(--sea); text-align:center}
   /* 大漁旗の絵は切り取らず全体を出す（縦長の絵を横長の枠で切り取ると鯛の顔が切れるため。2027-01-02 兄貴の実機確認で変更） */
   .hero-img{display:block; width:100%; max-width:440px; height:auto; margin:0 auto}
-  .hero .hero-in{position:relative; z-index:2; padding:26px 0}
+  .hero .hero-in{position:relative; z-index:2; padding:20px 0}
   .hero .tag{
     display:inline-block; background:var(--sea); color:#fff; font-weight:900; font-size:17px;
     padding:6px 18px; border-radius:999px; border:3px solid #fff;
@@ -183,19 +185,19 @@
   .hero p{
     margin:16px auto 0; max-width:660px; font-size:clamp(16px,4vw,20px); font-weight:700; line-height:1.6;
     color:#07304a; background:rgba(255,255,255,.98);
-    border:4px solid var(--sea); border-radius:14px; padding:12px 18px;
+    border:4px solid var(--sea); border-radius:14px; padding:10px 16px;
   }
   /* ---------- Sections ---------- */
-  section{padding:26px 0 6px; min-width:0}
+  section{padding:20px 0 4px; min-width:0}
   h2{font-size:27.5px; font-weight:900; margin:0 0 6px; line-height:1.35; padding-bottom:8px; border-bottom:4px solid var(--sea); position:relative; overflow-wrap:break-word}
   h2::after{content:""; position:absolute; left:0; bottom:-4px; width:88px; height:4px; background:var(--sun); border-radius:99px; box-shadow:92px 0 0 var(--gold)}
-  .lead{color:var(--ink2); margin:0 0 12px; font-size:15.5px}
+  .lead{color:var(--ink2); margin:0 0 10px; font-size:15.5px}
   .note-small{font-size:15px; color:var(--ink2)}
 
   /* ---------- Course card ---------- */
   .course{
     background:linear-gradient(155deg, var(--sea-deep) 0%, var(--sea) 58%, var(--sea-sky) 100%); color:#fff; border-radius:var(--radius);
-    padding:26px 16px; position:relative; overflow:hidden;
+    padding:20px 16px; position:relative; overflow:hidden;
     box-shadow:0 8px 24px rgba(8,74,110,.3);
   }
   .course::before{content:""; position:absolute; top:0; left:0; right:0; height:8px; background:linear-gradient(90deg, var(--sun) 0 28%, #ffc800 28% 52%, #ffffff 52% 78%, var(--sun) 78% 100%)}
@@ -203,7 +205,7 @@
   .course .price{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin:4px 0 2px; min-width:0}
   .course .price .num{font-size:48px; font-weight:900; line-height:1}
   .course .price .per{font-size:18px; font-weight:700; opacity:.9; overflow-wrap:break-word}
-  .course ul{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px}
+  .course ul{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:10px}
   .course li{display:flex; gap:8px; align-items:flex-start; font-size:15.5px; font-weight:500}
   .course li svg{flex:0 0 auto; margin-top:5px}
   .course .ribbon{
@@ -212,7 +214,7 @@
   }
 
   /* ---------- Month toggle ---------- */
-  .month-tabs{display:flex; gap:10px; margin:0 0 16px}
+  .month-tabs{display:flex; gap:10px; margin:0 0 12px}
   .month-tabs button{
     flex:1; min-height:54px; border-radius:14px; border:2px solid var(--sea);
     background:var(--surface); color:var(--sea); font-size:19px; font-weight:900;
@@ -222,7 +224,7 @@
   /* ---------- Message mock ---------- */
   .msg{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px; margin-bottom:16px;
+    padding:14px; margin-bottom:12px;
   }
   .msg .msg-head{display:flex; align-items:center; gap:12px; margin-bottom:10px}
   .msg .avatar{
@@ -231,18 +233,18 @@
   }
   .msg .msg-head b{font-size:17px}
   .msg .msg-head span{display:block; font-size:15px; color:var(--ink2)}
-  .msg .bubble{background:var(--surface2); border-radius:12px; padding:10px 12px; font-size:15.5px}
+  .msg .bubble{background:var(--surface2); border-radius:12px; padding:10px 16px; font-size:15.5px}
   .msg .bubble p{margin:0 0 8px}
   .msg .bubble p:last-child{margin-bottom:0}
 
   /* ---------- Fish rows ---------- */
-  .fish-list{display:grid; gap:16px}
+  .fish-list{display:grid; gap:12px}
   .fish{
     display:flex; gap:16px; background:var(--surface); border:1px solid var(--line);
     border-radius:var(--radius); overflow:hidden; align-items:stretch;
   }
   .fish img{width:168px; aspect-ratio:1.618/1; object-fit:cover; background:var(--surface2); flex:0 0 auto; align-self:flex-start}
-  .fish .fish-in{padding:12px 14px 12px 0; flex:1 1 auto; min-width:0}
+  .fish .fish-in{padding:10px 12px 10px 0; flex:1 1 auto; min-width:0}
   .fish h3{margin:0; font-size:17px; font-weight:900; overflow-wrap:anywhere}
   .fish .en{font-size:15px; color:var(--ink2); font-weight:500; overflow-wrap:anywhere}
   .fish p{margin:3px 0 0; font-size:15px; color:var(--ink2); line-height:1.5; overflow-wrap:break-word}
@@ -258,7 +260,7 @@
 
   /* ---------- Steps ---------- */
   .steps{display:grid; gap:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
-  .step{display:flex; gap:10px; padding:11px 14px; border-bottom:1px solid var(--line)}
+  .step{display:flex; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line)}
   .step:last-child{border-bottom:none}
   .step .no{
     width:40px; height:40px; border-radius:50%; background:var(--sea); color:#fff;
@@ -272,7 +274,7 @@
   .catalog{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   @media (max-width:520px){ .catalog{grid-template-columns:1fr 1fr} }
   .cat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; min-width:0}
-  .cat img{width:100%; height:120px; object-fit:contain; background:var(--surface2)}
+  .cat img{width:100%; height:auto; aspect-ratio:1.618/1; object-fit:contain; background:var(--surface2)}
   .cat .cat-in{padding:8px 10px 10px; min-width:0}
   .cat h3{margin:0; font-size:15.5px; font-weight:900; overflow-wrap:anywhere}
   .cat p{margin:2px 0 0; font-size:15px; color:var(--ink2); overflow-wrap:break-word}
@@ -282,8 +284,8 @@
   .badge.next{background:var(--surface2); color:var(--ink2)}
 
   /* ---------- Order form ---------- */
-  .order-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid #d92323; border-radius:var(--radius); padding:16px 14px; min-width:0; overflow:hidden}
-  @media (max-width:520px){ .order-box{padding:18px 14px} }
+  .order-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid #d92323; border-radius:var(--radius); padding:14px 12px; min-width:0; overflow:hidden}
+  @media (max-width:520px){ .order-box{padding:16px 12px} }
   .qty-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px}
   .qty-row .lbl{font-weight:900; font-size:19px}
   .qty{display:flex; align-items:center; gap:6px}
@@ -292,7 +294,7 @@
     background:var(--surface); color:var(--sea); font-size:28px; font-weight:900; line-height:1;
   }
   .qty .n{font-size:26px; font-weight:900; min-width:64px; text-align:center}
-  .tako-box{display:flex; gap:12px; align-items:center; background:var(--surface2); border-radius:14px; padding:10px 12px; margin:12px 0 4px}
+  .tako-box{display:flex; gap:12px; align-items:center; background:var(--surface2); border-radius:14px; padding:10px 16px; margin:12px 0 4px}
   .tako-box img{width:84px; height:84px; object-fit:cover; border-radius:10px; flex:0 0 auto}
   .tako-box .tako-name{margin:0; font-weight:900; font-size:19px}
   .tako-box .tako-price{color:var(--accent); font-weight:900}
@@ -301,14 +303,14 @@
   .total-line .t{font-weight:700; color:var(--ink2)}
   .total-line .v{font-size:29px; font-weight:900; color:var(--sea)}
   .grand{
-    margin-top:14px; background:var(--surface2); border-radius:14px; padding:16px 14px; text-align:center;
+    margin-top:12px; background:var(--surface2); border-radius:14px; padding:13px 12px; text-align:center;
   }
   .grand .g-label{font-weight:900; font-size:17px; color:var(--ink2)}
   .grand .g-num{font-size:40px; font-weight:900; color:var(--accent); line-height:1.15}
   .grand .g-msg{font-weight:900; font-size:19px; margin-top:2px}
   .grand .g-msg.ok{color:var(--ok)}
   .grand .g-msg.short{color:var(--accent)}
-  label.f{display:block; margin-top:13px; font-weight:900; font-size:15px; overflow-wrap:break-word; line-height:1.5}
+  label.f{display:block; margin-top:10px; font-weight:900; font-size:15px; overflow-wrap:break-word; line-height:1.5}
   label.f span{font-weight:500; color:var(--ink2); font-size:15px; overflow-wrap:break-word}
   input[type="text"], input[type="tel"], input[type="date"], textarea{
     width:100%; margin-top:6px; padding:14px; font-size:18px; font-family:inherit;
@@ -318,14 +320,14 @@
   textarea{min-height:84px; resize:vertical}
   .err{display:none; color:#c22f1d; font-weight:700; font-size:16px; margin-top:8px}
   .order-btn{
-    width:100%; margin-top:22px; min-height:64px; border:none; border-radius:16px;
+    width:100%; margin-top:16px; min-height:64px; border:none; border-radius:16px;
     background:var(--accent); color:var(--accent-ink); font-size:21px; font-weight:900;
     box-shadow:0 6px 18px rgba(217,35,35,.35);
   }
   .order-btn:active{transform:scale(.99)}
   .order-btn:disabled{opacity:.55; cursor:not-allowed; box-shadow:none}
 
-  .done{display:none; margin-top:20px; background:#eafaf0; border:1.5px solid var(--ok); border-radius:var(--radius); padding:20px}
+  .done{display:none; margin-top:16px; background:#eafaf0; border:1.5px solid var(--ok); border-radius:var(--radius); padding:16px}
   .done h3{margin:0 0 6px; font-size:22px; font-weight:900; color:var(--ok)}
   .done .ono{font-weight:900; font-size:18px}
   .done pre{
@@ -346,7 +348,7 @@
   .pop-in{animation:panel-pop .45s ease-out}
   @keyframes panel-pop{0%{transform:scale(.96); opacity:.4}60%{transform:scale(1.015)}100%{transform:scale(1); opacity:1}}
   @media (prefers-reduced-motion: reduce){ .pop-in{animation:none} }
-  .timeline{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+  .timeline{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px}
   .timeline li{display:flex; gap:10px; align-items:center; font-size:17px}
   .timeline .dot{width:14px; height:14px; border-radius:50%; background:var(--line); flex:0 0 auto}
   .timeline li.on .dot{background:var(--ok)}
@@ -357,8 +359,8 @@
   .ship-example{margin-top:14px}
 
   /* ---------- Masa composer ---------- */
-  .composer{background:var(--surface); border:3px solid var(--gold); border-top:8px solid #d92323; border-radius:var(--radius); padding:16px 14px; min-width:0; overflow:hidden}
-  @media (max-width:520px){ .composer{padding:16px 12px} }
+  .composer{background:var(--surface); border:3px solid var(--gold); border-top:8px solid #d92323; border-radius:var(--radius); padding:14px 12px; min-width:0; overflow:hidden}
+  @media (max-width:520px){ .composer{padding:14px 10px} }
   .composer *{min-width:0}
   .composer input[type="text"], .composer textarea{width:100%}
   .composer .role-tag{display:inline-block; background:#d92323; color:#fff; font-weight:900; font-size:15px; padding:4px 12px; border-radius:999px; margin-bottom:12px}
@@ -423,7 +425,7 @@
     box-shadow:0 6px 18px rgba(217,35,35,.35);
   }
   /* 注文する／見送る は同じ大きさのボタンにそろえる */
-  .order-actions{display:grid; gap:12px; margin-top:22px}
+  .order-actions{display:grid; gap:12px; margin-top:16px}
   .order-actions .order-btn{margin-top:0}
   .skip-btn{
     width:100%; min-height:64px; border-radius:16px; border:2px solid var(--sea);
@@ -607,7 +609,7 @@
   /* 削除の確認（うっかり消えないように1回はさむ） */
   .confirm-overlay{position:fixed; inset:0; z-index:80; background:rgba(10,30,40,.62); display:flex; align-items:center; justify-content:center; padding:18px}
   .confirm-overlay[hidden]{display:none !important}
-  .confirm-box{background:var(--surface); color:var(--ink); border-radius:18px; padding:22px 18px; width:100%; max-width:440px; box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .confirm-box{background:var(--surface); color:var(--ink); border-radius:18px; padding:18px 16px; width:100%; max-width:440px; box-shadow:0 18px 50px rgba(0,0,0,.35)}
   /* 確認画面がスマホの高さに収まらないときも、スクロールして確定できるようにする */
   .confirm-overlay{overflow-y:auto;align-items:flex-start;box-sizing:border-box}
   .confirm-box{margin:auto 0;max-height:100%;overflow-y:auto;box-sizing:border-box}
@@ -616,7 +618,7 @@
   .confirm-cancel{width:100%; margin-top:18px; min-height:62px; border-radius:14px; border:2px solid var(--sea); background:var(--surface); color:var(--sea); font-size:18px; font-weight:900}
   .confirm-pay{margin-top:14px; text-align:left}
   .confirm-pay-label{font-weight:900; margin:0 0 8px}
-  .pay-opt{display:block; padding:10px 12px; border:2px solid var(--sea); border-radius:12px; margin-bottom:8px; font-size:17px; background:var(--surface)}
+  .pay-opt{display:block; padding:10px 16px; border:2px solid var(--sea); border-radius:12px; margin-bottom:8px; font-size:17px; background:var(--surface)}
   .pay-opt input{transform:scale(1.3); margin-right:8px}
   .pay-detail{display:block; font-size:15px; margin-top:4px; font-weight:700}
   .confirm-ok{width:100%; margin-top:10px; min-height:62px; border-radius:14px; border:none; background:#c22f1d; color:#fff; font-size:18px; font-weight:900}
@@ -656,11 +658,11 @@
   /* ---------- Customer management （お客さんの管理） ---------- */
   .cust-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid #d92323; border-radius:var(--radius); padding:14px; min-width:0; overflow:hidden}
   @media (max-width:520px){ .cust-box{padding:16px 12px} }
-  .cust-add{display:grid; gap:10px; background:var(--surface2); border-radius:14px; padding:16px}
+  .cust-add{display:grid; gap:10px; background:var(--surface2); border-radius:14px; padding:13px}
   .cust-add label{font-weight:900; font-size:16px}
   .cust-add input,.cust-add textarea{width:100%; margin-top:4px; padding:12px; font-size:17px; font-family:inherit; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:50px}
   .cust-add-btn{width:100%; min-height:60px; border:none; border-radius:14px; background:var(--sea); color:#fff; font-size:19px; font-weight:900}
-  .cust-send-bar{margin-top:18px; background:#fff7e8; border:1.5px solid var(--gold); border-radius:14px; padding:16px}
+  .cust-send-bar{margin-top:14px; background:#fff7e8; border:1.5px solid var(--gold); border-radius:14px; padding:13px}
   .cust-send-bar p{margin:0 0 10px; font-size:17.5px}
   .cust-send-btns{display:flex; flex-wrap:wrap; gap:10px}
   .cust-send-btns button{min-height:56px; border-radius:12px; font-size:17px; font-weight:900; padding:8px 16px}
@@ -913,7 +915,7 @@
     .fish img{width:100%; height:210px; min-height:0}
     .fish .fish-in{padding:12px 14px 14px}
     .catalog{grid-template-columns:1fr}
-    .cat img{height:180px}
+    .cat img{height:auto}
     .pick-grid{grid-template-columns:1fr 1fr}
     .qty{flex-wrap:wrap; justify-content:flex-end}
   }
@@ -976,7 +978,7 @@
   body[data-view="masa"] #ship-simple{order:5}
   body[data-view="masa"] #kinds{order:6}
   body[data-view="masa"] #photo-pick{order:7}
-  .admin-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid var(--gold); border-radius:var(--radius); padding:16px 14px; min-width:0; overflow:hidden}
+  .admin-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid var(--gold); border-radius:var(--radius); padding:14px 12px; min-width:0; overflow:hidden}
   .admin-box label.f{margin-top:12px}
   .admin-box input[type="email"], .admin-box input[type="password"]{
     width:100%; margin-top:6px; padding:14px; font-size:18px; font-family:inherit;
@@ -989,7 +991,7 @@
   .admin-btns button:disabled{opacity:.5; cursor:not-allowed}
   .admin-status{margin:12px 0 0; font-size:16.5px; font-weight:700; line-height:1.55}
   /* ---------- お客さんの画面を確認（管理画面の上部） ---------- */
-  .preview-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid var(--gold); border-radius:var(--radius); padding:16px 14px; min-width:0; overflow:hidden}
+  .preview-box{background:var(--surface); border:3px solid var(--sea); border-top:8px solid var(--gold); border-radius:var(--radius); padding:14px 12px; min-width:0; overflow:hidden}
   .preview-box p{margin:0; color:var(--ink2); font-size:15.5px; line-height:1.6}
   .preview-btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
   .preview-btns button{flex:1 1 160px; min-height:47px; font-size:18px; font-weight:900; border-radius:12px; padding:8px 18px; line-height:1.35}
