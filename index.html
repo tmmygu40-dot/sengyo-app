@@ -1108,6 +1108,94 @@
     .sticky a span{white-space:normal; overflow-wrap:break-word; word-break:normal}
   }
   html[lang="th"] body{line-height:1.7}
+
+  /* ---------- 追加する時に保管庫から選ぶ窓 ---------- */
+  .add-vault{margin-top:8px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); max-height:520px; overflow-y:auto; min-width:0}
+  .add-vault[hidden]{display:none}
+  .add-vault-lead{margin:0; padding:10px 12px; font-size:15px; color:var(--ink2); background:var(--surface2); line-height:1.55}
+  .add-vault-cancel{width:100%; min-height:50px; border:none; border-top:1.5px solid var(--line); background:var(--surface); color:var(--ink2); font-size:16px; font-weight:900; font-family:inherit; cursor:pointer}
+
+  /* ---------- 2027-01-02 余白をもう一段詰める（管理画面を優先） ----------
+     文字とボタンも、読みにくくならない範囲で少しだけ小さくした（兄貴の許可あり）。
+     本文の行間（黄金比1.618）と色は変えていない */
+  section{padding:12px 0 2px}
+  h2{font-size:25px; margin-bottom:4px; padding-bottom:6px}
+  .to-page2-box h3{font-size:25px}
+  .lead{margin-bottom:6px}
+  .hero .hero-in{padding:14px 0}
+  .hero p{margin-top:12px}
+  footer{padding:14px 0 10px}
+  .view-switch{padding:6px 16px}
+  /* お客さん画面 */
+  .course{padding:16px 14px}
+  .course ul{gap:8px; margin-top:10px}
+  .month-tabs{margin-bottom:10px}
+  .fish-list{gap:10px}
+  .fish .fish-in{padding-top:8px; padding-bottom:8px}
+  .catalog{gap:8px}
+  .cat .cat-in{padding:7px 9px 9px}
+  .order-box{padding:12px 10px}
+  .msg{padding:12px; margin-bottom:10px}
+  .msg .msg-head{margin-bottom:8px}
+  .step{padding:8px 14px}
+  .timeline{gap:6px; margin-top:10px}
+  .ship-example{margin-top:10px}
+  .veg-gallery{gap:8px; margin-top:10px}
+  .kind .kind-in{padding:8px 10px 10px}
+  .strength{padding:11px}
+  .grand{margin-top:10px; padding:11px 12px}
+  .total-line{padding-top:10px; margin-top:8px}
+  .tako-box{margin:10px 0 4px; padding:9px 14px}
+  .order-actions{gap:10px; margin-top:12px}
+  /* 管理画面（兄貴が毎日触る所を優先して詰める） */
+  .composer{padding:10px}
+  .composer .role-tag{margin-bottom:8px}
+  label.f{margin-top:8px}
+  .pick-list{gap:8px; margin-top:4px}
+  .pick{gap:10px; padding:8px 10px}
+  .pick img{width:80px; height:80px}
+  .reg{gap:8px; padding:10px}
+  .reg-in{gap:6px}
+  .reg img{width:88px; height:88px}
+  .reg.h img{width:88px; height:88px}
+  .reg-in input, .reg-in select{min-height:48px}
+  .reg-in textarea{min-height:68px}
+  .reg-in textarea.grow, .composer textarea.grow{min-height:56px}
+  .add-btn{margin-top:8px; min-height:50px}
+  .make-btn{margin-top:14px}
+  .announce-out{margin-top:12px}
+  .row-foot .pp-btn{min-height:48px}
+  .pick-toggle, .del-btn{min-height:48px}
+  .pp-btn{min-height:60px}
+  .pp-opt{min-height:64px}
+  .pp-opt img{width:50px; height:50px}
+  .pp-noimg{width:50px; height:50px}
+  .cust-box{padding:12px}
+  .cust-list{gap:12px; margin-top:14px}
+  .cust-card{padding:12px}
+  .cust-add{gap:8px; padding:11px}
+  .cust-send-bar{margin-top:10px}
+  .cust-group{margin-top:16px}
+  .cust-roster{margin-top:8px; padding:10px}
+  .orderers-box, .records-box{padding:14px}
+  .orderers-group{padding:12px; margin-top:10px}
+  .orderer-list{gap:8px; margin-top:10px}
+  .orderer-card{padding:10px 12px}
+  .record-list{gap:10px; margin-top:10px}
+  .record-card{padding:12px 14px}
+  .pick-tabs{margin-bottom:10px}
+  .pick-group-title{margin:14px 0 8px}
+  .pick-grid{gap:10px}
+  .pick-card figcaption{padding:7px 10px 9px}
+  .pick-card .pick-photo img{height:148px}
+  /* 大きいボタンと中くらいのボタンを少しだけ小さく（押しやすさは保つ） */
+  .to-page2-btn, .order-btn, .send-btn, .make-btn, .choose-btn, .skip-btn{min-height:58px}
+  .cpage-nav button, .view-switch button, .month-tabs button, .copy-btn, .back-btn, .toggle-btn, .lang-switch button, .fb-look-btn{min-height:44px}
+  .chips button{min-height:44px}
+  .qty button{width:44px; height:44px; min-height:44px}
+  .cust-add-btn{min-height:54px}
+  .to-page2-btn{margin-top:12px}
+  .order-btn{margin-top:12px}
 </style>
 </head>
 <body data-view="customer" data-cpage="1">
@@ -1260,6 +1348,7 @@
       <label class="f">届ける魚のリスト</label>
       <div class="pick-list" id="pick-list"></div>
       <button type="button" class="add-btn" id="add-fish-btn">＋ 魚を追加する</button>
+      <div class="add-vault" id="add-vault-fish" hidden></div>
 
       <label class="f" for="c-bonus">おまけ <span>（あれば。空らんなら表示されません）</span></label>
       <textarea id="c-bonus" class="grow" rows="1" placeholder="例：干物のおまけ付き／今月は採れた野菜も入れます">干物のおまけ付き</textarea>
@@ -1270,6 +1359,7 @@
       <label class="f">単品注文の商品リスト <span>（値段は、商品の行で単位と「量 ＝ 金額」を1つずつ入れられます。例：2kg ＝ 20ドル、1パック ＝ 3ドル）</span></label>
       <div class="pick-list" id="extra-list"></div>
       <button type="button" class="add-btn" id="add-extra-btn">＋ 商品を追加する</button>
+      <div class="add-vault" id="add-vault-extra" hidden></div>
 
       <button type="button" class="make-btn" id="make-btn">この内容で決定する</button>
       <p class="note-small" style="margin:8px 0 0; text-align:center">押すと下に送る文面が出ます。その中の大きな「送る」ボタンを押してください。</p>
@@ -2435,19 +2525,19 @@ window.addEventListener('error', function(ev){
      野菜（cat:"yasai"）はおまけ用なので、このリストには出さない。
      ただし写真そのものは、管理画面の下の「写真ファイル（保管庫）」に全部残してある（魚も野菜も全部） */
   var PHOTOS = [
-    /* 魚 */
+    /* 魚（同じ名前の写真は、選ぶ時に探しやすいよう並べて置く。2027-01-02 兄貴の指示） */
     { src:"assets/sakana-20.jpg", label:"サワラ", cat:"fish" },
     { src:"assets/sakana-01.jpg", label:"ハタ", cat:"fish" },
+    { src:"assets/sakana-01.jpg", label:"ハタ", cat:"fish" },
     { src:"assets/sakana-03.jpg", label:"マグロ", cat:"fish" },
+    { src:"assets/sakana-22.jpg", label:"マグロ", cat:"fish" },
+    { src:"assets/sakana-10.jpg", label:"マグロ", cat:"fish" },
     { src:"assets/sakana-49.jpg", label:"カツオ（スマ）", cat:"fish" },
     { src:"assets/sakana-21.jpg", label:"キス", cat:"fish" },
-    { src:"assets/sakana-22.jpg", label:"マグロ", cat:"fish" },
     { src:"assets/sakana-02.jpg", label:"フエダイ", cat:"fish" },
-    { src:"assets/sakana-10.jpg", label:"マグロ", cat:"fish" },
     { src:"assets/sakana-47.jpg", label:"カツオ", cat:"fish" },
     { src:"assets/sakana-03.jpg", label:"インドマグロ", cat:"fish" },
     { src:"assets/sakana-17.jpg", label:"太刀魚", cat:"fish" },
-    { src:"assets/sakana-01.jpg", label:"ハタ", cat:"fish" },
     { src:"assets/sakana-09.jpg", label:"ブリ", cat:"fish" },
     { src:"assets/sakana-07.jpg", label:"ヒラアジ", cat:"fish" },
     { src:"assets/sakana-08.jpg", label:"アサリ", cat:"fish" },
@@ -2457,12 +2547,12 @@ window.addEventListener('error', function(ev){
     { src:"assets/inline-d8ebf94edb.jpg", label:"魚が並んだ", cat:"fish" },
     /* 単品・加工品 */
     { src:"assets/sakana-19.jpg", label:"イカ", cat:"tanpin" },
+    { src:"assets/inline-c2a566f565.jpg", label:"イカ", cat:"tanpin" },
     { src:"assets/sakana-39.jpg", label:"海老", cat:"tanpin" },
     { src:"assets/sakana-26.jpg", label:"タコ", cat:"tanpin" },
     { src:"assets/sakana-36.jpg", label:"生き〆イカ", cat:"tanpin" },
     { src:"assets/sakana-04.jpg", label:"車海老とコバンアジ（コバンアジ）", cat:"tanpin" },
     { src:"assets/sakana-18.jpg", label:"大タコ", cat:"tanpin" },
-    { src:"assets/inline-c2a566f565.jpg", label:"イカ", cat:"tanpin" },
     { src:"assets/inline-9f76aaca51.jpg", label:"エビ", cat:"tanpin" },
     { src:"assets/sakana-15.jpg", label:"お刺身にした鮮魚（太刀魚とサワラ）", cat:"tanpin" },
     { src:"assets/sakana-48.jpg", label:"味噌漬け", cat:"tanpin" },
@@ -2651,6 +2741,36 @@ window.addEventListener('error', function(ev){
     for(var i = 0; i < PHOTOS.length; i++){ if(PHOTOS[i].src === src) return PHOTOS[i].label; }
     return '';
   }
+  /* 保管庫の写真を選んだ時に、写真と一緒にデータを持ってくる共通処理。
+     名前は保管庫の名前を正とし、その写真で登録ずみの商品データがあれば、
+     単品の行なら説明・値段（量＝金額）・単位を、届ける魚の行なら一言も持ってくる。
+     これが無いと、選ぶたびに値段や単位を手で入れ直すことになる（2027-01-02 兄貴の念押し）。
+     戻り値は 'extra'（単品の行）か 'stock'（届ける魚の行） */
+  function applyVaultData(item, src, vaultName){
+    item.img = src;
+    if(vaultName) item.name = vaultName;
+    var ex = null, st = null, i;
+    for(i = 0; i < EXTRA.length; i++){ if(EXTRA[i].img === src) ex = EXTRA[i]; }
+    for(i = 0; i < STOCK.length; i++){ if(STOCK[i].img === src) st = STOCK[i]; }
+    if('unitPrice' in item){
+      /* 単品の行：説明・値段・単位も持ってくる */
+      if(ex){
+        item.desc = ex.desc || '';
+        item.unitKg = unitKg(ex);
+        item.unitPrice = unitPrice(ex);
+        item.unit = unitLabel(ex);
+      } else if(st && st.note){
+        item.desc = st.note;
+      }
+      item.amt = stepLabel(item) + '単位';
+      item.addAmt = stepLabel(item);
+      return 'extra';
+    }
+    /* 届ける魚の行：一言も持ってくる */
+    if(st && st.note) item.note = st.note;
+    else if(ex && ex.desc) item.note = ex.desc;
+    return 'stock';
+  }
   var openPickerClose = null;
   function buildPhotoPicker(item, img){
     var btn = document.createElement('button');
@@ -2819,29 +2939,9 @@ window.addEventListener('error', function(ev){
       panel.appendChild(o);
     }
     function applyVaultPick(src, vaultName){
-      item.img = src;
-      /* 名前は保管庫の名前を正とする */
-      if(vaultName) item.name = vaultName;
-      var ex = null, st = null, i;
-      for(i = 0; i < EXTRA.length; i++){ if(EXTRA[i].img === src) ex = EXTRA[i]; }
-      for(i = 0; i < STOCK.length; i++){ if(STOCK[i].img === src) st = STOCK[i]; }
-      if('unitPrice' in item){
-        /* 単品の行：説明・値段・単位も持ってくる */
-        if(ex){
-          item.desc = ex.desc || '';
-          item.unitKg = unitKg(ex);
-          item.unitPrice = unitPrice(ex);
-          item.unit = unitLabel(ex);
-        } else if(st && st.note){
-          item.desc = st.note;
-        }
-        item.amt = stepLabel(item) + '単位';
-        item.addAmt = stepLabel(item);
+      if(applyVaultData(item, src, vaultName) === 'extra'){
         renderExtraList(); renderAddonCatalog(); renderAddonSummary();
       } else {
-        /* 届ける魚の行：一言も持ってくる */
-        if(st && st.note) item.note = st.note;
-        else if(ex && ex.desc) item.note = ex.desc;
         renderPickList(); renderCustomerView();
       }
     }
@@ -3053,12 +3153,7 @@ window.addEventListener('error', function(ev){
     pickList.querySelectorAll('textarea.grow').forEach(autoGrow);
   }
   renderPickList();
-  document.getElementById('add-fish-btn').addEventListener('click', function(){
-    STOCK.push({ img:PHOTOS[0].src, name:'', note:'', inMonth:true });
-    renderPickList();
-    var inputs = pickList.querySelectorAll('.reg-name');
-    if(inputs.length) inputs[inputs.length - 1].focus();
-  });
+  setupAddVault('add-fish-btn', 'add-vault-fish', 'fish');
 
   var extraList = document.getElementById('extra-list');
   function renderExtraList(){
@@ -3072,12 +3167,95 @@ window.addEventListener('error', function(ev){
     extraList.querySelectorAll('textarea.grow').forEach(autoGrow);
   }
   renderExtraList();
-  document.getElementById('add-extra-btn').addEventListener('click', function(){
-    EXTRA.push({ img:PHOTOS[0].src, name:'', unitKg:1, unitPrice:15, unit:'kg', amt:'1kg単位', desc:'', addOn:false, addAmt:'1kg', listed:true });
-    renderExtraList(); renderAddonCatalog();
-    var inputs = extraList.querySelectorAll('.reg-name');
+  /* 「追加する」ボタン：押すと、まず保管庫（番号つきの写真）から選ぶ窓が開く。
+     保管庫の写真を選ぶと、写真と一緒に名前・データ（単品なら説明・値段・単位、
+     届ける魚なら一言）も入った状態で追加されるので、毎回手で入れ直さなくて済む。
+     今までの追加（決まった写真で追加して、後から写真を変える）も、
+     窓の中の「写真は後から選ぶ」から今まで通りできる */
+  function focusLastRowName(listEl){
+    var inputs = listEl.querySelectorAll('.reg-name');
     if(inputs.length) inputs[inputs.length - 1].focus();
-  });
+  }
+  function addRowDefault(kind){
+    if(kind === 'extra'){
+      EXTRA.push({ img:PHOTOS[0].src, name:'', unitKg:1, unitPrice:15, unit:'kg', amt:'1kg単位', desc:'', addOn:false, addAmt:'1kg', listed:true });
+      renderExtraList(); renderAddonCatalog();
+      focusLastRowName(extraList);
+    } else {
+      STOCK.push({ img:PHOTOS[0].src, name:'', note:'', inMonth:true });
+      renderPickList();
+      focusLastRowName(pickList);
+    }
+  }
+  function addRowFromVault(kind, src, vaultName){
+    if(kind === 'extra'){
+      var item = { img:PHOTOS[0].src, name:'', unitKg:1, unitPrice:15, unit:'kg', amt:'1kg単位', desc:'', addOn:false, addAmt:'1kg', listed:true };
+      applyVaultData(item, src, vaultName);
+      EXTRA.push(item);
+      renderExtraList(); renderAddonCatalog(); renderAddonSummary();
+      focusLastRowName(extraList);
+    } else {
+      var f = { img:PHOTOS[0].src, name:'', note:'', inMonth:true };
+      applyVaultData(f, src, vaultName);
+      STOCK.push(f);
+      renderPickList(); renderCustomerView();
+      focusLastRowName(pickList);
+    }
+  }
+  function buildAddVaultPanel(panel, kind){
+    /* PICK_GROUPS はこのスクリプトの後ろの方で定義されるため、初めて開く時にだけ中身を作る
+       （番号は保管庫の表示と同じ振り方にする） */
+    if(panel.getAttribute('data-built') === '1') return;
+    panel.setAttribute('data-built', '1');
+    if(typeof PICK_GROUPS === 'undefined' || !PICK_GROUPS) return;
+    var lead = document.createElement('p');
+    lead.className = 'add-vault-lead';
+    lead.textContent = '保管庫の写真を選ぶと、その写真と名前・データ（値段や一言も）で追加されます。';
+    panel.appendChild(lead);
+    var later = document.createElement('button');
+    later.type = 'button'; later.className = 'pp-opt';
+    var laterName = document.createElement('span');
+    laterName.className = 'pp-opt-name'; laterName.textContent = '写真は後から選ぶ（今まで通り追加）';
+    later.appendChild(laterName);
+    later.addEventListener('click', function(){ panel.hidden = true; addRowDefault(kind); });
+    panel.appendChild(later);
+    var runNo = 0;
+    PICK_GROUPS.forEach(function(g){
+      var gt = document.createElement('div');
+      gt.className = 'pp-group'; gt.textContent = g.title;
+      panel.appendChild(gt);
+      g.names.forEach(function(name, i){
+        if(name === null) return;
+        runNo++;
+        var src = 'assets/' + g.file + '-' + pad2(i + 1) + '.jpg';
+        var o = document.createElement('button');
+        o.type = 'button'; o.className = 'pp-opt';
+        var im = document.createElement('img');
+        im.src = src; im.alt = ''; im.loading = 'lazy';
+        o.appendChild(im);
+        var sp = document.createElement('span');
+        sp.className = 'pp-opt-name'; sp.textContent = runNo + '　' + name;
+        o.appendChild(sp);
+        o.addEventListener('click', function(){ panel.hidden = true; addRowFromVault(kind, src, name); });
+        panel.appendChild(o);
+      });
+    });
+    var cancel = document.createElement('button');
+    cancel.type = 'button'; cancel.className = 'add-vault-cancel'; cancel.textContent = 'やめる';
+    cancel.addEventListener('click', function(){ panel.hidden = true; });
+    panel.appendChild(cancel);
+  }
+  function setupAddVault(btnId, panelId, kind){
+    var btn = document.getElementById(btnId);
+    var panel = document.getElementById(panelId);
+    if(!btn || !panel) return;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function(){
+      if(panel.hidden){ buildAddVaultPanel(panel, kind); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+      else { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  setupAddVault('add-extra-btn', 'add-vault-extra', 'extra');
 
   /* ---- Add-on catalog (customer side) ---- */
   var addonGrid = document.getElementById('addon-grid');
