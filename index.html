@@ -2473,8 +2473,8 @@ window.addEventListener('error', function(ev){
     { src:"assets/masa-tachiuo.jpg", label:"太刀魚（干物）", cat:"tanpin" },
     { src:"assets/masa-nori.jpg", label:"海苔", cat:"tanpin" },
     { src:"assets/masa-asari.jpg", label:"あさりの佃煮", cat:"tanpin" },
-    { src:"assets/masa-saikyo.jpg", label:"西京漬け", cat:"tanpin" },
-    { src:"assets/masa-mirin.jpg", label:"味醂干し", cat:"tanpin" },
+    { src:"assets/masa-saikyo.jpg", label:"サワラ西京漬", cat:"tanpin" },
+    { src:"assets/masa-mirin.jpg", label:"イワシ味醂干し", cat:"tanpin" },
     /* 野菜（おまけ用。選ぶリストには出さない。保管庫には残してある） */
     { src:"assets/yasai-16.jpg", label:"大根", cat:"yasai" },
     { src:"assets/yasai-12.jpg", label:"ミツバ", cat:"yasai" },
@@ -2590,7 +2590,7 @@ window.addEventListener('error', function(ev){
   /* リストに並んでいるものがそのまま単品注文に出る。出す／出さないのボタンは置かない */
   var EXTRA = [
     { img:"assets/masa-ika.jpg", name:"イカ", unitKg:1, unitPrice:15, unit:"kg", amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
-    { img:"assets/masa-ikasumi.jpg", name:"イカ墨", unitKg:1, unitPrice:15, unit:"パック", amt:"1パック単位", desc:"レストラン向け。イカ墨だけの注文です。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", listed:true },
+    { img:"assets/masa-ikasumi.jpg", name:"イカ墨真空パック", unitKg:1, unitPrice:15, unit:"パック", amt:"1パック単位", desc:"レストラン向け。イカ墨だけの注文です。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", listed:true },
     { img:"assets/sakana-39.jpg", name:"海老", unitKg:1, unitPrice:15, unit:"kg", amt:"1kg単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
     { img:"assets/sakana-26.jpg", name:"タコ", unitKg:1, unitPrice:12, unit:"本", amt:"1本単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1本", listed:true },
     { img:"assets/masa-sazae.jpg", name:"サザエ", unitKg:1, unitPrice:12, unit:"kg", amt:"1kg単位", desc:"貝付きです。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1kg", listed:true },
@@ -2599,8 +2599,8 @@ window.addEventListener('error', function(ev){
     { img:"assets/masa-nori.jpg", name:"海苔", unitKg:1, unitPrice:12, unit:"パック（50枚入り）", amt:"1パック（50枚入り）単位", desc:"寿司のり50枚入りです。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック（50枚入り）", listed:true },
     { img:"assets/masa-asari.jpg", name:"あさりの佃煮", unitKg:1, unitPrice:5, unit:"パック", amt:"1パック単位", desc:"お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", listed:true },
     { img:"assets/sakana-48.jpg", name:"味噌漬け", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
-    { img:"assets/masa-saikyo.jpg", name:"西京漬け", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
-    { img:"assets/masa-mirin.jpg", name:"味醂干し", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
+    { img:"assets/masa-saikyo.jpg", name:"サワラ西京漬", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
+    { img:"assets/masa-mirin.jpg", name:"イワシ味醂干し", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true },
     { img:"assets/inline-8cd1909c9a.jpg", name:"アジの開き", unitKg:1, unitPrice:3, unit:"パック", amt:"1パック単位", desc:"加工品（赤アジの干物）。お届けまでにお時間をいただく場合があります", addOn:false, addAmt:"1パック", group:"kakou", listed:true }
   ];
   var USD_MMK = 5500, MIN_ORDER = 150;
@@ -2780,10 +2780,76 @@ window.addEventListener('error', function(ev){
         if(p.cat === g.cat) addOpt(p.src, p.label);
       });
     });
+    /* ---- 保管庫（番号つきの写真）から選ぶ ----
+       保管庫の写真は「いつ出品になるか分からない在庫」。タップで選ぶと、写真だけではなく
+       保管庫の名前をそのまま商品名に入れ、その写真で登録ずみの商品データ
+       （単品なら説明・値段・単位、届ける魚なら一言）も一緒に入力欄へ持ってくる。
+       保管庫のリスト（PICK_GROUPS）はこのスクリプトの後ろの方で定義されるため、
+       パネルを初めて開く時にだけ中身を作る（番号は保管庫の表示と同じ振り方にする） */
+    var vaultBuilt = false;
+    function buildVaultGroup(){
+      if(vaultBuilt) return;
+      vaultBuilt = true;
+      if(typeof PICK_GROUPS === 'undefined' || !PICK_GROUPS) return;
+      var gt = document.createElement('div');
+      gt.className = 'pp-group'; gt.textContent = '保管庫から選ぶ（番号つき・名前や値段も入ります）';
+      panel.appendChild(gt);
+      var runNo = 0;
+      PICK_GROUPS.forEach(function(g){
+        g.names.forEach(function(name, i){
+          if(name === null) return;
+          runNo++;
+          var src = 'assets/' + g.file + '-' + pad2(i + 1) + '.jpg';
+          addVaultOpt(src, runNo + '　' + name, name);
+        });
+      });
+      refreshBtn();
+    }
+    function addVaultOpt(src, text, vaultName){
+      var o = document.createElement('button');
+      o.type = 'button'; o.className = 'pp-opt'; o.setAttribute('role', 'option');
+      o.setAttribute('data-src', src);
+      var im = document.createElement('img');
+      im.src = src; im.alt = ''; im.loading = 'lazy';
+      o.appendChild(im);
+      var sp = document.createElement('span');
+      sp.className = 'pp-opt-name'; sp.textContent = text;
+      o.appendChild(sp);
+      o.addEventListener('click', function(){ applyVaultPick(src, vaultName); });
+      panel.appendChild(o);
+    }
+    function applyVaultPick(src, vaultName){
+      item.img = src;
+      /* 名前は保管庫の名前を正とする */
+      if(vaultName) item.name = vaultName;
+      var ex = null, st = null, i;
+      for(i = 0; i < EXTRA.length; i++){ if(EXTRA[i].img === src) ex = EXTRA[i]; }
+      for(i = 0; i < STOCK.length; i++){ if(STOCK[i].img === src) st = STOCK[i]; }
+      if('unitPrice' in item){
+        /* 単品の行：説明・値段・単位も持ってくる */
+        if(ex){
+          item.desc = ex.desc || '';
+          item.unitKg = unitKg(ex);
+          item.unitPrice = unitPrice(ex);
+          item.unit = unitLabel(ex);
+        } else if(st && st.note){
+          item.desc = st.note;
+        }
+        item.amt = stepLabel(item) + '単位';
+        item.addAmt = stepLabel(item);
+        renderExtraList(); renderAddonCatalog(); renderAddonSummary();
+      } else {
+        /* 届ける魚の行：一言も持ってくる */
+        if(st && st.note) item.note = st.note;
+        else if(ex && ex.desc) item.note = ex.desc;
+        renderPickList(); renderCustomerView();
+      }
+    }
     btn.addEventListener('click', function(){
       var willOpen = !panel.classList.contains('open');
       if(openPickerClose && openPickerClose !== closePanel) openPickerClose();
       if(willOpen){
+        buildVaultGroup();
         panel.classList.add('open');
         btn.setAttribute('aria-expanded', 'true');
         openPickerClose = closePanel;
@@ -4273,9 +4339,9 @@ window.addEventListener('error', function(ev){
   var PICK_SAKANA = [
     "ハタ","鯛（フエダイ）","インドマグロ","コバンアジ","サワラ",
     null,"アサリ","アサリ",null,"カツオ（マグロ）",
-    "獲れた鮮魚（1）","獲れた鮮魚（2）","獲れた鮮魚（3）","芝海老","お刺身にした鮮魚",
+    "獲れた鮮魚（1）","獲れた鮮魚（2）","獲れた鮮魚（3）","獲れた鮮魚（4）","お刺身にした鮮魚",
     "車海老","太刀魚","大タコ","イカ","今日の鮮魚",
-    "キス","マグロ","マグロ・太刀魚","今日の鮮魚","今日の鮮魚",
+    "キス","マグロ","マグロ・太刀魚","カマス","今日の鮮魚",
     "タコ","鯛","イカ","獲れた鮮魚（5）","獲れた鮮魚（6）",
     "マグロ柵・切り落とし","獲れた鮮魚（7）","パックエビ","獲れた鮮魚（8）","獲れた鮮魚（9）",
     "生き〆イカ","獲れた鮮魚（10）","獲れた鮮魚（11）","獲れた鮮魚（12）","エビ",
