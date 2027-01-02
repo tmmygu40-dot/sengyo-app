@@ -166,9 +166,11 @@
 
   /* ---------- Hero（大漁旗ミックスデザイン画像＋太い黒文字） ---------- */
   .hero{position:relative; overflow:hidden; background:var(--surface2); border-bottom:6px solid var(--sea); text-align:center}
-  /* 大漁旗の絵は切り取らず全体を出す（縦長の絵を横長の枠で切り取ると鯛の顔が切れるため。2027-01-02 兄貴の実機確認で変更） */
-  /* 2027-01-02 兄貴の指示で、絵を今の約3分の2に縮小。幅は黄金比（440 ÷ 1.618 ≒ 272）で決め、height:auto のまま全体表示を守る */
-  .hero-img{display:block; width:100%; max-width:272px; height:auto; margin:0 auto}
+  /* 大漁旗の絵は、画面の左右いっぱいに広げて出す（2027-01-02 兄貴の指示で変更）。
+     高さは今までの約3分の2（272px幅で全体表示した時の高さの約3分の2）に抑えて、
+     縦に場所を取りすぎないようにする。絵は枠に合わせて切り取る（object-fit:cover）が、
+     鯛の顔と「大漁・祝」の文字が残るよう、切り取る位置は上の方に寄せる */
+  .hero-img{display:block; width:100%; height:min(84vw, 350px); object-fit:cover; object-position:50% 15%}
   .hero .hero-in{position:relative; z-index:2; padding:20px 0}
   .hero .tag{
     display:inline-block; background:var(--sea); color:#fff; font-weight:900; font-size:17px;
@@ -533,6 +535,7 @@
   .reg-price-row .reg-price{flex:1 1 auto; min-width:0; text-align:center; font-weight:900; font-size:19px}
   .reg-price-row .reg-unit-kg, .reg-price-row .reg-unit-price{flex:1 1 0; min-width:0; text-align:center; font-weight:900; font-size:20px; padding:11px 8px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:52px; font-family:inherit}
   .reg-price-row .reg-unit-fixed{flex:1 1 auto; min-width:0; font-weight:900; font-size:18px; padding:11px 8px; color:var(--ink); min-height:52px; display:flex; align-items:center}
+  .reg-price-row .reg-unit-select{flex:1 1 auto; min-width:0; font-weight:900; font-size:20px; padding:11px 8px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); min-height:52px; font-family:inherit}
   .reg-price-note{font-size:15px; color:var(--ink2); font-weight:500; line-height:1.5}
   .reg.off-month{opacity:.6}
   /* 単品の行も魚と同じシンプルな縦並びにする：
@@ -2786,7 +2789,7 @@ window.addEventListener('error', function(ev){
   ];
   /* 単品注文のカタログ（魚に限らず登録できる）
      値段は商品ごとに「unitKg（1回分の量） × unit（単位） ＝ unitPrice ドル」で持つ。
-     単位は商品ごとに決まっている（kg／パック／g／本／パック（50枚入り）など）。選ぶ欄は置かない。
+     単位は商品ごとに持つ（kg／パック／g／本／パック（50枚入り）など）。管理画面の商品の行で選んで変えられる（2027-01-02 兄貴の指示）。
      魚か魚以外かを選ぶ欄は置かない。
      量も金額も単位も、管理画面の商品の行で自由に変えられる（例：2kg＝20ドル、1パック＝3ドル）。
      2026-12-27のまささんとの通話の決定で単位制に変更：
@@ -2827,6 +2830,8 @@ window.addEventListener('error', function(ev){
     var u = String((it && it.unit) || '').trim();
     return u || 'kg';
   }
+  /* 管理画面の商品の行で選べる単位の一式（今アプリで使っている単位＋g） */
+  var UNIT_OPTIONS = ['kg', 'パック', 'g', '本', 'パック（50枚入り）'];
   /* 「1kg」「1パック」のような、1回分の量＋単位の表示 */
   function stepLabel(it){ return fmtNum(unitKg(it)) + unitLabel(it); }
   function priceLabel(it){ return stepLabel(it) + ' ＝ $' + fmtNum(unitPrice(it)); }
@@ -3182,10 +3187,10 @@ window.addEventListener('error', function(ev){
       '<div class="reg-in">' +
         '<input type="text" class="reg-name" aria-label="商品の名前" placeholder="商品の名前（例：イカ）" />' +
         '<textarea class="reg-desc grow" rows="2" aria-label="一言" placeholder="一言（例：お届けまでにお時間をいただく場合があります）"></textarea>' +
-        '<label class="fld-label">値段 <span>（量と金額は変えられます。単位は商品ごとに決まっています）</span></label>' +
+        '<label class="fld-label">値段 <span>（単位・量・金額は変えられます）</span></label>' +
         '<div class="reg-price-row">' +
           '<span>単位：</span>' +
-          '<span class="reg-unit-fixed"></span>' +
+          '<select class="reg-unit-select" aria-label="単位を選ぶ"></select>' +
         '</div>' +
         '<div class="reg-price-row">' +
           '<input type="text" inputmode="decimal" class="reg-unit-kg" aria-label="値段のもとになる量。数字を書き換えられます" />' +
@@ -3201,14 +3206,35 @@ window.addEventListener('error', function(ev){
     descIn.addEventListener('input', function(e){ item.desc = e.target.value; autoGrow(descIn); });
     var kgIn = row.querySelector('.reg-unit-kg');
     var priceIn = row.querySelector('.reg-unit-price');
-    var unitFixed = row.querySelector('.reg-unit-fixed');
+    var unitSel = row.querySelector('.reg-unit-select');
     var unitWord = row.querySelector('.reg-unit-word');
     kgIn.value = fmtNum(unitKg(item));
     priceIn.value = fmtNum(unitPrice(item));
-    /* 単位は商品ごとに決まっているので、選ぶ欄は置かず、そのまま文字で出す（2027-01-02 兄貴の指示） */
+    /* 単位は、数字（量と金額）を打ち込む時にこちら側で選べるようにする（2027-01-02 兄貴の指示で変更。
+       以前は商品ごとに決まった単位を文字で出すだけだった）。
+       選んだ単位は item.unit に保存され、お客さんの画面にもその単位で出る。
+       既存の商品の単位は今の値のまま引き継ぐ（候補に無い単位は候補に足して守る） */
     var curUnit = unitLabel(item);
-    if(unitFixed) unitFixed.textContent = curUnit;
+    UNIT_OPTIONS.forEach(function(u){
+      var op = document.createElement('option');
+      op.value = u; op.textContent = u;
+      unitSel.appendChild(op);
+    });
+    if(UNIT_OPTIONS.indexOf(curUnit) < 0){
+      var opx = document.createElement('option');
+      opx.value = curUnit; opx.textContent = curUnit;
+      unitSel.appendChild(opx);
+    }
+    unitSel.value = curUnit;
     if(unitWord) unitWord.textContent = curUnit;
+    unitSel.addEventListener('change', function(e){
+      item.unit = e.target.value;
+      item.amt = stepLabel(item) + '単位';
+      /* 単位を変えたら、お客さんの最初の量の表示もその単位に合わせる */
+      item.addAmt = stepLabel(item);
+      if(unitWord) unitWord.textContent = item.unit;
+      renderAddonCatalog(); renderAddonSummary();
+    });
     kgIn.addEventListener('input', function(e){
       var v = parseFloat(String(e.target.value).replace(/[^0-9.]/g, ''));
       if(v && v > 0){
