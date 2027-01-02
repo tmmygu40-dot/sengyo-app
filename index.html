@@ -1257,9 +1257,6 @@
       <label class="f" style="margin-top:0" for="c-month">お知らせの見出し</label>
       <input type="text" id="c-month" value="今月はこれです" />
 
-      <label class="f" for="c-deadline">今月分の注文の締切日 <span>（入れると、お客さんの注文欄の上に「今月分の注文は ○月○日 まで」と出ます。空らんのままだと、締切は出ません）</span></label>
-      <input type="date" id="c-deadline" value="" />
-
       <label class="f">届ける魚のリスト</label>
       <div class="pick-list" id="pick-list"></div>
       <button type="button" class="add-btn" id="add-fish-btn">＋ 魚を追加する</button>
@@ -1561,7 +1558,6 @@
   </section>
 
   <section id="order" class="only-customer">
-    <p class="promise-note" id="deadline-line" style="display:none">今月分の注文は <b id="deadline-text"></b> まで</p>
     <div class="order-box">
       <div class="chosen-box" id="addon-box"><span data-i18n="addon-box-prefix">単品注文：</span><b id="addon-list"></b><br /><span class="note-small" id="addon-est"></span></div>
       <div class="qty-row">
