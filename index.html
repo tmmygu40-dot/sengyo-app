@@ -2669,7 +2669,7 @@ window.addEventListener('error', function(ev){
   ];
   /* 単品注文のカタログ（魚に限らず登録できる）
      値段は商品ごとに「unitKg（1回分の量） × unit（単位） ＝ unitPrice ドル」で持つ。
-     単位は商品ごとに選べる（kg／パック／本／パック（50枚入り）など）。
+     単位は商品ごとに選べる（kg／パック／g／本／パック（50枚入り）など）。
      魚か魚以外かを選ぶ欄は置かない。
      量も金額も単位も、管理画面の商品の行で自由に変えられる（例：2kg＝20ドル、1パック＝3ドル）。
      2026-12-27のまささんとの通話の決定で単位制に変更：
@@ -3068,14 +3068,14 @@ window.addEventListener('error', function(ev){
         '<label class="fld-label">値段 <span>（単位・量・金額、全部変えられます）</span></label>' +
         '<div class="reg-price-row">' +
           '<span>単位：</span>' +
-          '<select class="reg-unit-sel" aria-label="単位（kg・パック・本など）"></select>' +
+          '<select class="reg-unit-sel" aria-label="単位（kg・パック・gなど）"></select>' +
         '</div>' +
         '<div class="reg-price-row">' +
           '<input type="text" inputmode="decimal" class="reg-unit-kg" aria-label="値段のもとになる量。数字を書き換えられます" />' +
           '<span class="reg-unit-word">kg</span><span>＝</span>' +
           '<input type="text" inputmode="decimal" class="reg-unit-price" aria-label="その量の金額（ドル）。数字を書き換えられます" />' +
           '<span>ドル</span></div>' +
-        '<span class="reg-price-note">例：単位が「kg」で左に「2」、右に「20」と入れると「2kg ＝ 20ドル」になります。単位が「パック」で左に「1」、右に「3」なら「1パック ＝ 3ドル」。お客さんは、この単位の倍数で選べます。</span>' +
+        '<span class="reg-price-note">例：単位が「kg」で左に「2」、右に「20」と入れると「2kg ＝ 20ドル」になります。単位が「パック」で左に「1」、右に「3」なら「1パック ＝ 3ドル」。単位が「g」で左に「500」、右に「8」なら「500g ＝ 8ドル」。お客さんは、この単位の倍数で選べます。</span>' +
       '</div>';
     var img = row.querySelector('img');
     var nameIn = row.querySelector('.reg-name'); nameIn.value = item.name;
@@ -3089,7 +3089,7 @@ window.addEventListener('error', function(ev){
     kgIn.value = fmtNum(unitKg(item));
     priceIn.value = fmtNum(unitPrice(item));
     /* 単位の選択肢。今の単位が一覧に無い場合は、その単位も選択肢に足して選ばれた状態にする */
-    var UNIT_OPTIONS = ['kg', 'パック', '本', 'パック（50枚入り）', '個', 'セット', '尾', '袋'];
+    var UNIT_OPTIONS = ['kg', 'パック', 'g', '本', 'パック（50枚入り）', '個', 'セット', '尾', '袋'];
     var curUnit = unitLabel(item);
     if(UNIT_OPTIONS.indexOf(curUnit) < 0) UNIT_OPTIONS.push(curUnit);
     UNIT_OPTIONS.forEach(function(u){
